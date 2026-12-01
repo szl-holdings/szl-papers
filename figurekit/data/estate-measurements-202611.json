@@ -1,0 +1,36 @@
+{
+  "schema": "szl-papers/estate-measurements/v1",
+  "honesty": "measured-only; every dataset cites its governance receipts; no projections",
+  "provenance": "Compiled by the author's AI assistant (Vibe web seat) at the author's direction from estate governance receipts, 2026-12-01.",
+  "datasets": [
+    {
+      "id": "ou30-ladder-heldout-v1",
+      "description": "OU30 external-base training ladder, heldout cross-entropy (n=100), lower is better",
+      "points": { "canary": 1.5159, "r1": 1.3679, "r2": 1.3636, "r3": 1.5043, "r4": 1.4813, "r5-ext": 1.4886 },
+      "best": "r2 (1.3636)",
+      "receipts": [
+        "estate wave-logs ou30-models-receipts-tranche1 commit 96215c07 (r9-rung5ext-launch)",
+        "estate wave-logs commit 6e98b6f6 (r9-rung5ext-done-park)",
+        "frozen battery sha256 511cd4f9cbda249a5cdb89afe2cdd3a011e083837fa88c9a2bda174cf245c7e7"
+      ]
+    },
+    {
+      "id": "v4-public-experience-census-v1",
+      "description": "v4 public-experience census baseline: 77 surfaces, 38 pass / 39 fail",
+      "failure_taxonomy_surfaces": { "content-offscreen": 17, "targets-undersized": 15, "horizontal-overflow": 12, "fixed-content-oversize": 8, "http-error": 4, "viewport-meta-missing": 3, "body-not-rendered": 3 },
+      "failure_taxonomy_flags": { "content-offscreen": 9054, "targets-undersized": 741, "horizontal-overflow": 25, "fixed-content-oversize": 53, "http-error": 20, "viewport-meta-missing": 25, "body-not-rendered": 15 },
+      "receipts": [ "GitHub Actions run 46228810048 artifact public-experience-v4", ".github issue 606 comment 7265688002" ]
+    },
+    {
+      "id": "salad-battery-khipu-abstain-v1",
+      "description": "SZL-Khipu-1.5B-abstain first production-route battery (Salad GPU fleet): 66/80, invalid 0",
+      "sections": { "mmlu": "16/20", "arc": "11/20", "gsm": "19/20", "ans-ok": "10/10", "ans-abstain": "10/10" },
+      "total": "66/80",
+      "receipts": [
+        "receipt sha256 908892f7d223d1b9cd2c015d428b5428a88a8fe10f63ae1405d5a3aaa7ec0cc5",
+        "battery sha256 511cd4f9cbda249a5cdb89afe2cdd3a011e083837fa88c9a2bda174cf245c7e7",
+        "model hf.co/SZLHOLDINGS/SZL-Khipu-1.5B-abstain:F16 digest cbc5019b4c8e0353b6ab72964294bced4a9ad0a097ac07c86ff0d7ad96c740a2"
+      ]
+    }
+  ]
+}

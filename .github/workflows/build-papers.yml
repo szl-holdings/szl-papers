@@ -1,0 +1,51 @@
+name: build-papers
+
+on:
+  pull_request:
+    paths: ["**/*.tex", "figurekit/**", ".github/workflows/build-papers.yml"]
+  push:
+    branches: [main]
+    paths: ["**/*.tex", "figurekit/**", ".github/workflows/build-papers.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Install pinned TeX Live set
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-pictures texlive-bibtex-extra biber
+      - name: Compile every paper (fail-closed, per-target report)
+        run: |
+          set -uo pipefail
+          export TEXINPUTS="$GITHUB_WORKSPACE//:.//:"
+          status=0
+          mkdir -p build
+          while IFS= read -r tex; do
+            dir=$(dirname "$tex")
+            name=$(basename "$dir")
+            echo "== compiling $tex =="
+            if ( cd "$dir" &&                  pdflatex -interaction=nonstopmode -halt-on-error main.tex >/dev/null 2>&1 &&                  biber main >/dev/null 2>&1 &&                  pdflatex -interaction=nonstopmode -halt-on-error main.tex >/dev/null 2>&1 &&                  pdflatex -interaction=nonstopmode -halt-on-error main.tex >/dev/null 2>&1 ); then
+              cp "$dir/main.pdf" "build/$name.pdf"
+              echo "OK $name"
+            else
+              echo "FAIL $name (log tail follows)"
+              ( cd "$dir" && tail -n 30 main.log 2>/dev/null ) || true
+              status=1
+            fi
+          done < <(find . -name main.tex -not -path "./.git/*" | sort)
+          ls -la build
+          exit "$status"
+      - name: Upload compiled PDFs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: szl-papers-pdf
+          path: build/*.pdf
+          if-no-files-found: error

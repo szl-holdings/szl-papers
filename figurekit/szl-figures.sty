@@ -1,0 +1,53 @@
+%% szl-figures.sty -- SZL Holdings shared figure kit v1.0.0
+%% Colorblind-safe, measured-data-only figures for SZL papers.
+%% Style study distilled from modern arXiv/leader practice; see STYLE.md.
+%% Honesty doctrine: every plotted value must cite a governance receipt.
+\ProvidesPackage{szl-figures}[2026/12/01 v1.0.0 SZL shared figure kit]
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\RequirePackage{xcolor}
+
+%% Okabe-Ito colorblind-safe palette (the de facto standard for
+%% scientific figures; see figurekit/STYLE.md).
+\definecolor{szlblue}{HTML}{0072B2}
+\definecolor{szlorange}{HTML}{E69F00}
+\definecolor{szlgreen}{HTML}{009E73}
+\definecolor{szlred}{HTML}{D55E00}
+\definecolor{szlpurple}{HTML}{CC79A7}
+\definecolor{szlsky}{HTML}{56B4E9}
+\definecolor{szlyellow}{HTML}{F0E442}
+\definecolor{szlgray}{HTML}{7F7F7F}
+\definecolor{szltext}{HTML}{1A1A1A}
+
+\pgfplotsset{
+  szl/.style={
+    every axis/.append style={
+      line width=0.6pt,
+      tick style={line width=0.4pt, color=szlgray},
+      label style={font=\small},
+      tick label style={font=\footnotesize},
+      title style={font=\small\bfseries},
+    },
+    axis line style={color=szltext},
+    legend style={font=\footnotesize, draw=szlgray!40, fill=white},
+    width=0.95\linewidth,
+    height=0.5\linewidth,
+  },
+  szlbar/.style={
+    szl, ybar, bar width=9pt,
+    every axis plot/.append style={draw opacity=0.9, fill opacity=0.85},
+    enlarge x limits=0.12, ymin=0,
+    ymajorgrids=true, grid style={szlgray!20},
+  },
+  szlhbar/.style={
+    szl, xbar, bar width=10pt,
+    every axis plot/.append style={draw opacity=0.9, fill opacity=0.85},
+    enlarge y limits=0.15, xmin=0,
+    xmajorgrids=true, grid style={szlgray!20},
+  },
+  szlline/.style={
+    szl, mark size=2.2pt, line width=1.0pt,
+    every axis plot/.append style={line cap=round, line join=round},
+  },
+}
+\endinput
