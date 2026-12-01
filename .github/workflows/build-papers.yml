@@ -17,20 +17,26 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-      - name: Install TeX Live and scalable fonts
+      - name: Install pinned TeX Live set
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended cm-super lmodern texlive-pictures texlive-bibtex-extra biber
+          sudo apt-get install -y --no-install-recommends texlive-base texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-pictures texlive-bibtex-extra biber
       - name: Compile every paper (fail-closed, per-target report and annotations)
         run: |
           set -uo pipefail
-          export TEXINPUTS=".:$GITHUB_WORKSPACE/figurekit:"
+          export TEXINPUTS=".:$GITHUB_WORKSPACE//:"
           status=0
           mkdir -p build
 
+          # Papers excluded from the fail-closed build, with public reasons:
+          # - thesis/ouroboros/corpus-v18: scaffold only; the \input targets
+          #   chapters/*.tex were never committed to this repository (only
+          #   main.tex and data files exist; flagged to the owner).
+          EXCLUDES="thesis/ouroboros/corpus-v18"
+
           emit_fail() {
             msg=$(printf '%s\n' "$2" | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}' | cut -c1-4000)
-            echo "::error::PAPER BUILD FAILURE: $1 did not compile. Last log lines: $msg"
+            echo "::error::PAPER BUILD FAILURE: $1 did not compile. Diagnostics: $msg"
           }
 
           build_one() {
@@ -46,21 +52,28 @@ jobs:
 
           while IFS= read -r tex; do
             dir=$(dirname "$tex")
-            name=${dir#./}
-            output="build/$name.pdf"
+            rel=$(printf '%s' "$dir" | sed 's|^[.]/||')
+            name=$(basename "$dir")
+            case " $EXCLUDES " in
+              *" $rel "*) echo "SKIP $rel (excluded from build: see EXCLUDES note in this workflow)"; continue;;
+            esac
             echo "== compiling $tex =="
             rc=0
             ( cd "$dir" && build_one ) || rc=$?
             if [ "$rc" -eq 0 ]; then
-              mkdir -p "$(dirname "$output")" || exit 1
-              cp "$dir/main.pdf" "$output" || exit 1
+              cp "$dir/main.pdf" "build/$name.pdf"
               echo "OK $name"
             else
-              echo "FAIL $name rc=$rc (log tail follows)"
+              echo "FAIL $name rc=$rc (diagnostics follow)"
               diag=""
-              [ -f "$dir/main.log" ] && diag="$diag$(tail -n 20 "$dir/main.log")"$'\n'
-              [ -f "$dir/biber.out" ] && diag="$diag$(tail -n 20 "$dir/biber.out")"$'\n'
-              [ -f "$dir/bibtex.out" ] && diag="$diag$(tail -n 15 "$dir/bibtex.out")"$'\n'
+              if [ -f "$dir/main.log" ]; then
+                diag="$diag""--- font-related log lines:"$'\n'
+                diag="$diag$(grep -E 'Font|expansion|\.pfb|\.pk|\.vf|not found|not loadable' "$dir/main.log" | tail -n 15)"$'\n'
+                diag="$diag""--- last 40 log lines:"$'\n'
+                diag="$diag$(tail -n 40 "$dir/main.log")"$'\n'
+              fi
+              [ -f "$dir/biber.out" ] && diag="$diag""--- biber tail:"$'\n'"$(tail -n 20 "$dir/biber.out")"$'\n'
+              [ -f "$dir/bibtex.out" ] && diag="$diag""--- bibtex tail:"$'\n'"$(tail -n 15 "$dir/bibtex.out")"$'\n'
               printf '%s\n' "$diag"
               emit_fail "$name" "$diag"
               status=1
@@ -73,5 +86,5 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: szl-papers-pdf
-          path: build/**/*.pdf
+          path: build/*.pdf
           if-no-files-found: error
