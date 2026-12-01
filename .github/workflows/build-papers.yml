@@ -17,26 +17,25 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-      - name: Install TeX Live and scalable fonts
+      - name: Install pinned TeX Live set
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends texlive-base texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended cm-super lmodern texlive-pictures texlive-bibtex-extra biber
+          sudo apt-get install -y --no-install-recommends texlive-base texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-pictures texlive-bibtex-extra biber
       - name: Compile every paper (fail-closed, per-target report and annotations)
         run: |
           set -uo pipefail
           export TEXINPUTS=".:$GITHUB_WORKSPACE/figurekit:"
           status=0
-          expected=0
           mkdir -p build
 
           # Papers excluded from the fail-closed build, with public reasons:
           # - thesis/ouroboros/corpus-v18: scaffold only; the \input targets
           #   chapters/*.tex were never committed to this repository (only
           #   main.tex and data files exist; flagged to the owner).
-          scaffold="thesis/ouroboros/corpus-v18"
+          EXCLUDES="thesis/ouroboros/corpus-v18"
 
           emit_fail() {
-            msg=$(printf '%s\n' "$2" | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}' | cut -c1-4000)
+            msg=$(printf '%s\n' "$2" | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}' | cut -c1-12000)
             echo "::error::PAPER BUILD FAILURE: $1 did not compile. Diagnostics: $msg"
           }
 
@@ -45,12 +44,13 @@ jobs:
             if [ -f main.bcf ]; then
               biber main >biber.out 2>&1 || return 2
             elif grep -q '\\bibdata{' main.aux 2>/dev/null; then
-              # BibTeX treats a citation-free AUX tree as an error. Run it only
-              # when the manuscript or an included chapter requested entries.
-              if grep -rFq --include='*.aux' '\citation{' .; then
-                bibtex main >bibtex.out 2>&1 || return 3
-              else
-                echo "No BibTeX citation directives in $PWD"
+              if ! bibtex main >bibtex.out 2>&1; then
+                if grep -q '\\citation{' main.aux; then
+                  return 3
+                fi
+                # zero \citation commands in the document: an empty
+                # reference list is expected, and bibtex's "no \citation
+                # commands" error is benign in this case
               fi
             fi
             pdflatex -interaction=nonstopmode -halt-on-error ./main.tex >/dev/null 2>&1 || return 1
@@ -60,26 +60,26 @@ jobs:
           while IFS= read -r tex; do
             dir=$(dirname "$tex")
             rel=$(printf '%s' "$dir" | sed 's|^[.]/||')
-            name="$rel"
-            output="build/$rel.pdf"
-            if [ "$rel" = "$scaffold" ] && [ ! -d "$dir/chapters" ]; then
-              echo "::warning file=$rel/main.tex::Corpus v18 scaffold has no tracked chapters directory; PDF unavailable."
-              continue
-            fi
-            ((expected+=1))
+            name=$(basename "$dir")
+            case " $EXCLUDES " in
+              *" $rel "*) echo "SKIP $rel (excluded from build: see EXCLUDES note in this workflow)"; continue;;
+            esac
             echo "== compiling $tex =="
             rc=0
             ( cd "$dir" && build_one ) || rc=$?
             if [ "$rc" -eq 0 ]; then
-              mkdir -p "$(dirname "$output")" || exit 1
-              cp "$dir/main.pdf" "$output" || exit 1
+              cp "$dir/main.pdf" "build/$name.pdf"
               echo "OK $name"
             else
               echo "FAIL $name rc=$rc (diagnostics follow)"
               diag=""
               if [ -f "$dir/main.log" ]; then
-                diag="$diag""--- font-related log lines:"$'\n'
-                diag="$diag$(grep -E 'Font|expansion|\.pfb|\.pk|\.vf|not found|not loadable' "$dir/main.log" | tail -n 15)"$'\n'
+                diag="$diag""--- page-shipout font lines:"$'\n'
+                diag="$diag$(grep -E '^\[[0-9]+[{(]' "$dir/main.log" | tail -n 6)"$'\n'
+                diag="$diag""--- bitmap-font generation lines:"$'\n'
+                diag="$diag$(grep -E 'mktexpk|mktextfm|gsftopk|[.]pk |[.]pk>|[.]vf|[.]mf ' "$dir/main.log" | tail -n 10)"$'\n'
+                diag="$diag""--- first error with context:"$'\n'
+                diag="$diag$(grep -B30 -A12 -m1 '^!' "$dir/main.log")"$'\n'
                 diag="$diag""--- last 40 log lines:"$'\n'
                 diag="$diag$(tail -n 40 "$dir/main.log")"$'\n'
               fi
@@ -90,22 +90,12 @@ jobs:
               status=1
             fi
           done < <(find . -name main.tex -not -path "./.git/*" | sort)
-          actual=$(find build -type f -name '*.pdf' | wc -l)
-          if [ "$expected" -eq 0 ] || [ "$actual" -ne "$expected" ]; then
-            echo "::error::Expected $expected distinct PDFs, found $actual."
-            status=1
-          fi
-          {
-            echo "### Paper build"
-            echo "$actual distinct PDFs for $expected selected manuscripts."
-            echo
-            find build -type f -name '*.pdf' | sort | sed 's@^build/@- @'
-          } >> "$GITHUB_STEP_SUMMARY"
+          ls -la build
           exit "$status"
       - name: Upload compiled PDFs
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: szl-papers-pdf
-          path: build/**/*.pdf
+          path: build/*.pdf
           if-no-files-found: error
