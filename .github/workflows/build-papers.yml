@@ -17,14 +17,14 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-      - name: Install pinned TeX Live set
+      - name: Install TeX Live and scalable fonts
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends texlive-base texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-pictures texlive-bibtex-extra biber
+          sudo apt-get install -y --no-install-recommends texlive-base texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended cm-super lmodern texlive-pictures texlive-bibtex-extra biber
       - name: Compile every paper (fail-closed, per-target report and annotations)
         run: |
           set -uo pipefail
-          export TEXINPUTS=".:$GITHUB_WORKSPACE//:"
+          export TEXINPUTS=".:$GITHUB_WORKSPACE/figurekit:"
           status=0
           mkdir -p build
 
@@ -32,7 +32,7 @@ jobs:
           # - thesis/ouroboros/corpus-v18: scaffold only; the \input targets
           #   chapters/*.tex were never committed to this repository (only
           #   main.tex and data files exist; flagged to the owner).
-          EXCLUDES="thesis/ouroboros/corpus-v18"
+          scaffold="thesis/ouroboros/corpus-v18"
 
           emit_fail() {
             msg=$(printf '%s\n' "$2" | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}' | cut -c1-4000)
@@ -53,15 +53,18 @@ jobs:
           while IFS= read -r tex; do
             dir=$(dirname "$tex")
             rel=$(printf '%s' "$dir" | sed 's|^[.]/||')
-            name=$(basename "$dir")
-            case " $EXCLUDES " in
-              *" $rel "*) echo "SKIP $rel (excluded from build: see EXCLUDES note in this workflow)"; continue;;
-            esac
+            name="$rel"
+            output="build/$rel.pdf"
+            if [ "$rel" = "$scaffold" ] && [ ! -d "$dir/chapters" ]; then
+              echo "::warning file=$rel/main.tex::Corpus v18 scaffold has no tracked chapters directory; PDF unavailable."
+              continue
+            fi
             echo "== compiling $tex =="
             rc=0
             ( cd "$dir" && build_one ) || rc=$?
             if [ "$rc" -eq 0 ]; then
-              cp "$dir/main.pdf" "build/$name.pdf"
+              mkdir -p "$(dirname "$output")" || exit 1
+              cp "$dir/main.pdf" "$output" || exit 1
               echo "OK $name"
             else
               echo "FAIL $name rc=$rc (diagnostics follow)"
@@ -86,5 +89,5 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: szl-papers-pdf
-          path: build/*.pdf
+          path: build/**/*.pdf
           if-no-files-found: error
