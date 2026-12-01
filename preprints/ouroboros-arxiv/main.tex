@@ -21,6 +21,7 @@
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage[backend=biber,style=numeric,sorting=nyt,maxbibnames=8]{biblatex}
+\usepackage{szl-figures} % shared estate figure kit (figurekit/); see FIGURES.md for TEXINPUTS
 \addbibresource{refs.bib}
 
 %% Theorem environments
@@ -921,6 +922,102 @@ Concept DOI (rolling):
 \medskip
 
 \noindent\textit{License:} CC-BY-4.0.
+
+%% ============================================================
+%% Appendix drafted 2026-12-01 with the estate figure kit at the
+%% owner's direction. Every plotted value is a receipted measurement
+%% (figurekit/data/estate-measurements-202611.json). No projections.
+%% ============================================================
+\appendix
+\section{Measured Estate Evidence}\label{app:measured-evidence}
+
+This appendix grounds the receipt thesis of the Dual-Witness Receipt
+Protocol in measured runs from the SZL governed estate. The exact
+plotted values and their receipt identifiers are committed in
+\texttt{figurekit/data/estate-measurements-202611.json} in this
+repository. Provenance: the figures were drafted with the estate's shared
+figure kit by the author's AI assistant at the author's direction;
+nothing in this appendix is projected, simulated, or extrapolated.
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}
+  \begin{axis}[
+    szlbar,
+    width=0.92\linewidth, height=0.42\linewidth,
+    ylabel={heldout cross-entropy},
+    symbolic x coords={canary,r1,r2,r3,r4,r5-ext},
+    xtick=data,
+    x tick label style={rotate=30, anchor=east},
+    title={OU30 training ladder: heldout loss by rung (n{=}100, lower is better)},
+    ymax=1.62]
+    \addplot[szlblue, fill=szlblue] coordinates
+      {(canary,1.5159) (r1,1.3679) (r2,1.3636) (r3,1.5043) (r4,1.4813) (r5-ext,1.4886)};
+  \end{axis}
+  \end{tikzpicture}
+  \caption{Heldout cross-entropy ($n{=}100$) across the OU30 external-base
+  training ladder. The author reports these values in the estate ledger (estate
+  wave-logs commits 96215c07 and 6e98b6f6; frozen battery SHA-256
+  511cd4f9). Rung 2 attains the best heldout loss (1.3636); the
+  external-base rung (r5-ext, 1.4886) does not beat the estate fine-tune
+  lineage.}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}
+  \begin{axis}[
+    szlhbar,
+    width=0.85\linewidth, height=0.45\linewidth,
+    xlabel={Number of affected surfaces},
+    xmax=18,
+    symbolic y coords={body-render,viewport-meta,http-error,unclassified-offscreen,fixed-oversize,overflow,undersized,offscreen},
+    ytick=data,
+    yticklabels={body not rendered,viewport meta missing,http error,unclassified offscreen,fixed content oversize,horizontal overflow,targets undersized,content offscreen},
+    title={v4 public-experience census: failing surfaces by class},
+    legend style={at={(0.5,-0.22)}, anchor=north, legend columns=-1}]
+    \addplot[szlblue, fill=szlblue] coordinates
+      {(3,body-render) (3,viewport-meta) (4,http-error) (6,unclassified-offscreen) (8,fixed-oversize) (12,overflow) (15,undersized) (17,offscreen)};
+  \end{axis}
+  \end{tikzpicture}
+  \caption{Seventy-seven public estate surfaces at the v4 census baseline
+  (GitHub Actions run 46228810048): 38 passing, 39 failing. Bars show
+  overlapping failure classes; a surface can appear in multiple bars. Recorded flag counts are
+  content offscreen 9054, targets undersized 741, horizontal overflow 25,
+  unclassified offscreen 60, fixed content oversize 53, http error 20, viewport meta missing 25,
+  body not rendered 15.}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}
+  \begin{axis}[
+    szlhbar,
+    width=0.85\linewidth, height=0.4\linewidth,
+    xlabel={Number of items},
+    xmax=22,
+    symbolic y coords={ans-abstain,ans-ok,gsm,arc,mmlu},
+    ytick=data,
+    yticklabels={abstain-answer (of 10),answer-ok (of 10),gsm,arc,mmlu},
+    title={First production-route battery: section scores (66/80, invalid 0)},
+    legend style={at={(0.5,-0.2)}, anchor=north, legend columns=-1}]
+    \addplot[szlgreen, fill=szlgreen] coordinates
+      {(10,ans-abstain) (10,ans-ok) (19,gsm) (11,arc) (16,mmlu)};
+    \addplot[szlgray, fill=szlgray!30] coordinates
+      {(0,ans-abstain) (0,ans-ok) (1,gsm) (9,arc) (4,mmlu)};
+    \legend{correct,not correct}
+  \end{axis}
+  \end{tikzpicture}
+  \caption{Section scores for SZL-Khipu-1.5B-abstain on the author's first reported estate
+  battery on the Salad GPU route: 66/80 with zero
+  invalid rows (receipt SHA-256 908892f7; frozen battery SHA-256
+  511cd4f9). Both abstention-answer sections score the intended 10/10.}
+\end{figure}
+
+The training and inference values are transcribed from the author's cited
+internal records. The public census source documents the counted surfaces
+and flags. Together they illustrate different measurement settings; these
+figures do not establish that the protocol was used by every producer.
 
 %% ============================================================
 \printbibliography[heading=bibintoc,title={References}]
