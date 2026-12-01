@@ -932,8 +932,7 @@ Concept DOI (rolling):
 \section{Measured Estate Evidence}\label{app:measured-evidence}
 
 This appendix grounds the receipt thesis of the Dual-Witness Receipt
-Protocol in measured runs from the SZL governed estate. Every plotted
-value is a recorded governance receipt in the estate wave-logs; the exact
+Protocol in measured runs from the SZL governed estate. The exact
 plotted values and their receipt identifiers are committed in
 \texttt{figurekit/data/estate-measurements-202611.json} in this
 repository. Provenance: the figures were drafted with the estate's shared
@@ -957,7 +956,7 @@ nothing in this appendix is projected, simulated, or extrapolated.
   \end{axis}
   \end{tikzpicture}
   \caption{Heldout cross-entropy ($n{=}100$) across the OU30 external-base
-  training ladder. Every value is a recorded governance receipt (estate
+  training ladder. The author reports these values in the estate ledger (estate
   wave-logs commits 96215c07 and 6e98b6f6; frozen battery SHA-256
   511cd4f9). Rung 2 attains the best heldout loss (1.3636); the
   external-base rung (r5-ext, 1.4886) does not beat the estate fine-tune
@@ -970,22 +969,22 @@ nothing in this appendix is projected, simulated, or extrapolated.
   \begin{axis}[
     szlhbar,
     width=0.85\linewidth, height=0.45\linewidth,
-    xlabel={items correct (of 20)},
-    xmax=21,
-    symbolic y coords={body-render,viewport-meta,http-error,fixed-oversize,overflow,undersized,offscreen},
+    xlabel={Number of affected surfaces},
+    xmax=18,
+    symbolic y coords={body-render,viewport-meta,http-error,unclassified-offscreen,fixed-oversize,overflow,undersized,offscreen},
     ytick=data,
-    yticklabels={body not rendered,viewport meta missing,http error,fixed content oversize,horizontal overflow,targets undersized,content offscreen},
+    yticklabels={body not rendered,viewport meta missing,http error,unclassified offscreen,fixed content oversize,horizontal overflow,targets undersized,content offscreen},
     title={v4 public-experience census: failing surfaces by class},
     legend style={at={(0.5,-0.22)}, anchor=north, legend columns=-1}]
     \addplot[szlblue, fill=szlblue] coordinates
-      {(3,body-render) (3,viewport-meta) (4,http-error) (8,fixed-oversize) (12,overflow) (15,undersized) (17,offscreen)};
+      {(3,body-render) (3,viewport-meta) (4,http-error) (6,unclassified-offscreen) (8,fixed-oversize) (12,overflow) (15,undersized) (17,offscreen)};
   \end{axis}
   \end{tikzpicture}
   \caption{Seventy-seven public estate surfaces at the v4 census baseline
   (GitHub Actions run 46228810048): 38 passing, 39 failing. Bars show
-  failing surfaces per responsive-failure class; recorded flag counts are
+  overlapping failure classes; a surface can appear in multiple bars. Recorded flag counts are
   content offscreen 9054, targets undersized 741, horizontal overflow 25,
-  fixed content oversize 53, http error 20, viewport meta missing 25,
+  unclassified offscreen 60, fixed content oversize 53, http error 20, viewport meta missing 25,
   body not rendered 15.}
 \end{figure}
 
@@ -995,7 +994,7 @@ nothing in this appendix is projected, simulated, or extrapolated.
   \begin{axis}[
     szlhbar,
     width=0.85\linewidth, height=0.4\linewidth,
-    xlabel={items correct (of 20)},
+    xlabel={Number of items},
     xmax=22,
     symbolic y coords={ans-abstain,ans-ok,gsm,arc,mmlu},
     ytick=data,
@@ -1005,20 +1004,20 @@ nothing in this appendix is projected, simulated, or extrapolated.
     \addplot[szlgreen, fill=szlgreen] coordinates
       {(10,ans-abstain) (10,ans-ok) (19,gsm) (11,arc) (16,mmlu)};
     \addplot[szlgray, fill=szlgray!30] coordinates
-      {(10,ans-abstain) (10,ans-ok) (1,gsm) (9,arc) (4,mmlu)};
+      {(0,ans-abstain) (0,ans-ok) (1,gsm) (9,arc) (4,mmlu)};
     \legend{correct,not correct}
   \end{axis}
   \end{tikzpicture}
-  \caption{Section scores for SZL-Khipu-1.5B-abstain on the first estate
-  battery measured on the production Salad GPU route: 66/80 with zero
+  \caption{Section scores for SZL-Khipu-1.5B-abstain on the author's first reported estate
+  battery on the Salad GPU route: 66/80 with zero
   invalid rows (receipt SHA-256 908892f7; frozen battery SHA-256
   511cd4f9). Both abstention-answer sections score the intended 10/10.}
 \end{figure}
 
-All three measurements were produced by governed agents operating under
-the receipt protocol this paper formalizes: each run mints an append-only
-receipt before any claim is recorded, and the receipts cited above are
-hash-addressed (SHA-256) in the estate ledger.
+The training and inference values are transcribed from the author's cited
+internal records. The public census source documents the counted surfaces
+and flags. Together they illustrate different measurement settings; these
+figures do not establish that the protocol was used by every producer.
 
 %% ============================================================
 \printbibliography[heading=bibintoc,title={References}]

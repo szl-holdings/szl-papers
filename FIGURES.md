@@ -1,9 +1,8 @@
 # Figures at SZL Papers
 
-**Investor summary.** Every paper in this corpus now builds to PDF in
-CI, and paper figures are drawn only from measured, receipted data.
-Each graph cites the governance receipt it was computed from: no
-projections, no simulated results, no marketing curves.
+**Investor summary.** CI attempts a PDF build for each paper. The public census figures cite a
+linked source. The training and inference figures identify the internal
+measurements reported by the author; their primary files are not included.
 
 **For developers.**
 
@@ -20,7 +19,7 @@ projections, no simulated results, no marketing curves.
 To build a paper locally from its directory:
 
 ```
-TEXINPUTS="<repo-root>//:" pdflatex main.tex
+TEXINPUTS=".:<repo-root>/figurekit:" pdflatex main.tex
 ```
 
 To add a figure to a paper: use the kit styles, plot only committed
