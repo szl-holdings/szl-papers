@@ -44,7 +44,13 @@ jobs:
             if [ -f main.bcf ]; then
               biber main >biber.out 2>&1 || return 2
             elif grep -q '\\bibdata{' main.aux 2>/dev/null; then
-              bibtex main >bibtex.out 2>&1 || return 3
+              # BibTeX treats a citation-free AUX tree as an error. Run it only
+              # when the manuscript or an included chapter requested entries.
+              if grep -rFq --include='*.aux' '\citation{' .; then
+                bibtex main >bibtex.out 2>&1 || return 3
+              else
+                echo "No BibTeX citation directives in $PWD"
+              fi
             fi
             pdflatex -interaction=nonstopmode -halt-on-error ./main.tex >/dev/null 2>&1 || return 1
             pdflatex -interaction=nonstopmode -halt-on-error ./main.tex >/dev/null 2>&1 || return 1
