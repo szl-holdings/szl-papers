@@ -17,22 +17,23 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-      - name: Install pinned TeX Live set
+      - name: Install TeX Live and scalable fonts
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends texlive-base texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-pictures texlive-bibtex-extra biber
+          sudo apt-get install -y --no-install-recommends texlive-base texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended cm-super lmodern texlive-pictures texlive-bibtex-extra biber
       - name: Compile every paper (fail-closed, per-target report and annotations)
         run: |
           set -uo pipefail
           export TEXINPUTS=".:$GITHUB_WORKSPACE/figurekit:"
           status=0
+          expected=0
           mkdir -p build
 
           # Papers excluded from the fail-closed build, with public reasons:
           # - thesis/ouroboros/corpus-v18: scaffold only; the \input targets
           #   chapters/*.tex were never committed to this repository (only
           #   main.tex and data files exist; flagged to the owner).
-          EXCLUDES="thesis/ouroboros/corpus-v18"
+          scaffold="thesis/ouroboros/corpus-v18"
 
           emit_fail() {
             msg=$(printf '%s\n' "$2" | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}' | cut -c1-4000)
@@ -44,7 +45,13 @@ jobs:
             if [ -f main.bcf ]; then
               biber main >biber.out 2>&1 || return 2
             elif grep -q '\\bibdata{' main.aux 2>/dev/null; then
-              bibtex main >bibtex.out 2>&1 || return 3
+              # BibTeX treats a citation-free AUX tree as an error. Run it only
+              # when the manuscript or an included chapter requested entries.
+              if grep -rFq --include='*.aux' '\citation{' .; then
+                bibtex main >bibtex.out 2>&1 || return 3
+              else
+                echo "No BibTeX citation directives in $PWD"
+              fi
             fi
             pdflatex -interaction=nonstopmode -halt-on-error ./main.tex >/dev/null 2>&1 || return 1
             pdflatex -interaction=nonstopmode -halt-on-error ./main.tex >/dev/null 2>&1 || return 1
@@ -53,15 +60,19 @@ jobs:
           while IFS= read -r tex; do
             dir=$(dirname "$tex")
             rel=$(printf '%s' "$dir" | sed 's|^[.]/||')
-            name=$(basename "$dir")
-            case " $EXCLUDES " in
-              *" $rel "*) echo "SKIP $rel (excluded from build: see EXCLUDES note in this workflow)"; continue;;
-            esac
+            name="$rel"
+            output="build/$rel.pdf"
+            if [ "$rel" = "$scaffold" ] && [ ! -d "$dir/chapters" ]; then
+              echo "::warning file=$rel/main.tex::Corpus v18 scaffold has no tracked chapters directory; PDF unavailable."
+              continue
+            fi
+            ((expected+=1))
             echo "== compiling $tex =="
             rc=0
             ( cd "$dir" && build_one ) || rc=$?
             if [ "$rc" -eq 0 ]; then
-              cp "$dir/main.pdf" "build/$name.pdf"
+              mkdir -p "$(dirname "$output")" || exit 1
+              cp "$dir/main.pdf" "$output" || exit 1
               echo "OK $name"
             else
               echo "FAIL $name rc=$rc (diagnostics follow)"
@@ -79,12 +90,22 @@ jobs:
               status=1
             fi
           done < <(find . -name main.tex -not -path "./.git/*" | sort)
-          ls -la build
+          actual=$(find build -type f -name '*.pdf' | wc -l)
+          if [ "$expected" -eq 0 ] || [ "$actual" -ne "$expected" ]; then
+            echo "::error::Expected $expected distinct PDFs, found $actual."
+            status=1
+          fi
+          {
+            echo "### Paper build"
+            echo "$actual distinct PDFs for $expected selected manuscripts."
+            echo
+            find build -type f -name '*.pdf' | sort | sed 's@^build/@- @'
+          } >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
       - name: Upload compiled PDFs
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: szl-papers-pdf
-          path: build/*.pdf
+          path: build/**/*.pdf
           if-no-files-found: error
