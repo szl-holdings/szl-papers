@@ -2,10 +2,10 @@ name: build-papers
 
 on:
   pull_request:
-    paths: ["**/*.tex", "figurekit/**", ".github/workflows/build-papers.yml"]
+    paths: ["**/*.tex", "**/*.bib", "figurekit/**", ".github/workflows/build-papers.yml"]
   push:
     branches: [main]
-    paths: ["**/*.tex", "figurekit/**", ".github/workflows/build-papers.yml"]
+    paths: ["**/*.tex", "**/*.bib", "figurekit/**", ".github/workflows/build-papers.yml"]
 
 permissions:
   contents: read
@@ -21,22 +21,46 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-pictures texlive-bibtex-extra biber
-      - name: Compile every paper (fail-closed, per-target report)
+      - name: Compile every paper (fail-closed, per-target report and annotations)
         run: |
           set -uo pipefail
           export TEXINPUTS="$GITHUB_WORKSPACE//:.//:"
           status=0
           mkdir -p build
+
+          emit_fail() {
+            msg=$(printf '%s\n' "$2" | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}' | cut -c1-4000)
+            echo "::error::PAPER BUILD FAILURE: $1 did not compile. Last log lines: $msg"
+          }
+
+          build_one() {
+            pdflatex -interaction=nonstopmode -halt-on-error main.tex >/dev/null 2>&1 || return 1
+            if [ -f main.bcf ]; then
+              biber main >biber.out 2>&1 || return 2
+            elif grep -q '\\bibdata{' main.aux 2>/dev/null; then
+              bibtex main >bibtex.out 2>&1 || return 3
+            fi
+            pdflatex -interaction=nonstopmode -halt-on-error main.tex >/dev/null 2>&1 || return 1
+            pdflatex -interaction=nonstopmode -halt-on-error main.tex >/dev/null 2>&1 || return 1
+          }
+
           while IFS= read -r tex; do
             dir=$(dirname "$tex")
             name=$(basename "$dir")
             echo "== compiling $tex =="
-            if ( cd "$dir" &&                  pdflatex -interaction=nonstopmode -halt-on-error main.tex >/dev/null 2>&1 &&                  biber main >/dev/null 2>&1 &&                  pdflatex -interaction=nonstopmode -halt-on-error main.tex >/dev/null 2>&1 &&                  pdflatex -interaction=nonstopmode -halt-on-error main.tex >/dev/null 2>&1 ); then
+            rc=0
+            ( cd "$dir" && build_one ) || rc=$?
+            if [ "$rc" -eq 0 ]; then
               cp "$dir/main.pdf" "build/$name.pdf"
               echo "OK $name"
             else
-              echo "FAIL $name (log tail follows)"
-              ( cd "$dir" && tail -n 30 main.log 2>/dev/null ) || true
+              echo "FAIL $name rc=$rc (log tail follows)"
+              diag=""
+              [ -f "$dir/main.log" ] && diag="$diag$(tail -n 20 "$dir/main.log")"$'\n'
+              [ -f "$dir/biber.out" ] && diag="$diag$(tail -n 20 "$dir/biber.out")"$'\n'
+              [ -f "$dir/bibtex.out" ] && diag="$diag$(tail -n 15 "$dir/bibtex.out")"$'\n'
+              printf '%s\n' "$diag"
+              emit_fail "$name" "$diag"
               status=1
             fi
           done < <(find . -name main.tex -not -path "./.git/*" | sort)
