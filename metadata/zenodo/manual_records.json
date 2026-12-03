@@ -1,0 +1,46 @@
+{
+  "schema": "szl.manual-zenodo-records/v1",
+  "records": [
+    {
+      "record_id": 24705786,
+      "doi": "10.5281/zenodo.24705786",
+      "concept_doi": "10.5281/zenodo.24705785",
+      "title": "A9 synthetic scorer challenge: original known-good and always-pass failure receipts",
+      "creator": "SZL Holdings",
+      "resource_type": "dataset",
+      "license": "CC0-1.0",
+      "published": "2026-12-03",
+      "url": "https://zenodo.org/records/24705786",
+      "deposit_method": "manual",
+      "github_release_tag": null,
+      "scope": "Original synthetic scorer failure and intact-control receipts only; not a joint manuscript or biological validation.",
+      "archive": {
+        "filename": "SZL_A9_Synthetic_Receipt_Preview_v2.zip",
+        "bytes": 2988,
+        "sha256": "cb2170d217e8fdd4019e015fb6027f1ebabda0a62d643dbe524906082bd2a4a3",
+        "members": [
+          {
+            "name": "README.md",
+            "bytes": 2660,
+            "sha256": "39a10b989c5a118db90c81bc9b42d7db471e6364a3b65fec74b4a48f2807b28d"
+          },
+          {
+            "name": "SHA256SUMS.txt",
+            "bytes": 241,
+            "sha256": "30b485f55d61ed3d9a18b68069c0fe7ba96157277e2a499bc779d2e199d74e0c"
+          },
+          {
+            "name": "always-pass.json",
+            "bytes": 1287,
+            "sha256": "1431a77a7cdfadc1cbbd03dab125486a320284e41322e1b6e4b600e2e37ea4c0"
+          },
+          {
+            "name": "known-good.json",
+            "bytes": 1283,
+            "sha256": "77ab3c60c340a519fc3e8d060c7e649f8682731d9681367316d9346193afcab7"
+          }
+        ]
+      }
+    }
+  ]
+}
