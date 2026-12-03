@@ -94,6 +94,12 @@ deployment, or claim promotion.
 
 ---
 
+## Published synthetic evidence datasets
+
+- **[A9 synthetic scorer challenge: original known-good and always-pass failure receipts](https://doi.org/10.5281/zenodo.24705786)** ? SZL Holdings, 2026-12-03, Zenodo, CC0. This manually deposited dataset preserves original synthetic receipts and their checksums; it is not a joint paper or evidence of biological validation. [Verified record and archive hashes](metadata/zenodo/manual_records.json).
+
+---
+
 ## Cite this work
 
 ```bibtex
