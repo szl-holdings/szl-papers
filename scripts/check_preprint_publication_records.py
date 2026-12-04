@@ -102,7 +102,7 @@ EXPECTED_DECEMBER = {
         "title": "Four Losses and a Null: A Receipt-Native, Pre-Registered Audit of Small-Model SFT and Post-Hoc Selective Answering",
         "repository_url": "https://github.com/szl-holdings/szl-papers",
         "github_release_tag": "frontier-negative-results-v1.0.0",
-        "github_release_published_at": "1970-01-01T00:00:00Z",
+        "github_release_published_at": "2026-12-04T18:39:26Z",
         "version": "1.0.0",
         "publication_date": "2026-12-04",
         "pages": 15,
