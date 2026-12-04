@@ -1,16 +1,6 @@
 {
   "records": [
     {
-      "record_id": 23089536,
-      "doi": "10.5281/zenodo.23089536",
-      "concept_doi": "10.5281/zenodo.20567256",
-      "title": "Governed Type-Safe Triage: Qwen3.5-0.8B LoRA Distillation with a Refusal-Preserving Evaluation Gate",
-      "version": "1.0.0",
-      "published": "2026-10-01",
-      "url": "https://zenodo.org/records/23089536",
-      "tag": "typesafe-triage-v1.0.1"
-    },
-    {
       "record_id": 24841935,
       "doi": "10.5281/zenodo.24841935",
       "concept_doi": "10.5281/zenodo.24841934",
@@ -19,6 +9,16 @@
       "published": "2026-12-04",
       "url": "https://zenodo.org/records/24841935",
       "tag": "frontier-negative-results-v1.0.0"
+    },
+    {
+      "record_id": 23089536,
+      "doi": "10.5281/zenodo.23089536",
+      "concept_doi": "10.5281/zenodo.20567256",
+      "title": "Governed Type-Safe Triage: Qwen3.5-0.8B LoRA Distillation with a Refusal-Preserving Evaluation Gate",
+      "version": "1.0.0",
+      "published": "2026-10-01",
+      "url": "https://zenodo.org/records/23089536",
+      "tag": "typesafe-triage-v1.0.1"
     }
   ]
 }
