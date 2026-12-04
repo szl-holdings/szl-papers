@@ -47,14 +47,14 @@ Machine-readable identities and lifecycle boundaries are recorded in
 file is an aggregate index; the repository-wide `CITATION.cff` and
 `.zenodo.json` retain their existing repository-level identities.
 
-These two archived preprints are distinct from the two arXiv submission
+These two archived preprints are distinct from the arXiv submission
 packages below.
 
 ---
 
 ## arXiv submission line (preprint packages, not yet posted)
 
-Two distinct papers are recommended for the current arXiv wave under [`thesis/arxiv/`](thesis/arxiv/) (each has `main.tex`, `references.bib`, `ARXIV_METADATA.md`). **Neither is posted to arXiv yet** — arXiv requires the founder to submit manually; see [`ARXIV_SUBMISSION_GUIDE.md`](ARXIV_SUBMISSION_GUIDE.md). The older GPD v26 package remains preserved as source but is held back because it overlaps the umbrella thesis line. The Zenodo concept DOI ([10.5281/zenodo.19944926](https://doi.org/10.5281/zenodo.19944926)) identifies the broader program, not either paper.
+Three papers (P1, P2, P5) are recommended for the current arXiv wave under [`thesis/arxiv/`](thesis/arxiv/) (`main.tex` + `ARXIV_METADATA.md` each; P1/P2 also carry `references.bib`). **None is posted to arXiv yet** — arXiv requires the founder to submit manually; see [`ARXIV_SUBMISSION_GUIDE.md`](ARXIV_SUBMISSION_GUIDE.md). The older GPD v26 package remains preserved as source but is held back because it overlaps the umbrella thesis line. The Zenodo concept DOI ([10.5281/zenodo.19944926](https://doi.org/10.5281/zenodo.19944926)) identifies the broader program, not either paper.
 
 | Paper | Title | Primary arXiv | Lean grounding | Status |
 |-------|-------|---------------|----------------|--------|
@@ -84,3 +84,17 @@ The repository thesis lineage lives under [`thesis/`](thesis/) and [`thesis/ouro
 
 *Signed-off-by: Yachay <yachay@szlholdings.ai>*
 *Co-Authored-By: SZL Unified Thesis Collective · Perplexity Computer Agent <agent@perplexity.ai>*
+
+---
+
+## Zenodo-published preprint joining the arXiv wave (P5)
+
+P5 belongs to the recommended arXiv wave (P1, P2, P5) above. The row lives here,
+below the v26 review-ledger pinned lines (61, 77, 81), because the locked ledger
+pins verbatim quotes to exact line numbers in the regions above; new entries must
+not shift them.
+
+| Paper | Title | Primary arXiv | Lean grounding | Status |
+|-------|-------|---------------|----------------|--------|
+| **P5** | Four Losses and a Null: A Receipt-Native, Pre-Registered Audit of Small-Model SFT and Post-Hoc Selective Answering | `cs.LG` (x-list cs.CL/cs.AI/cs.CY) | None; receipt-native SFT + post-hoc selective-answering audit against a frozen Qwen3.5-9B base with pre-registered gates; companion dataset [SZLHOLDINGS/frontier-negative-results-2026-12](https://huggingface.co/datasets/SZLHOLDINGS/frontier-negative-results-2026-12) | **Zenodo-published 2026-12-04: [10.5281/zenodo.24841935](https://doi.org/10.5281/zenodo.24841935) (concept [10.5281/zenodo.24841934](https://doi.org/10.5281/zenodo.24841934)), 15 pp, CC-BY-4.0; arXiv submission pending (founder-manual); no arXiv identifier implied** |
+

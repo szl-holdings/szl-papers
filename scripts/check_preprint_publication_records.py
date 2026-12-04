@@ -95,6 +95,21 @@ EXPECTED_NOVEMBER = {
     },
 }
 
+EXPECTED_DECEMBER = {
+    "10.5281/zenodo.24841935": {
+        "paper_id": "frontier-negative-results",
+        "concept_doi": "10.5281/zenodo.24841934",
+        "title": "Four Losses and a Null: A Receipt-Native, Pre-Registered Audit of Small-Model SFT and Post-Hoc Selective Answering",
+        "repository_url": "https://github.com/szl-holdings/szl-papers",
+        "github_release_tag": "frontier-negative-results-v1.0.0",
+        "github_release_published_at": "2026-12-04T18:39:26Z",
+        "version": "1.0.0",
+        "publication_date": "2026-12-04",
+        "pages": 15,
+    },
+}
+
+
 REQUIRED_FIELDS = {
     "paper_id",
     "title",
@@ -181,7 +196,11 @@ def validate(data: dict, citation_text: str, zenodo_data: dict) -> list[str]:
         seen_version_dois.add(version_doi)
         seen_concept_dois.add(concept_doi)
 
-        expected = EXPECTED.get(version_doi) or EXPECTED_NOVEMBER.get(version_doi)
+        expected = (
+            EXPECTED.get(version_doi)
+            or EXPECTED_NOVEMBER.get(version_doi)
+            or EXPECTED_DECEMBER.get(version_doi)
+        )
         if expected is None:
             errors.append(f"unrecognized registered preprint DOI: {version_doi}")
         else:
@@ -222,6 +241,20 @@ def validate(data: dict, citation_text: str, zenodo_data: dict) -> list[str]:
                 "github_release_tag": EXPECTED_NOVEMBER[version_doi]["github_release_tag"],
                 "immutable_archive": True,
             }
+        elif version_doi in EXPECTED_DECEMBER:
+            exact_contract = {
+                "version": "1.0.0",
+                "publication_date": "2026-12-04",
+                "publication_type": "preprint",
+                "peer_reviewed": False,
+                "lifecycle": "PUBLISHED_PREPRINT_NOT_PEER_REVIEWED",
+                "zenodo_status": "published",
+                "license": "CC-BY-4.0",
+                "pages": 15,
+                "repository_archived": True,
+                "github_release_tag": EXPECTED_DECEMBER[version_doi]["github_release_tag"],
+                "immutable_archive": True,
+            }
         else:
             exact_contract = {
                 "version": "0.1.0",
@@ -244,9 +277,9 @@ def validate(data: dict, citation_text: str, zenodo_data: dict) -> list[str]:
         if not isinstance(caveat, str) or "new immutable Zenodo version" not in caveat:
             errors.append(f"{label} must preserve the embedded-PDF metadata caveat")
 
-    if seen_version_dois != set(EXPECTED) | set(EXPECTED_NOVEMBER):
-        missing = sorted(set(EXPECTED) - seen_version_dois)
-        extra = sorted(seen_version_dois - set(EXPECTED))
+    if seen_version_dois != set(EXPECTED) | set(EXPECTED_NOVEMBER) | set(EXPECTED_DECEMBER):
+        missing = sorted((set(EXPECTED) | set(EXPECTED_NOVEMBER) | set(EXPECTED_DECEMBER)) - seen_version_dois)
+        extra = sorted(seen_version_dois - (set(EXPECTED) | set(EXPECTED_NOVEMBER) | set(EXPECTED_DECEMBER)))
         if missing:
             errors.append(f"missing required version DOIs: {', '.join(missing)}")
         if extra:
