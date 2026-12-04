@@ -9,6 +9,16 @@
       "published": "2026-10-01",
       "url": "https://zenodo.org/records/23089536",
       "tag": "typesafe-triage-v1.0.1"
+    },
+    {
+      "record_id": 24841935,
+      "doi": "10.5281/zenodo.24841935",
+      "concept_doi": "10.5281/zenodo.24841934",
+      "title": "Four Losses and a Null: A Receipt-Native, Pre-Registered Audit of Small-Model SFT and Post-Hoc Selective Answering",
+      "version": "1.0.0",
+      "published": "2026-12-04",
+      "url": "https://zenodo.org/records/24841935",
+      "tag": "frontier-negative-results-v1.0.0"
     }
   ]
 }

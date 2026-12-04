@@ -47,20 +47,21 @@ Machine-readable identities and lifecycle boundaries are recorded in
 file is an aggregate index; the repository-wide `CITATION.cff` and
 `.zenodo.json` retain their existing repository-level identities.
 
-These two archived preprints are distinct from the two arXiv submission
+These two archived preprints are distinct from the arXiv submission
 packages below.
 
 ---
 
 ## arXiv submission line (preprint packages, not yet posted)
 
-Two distinct papers are recommended for the current arXiv wave under [`thesis/arxiv/`](thesis/arxiv/) (each has `main.tex`, `references.bib`, `ARXIV_METADATA.md`). **Neither is posted to arXiv yet** — arXiv requires the founder to submit manually; see [`ARXIV_SUBMISSION_GUIDE.md`](ARXIV_SUBMISSION_GUIDE.md). The older GPD v26 package remains preserved as source but is held back because it overlaps the umbrella thesis line. The Zenodo concept DOI ([10.5281/zenodo.19944926](https://doi.org/10.5281/zenodo.19944926)) identifies the broader program, not either paper.
+Three papers (P1, P2, P5) are recommended for the current arXiv wave under [`thesis/arxiv/`](thesis/arxiv/) (`main.tex` + `ARXIV_METADATA.md` each; P1/P2 also carry `references.bib`). **None is posted to arXiv yet** — arXiv requires the founder to submit manually; see [`ARXIV_SUBMISSION_GUIDE.md`](ARXIV_SUBMISSION_GUIDE.md). The older GPD v26 package remains preserved as source but is held back because it overlaps the umbrella thesis line. The Zenodo concept DOI ([10.5281/zenodo.19944926](https://doi.org/10.5281/zenodo.19944926)) identifies the broader program, not either paper.
 
 | Paper | Title | Primary arXiv | Lean grounding | Status |
 |-------|-------|---------------|----------------|--------|
 | **P1** | Verifiable Append-Only Governance: Kernel-Proven Acyclicity, FIFO Reception, and Emit Monotonicity for AI Decision Receipts | `cs.LO` (x-list cs.CR/cs.DC/cs.LG) | F4 `f4_khipu_dag_acyclic_preserved`, F7 `f7_chaski_fifo_order`, F22 `f22_khipu_emit_monotone`, `locked_count_eight`; proof snapshot `5cfaf9a3…` | **20-page PDF verified; human submission pending** |
 | **P2** | A Lean 4 Audit of Graph-Shaped Governance: Permutation-Safe Score Aggregation, 1-WL Factoring, Geometric Contraction, and Finite-Frontier Bounds | `cs.LO` (x-list cs.LG/cs.DM) | 25-declaration evidence ledger at merge `8de25baf…`: 17 focal graph/metric declarations plus 8 contextual information declarations; topology blindness, conditional WL factoring, countdown scope, and non-spectral contraction disclosed | **23-page PDF verified; human submission pending** |
 | **P3 (hold)** | Governed Post-Determinism: A Unified Theory of Verifiable Autonomy (Ouroboros Thesis v26, Locked-Eight Edition) | `cs.LO` (x-list cs.CR/cs.LG/math.OC) | locked-8 + Theorem U + Wave-23 `khipu_quorum_safety_conditional` | **Preserved, not in the current two-paper wave; overlap review required** |
+| **P5** | Four Losses and a Null: A Receipt-Native, Pre-Registered Audit of Small-Model SFT and Post-Hoc Selective Answering | `cs.LG` (x-list cs.CL/cs.AI/cs.CY) | None; receipt-native SFT + post-hoc selective-answering audit against a frozen Qwen3.5-9B base with pre-registered gates; companion dataset [SZLHOLDINGS/frontier-negative-results-2026-12](https://huggingface.co/datasets/SZLHOLDINGS/frontier-negative-results-2026-12) | **Zenodo-published 2026-12-04: [10.5281/zenodo.24841935](https://doi.org/10.5281/zenodo.24841935) (concept [10.5281/zenodo.24841934](https://doi.org/10.5281/zenodo.24841934)), 15 pp, CC-BY-4.0; arXiv submission pending (founder-manual); no arXiv identifier implied** |
 
 ---
 

@@ -176,6 +176,29 @@
       "github_release_published_at": "2026-11-07T02:12:55Z",
       "immutable_archive": true,
       "embedded_pdf_metadata_caveat": "No PDF was deposited; the v2 record carries the corrected Markdown source. The v1 files cited draft-deposit DOIs that were never published; correction required this new immutable Zenodo version."
+    },
+    {
+      "paper_id": "frontier-negative-results",
+      "title": "Four Losses and a Null: A Receipt-Native, Pre-Registered Audit of Small-Model SFT and Post-Hoc Selective Answering",
+      "version": "1.0.0",
+      "publication_date": "2026-12-04",
+      "publication_type": "preprint",
+      "peer_reviewed": false,
+      "lifecycle": "PUBLISHED_PREPRINT_NOT_PEER_REVIEWED",
+      "version_doi": "10.5281/zenodo.24841935",
+      "version_doi_url": "https://doi.org/10.5281/zenodo.24841935",
+      "concept_doi": "10.5281/zenodo.24841934",
+      "concept_doi_url": "https://doi.org/10.5281/zenodo.24841934",
+      "zenodo_record_url": "https://zenodo.org/records/24841935",
+      "zenodo_status": "published",
+      "license": "CC-BY-4.0",
+      "pages": 15,
+      "pdf_sha256": "c647088d5b2e7d5c48f230ea7b33655de078ccd5e12750fbed833e5bc166b1ce",
+      "repository_url": "https://github.com/szl-holdings/szl-papers/tree/main/thesis/arxiv/frontier-negative-results",
+      "companion_dataset": "https://huggingface.co/datasets/SZLHOLDINGS/frontier-negative-results-2026-12",
+      "umbrella_concept_doi": "10.5281/zenodo.19944926",
+      "arxiv_posted": false,
+      "honesty_disclosures": "Compiled 15 pp vs ~25 pp estimate disclosed; r19b rank/alpha receipt-vs-summary discrepancy resolved by receipt primacy (Section 5.4); base re-measurement band; verdicts HOLD at every gate."
     }
   ],
   "note": "This aggregate-repository index records the later publication identities without rewriting deposited files, minting records, or assigning either paper's identity to the szl-papers repository as a whole."
