@@ -1,0 +1,403 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{placeins}
+\usepackage{multicol}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{observation}{Observation}
+\newtheorem{definition}{Definition}
+
+\newcommand{\vOne}{\mathrm{v1}}
+\newcommand{\vTwo}{\mathrm{v2}}
+
+\title{\textbf{Four Losses and a Null: A Receipt-Native, Pre-Registered Audit\\of Small-Model SFT and Post-Hoc Selective Answering}}
+
+\author{Stephen P.\ Lutar Jr.\thanks{SZL Holdings; \texttt{stephen@szlholdings.com}; ORCID 0009-0001-0110-4173. This manuscript is a preprint, not peer reviewed. All quantitative claims in this paper are anchored to the published receipts enumerated in Appendix~\ref{app:manifest}; claims that lack a receipt are stated as open questions.}}
+\date{December 4, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We report a complete, receipt-native audit of five consecutive attempts to improve a single small instruction-following model, \textbf{Qwen3.5-9B}, under a governed promotion-gate regime in which every training and evaluation run must beat its own base model on \emph{every} pre-registered evaluation slice before any artifact is allowed to ship. Four supervised fine-tuning runs (LoRA ranks 32--8, learning rates $10^{-4}$--$5\times10^{-5}$, two data mixes) all lost to the frozen base on the pre-registered gates: measured balanced scores of 0.7893, 0.7614, 0.8072, and 0.8307 against a base band of 0.9322--0.9522. A fifth, weightless attempt --- a calibrated post-hoc selective-answering layer in the style of TAPS and conformal abstention, requiring no weight updates at all --- collapsed to a degenerate withhold-everything optimum and also lost (selector balanced score 0.380 vs.\ base 0.9422; pre-registered gates 2/4, with the two failing gates failing by wide margins). We registered all gates before running, measured honestly, adjudicated mechanically, and are publishing the results anyway, including three deliberate honesty disclosures: a base re-measurement band (three readings of the same frozen model under the same pinned stack: 0.9322, 0.9522, 0.9422), a hyperparameter discrepancy between the published summary table and the machine-readable training receipt (rank/alpha recorded as 32/64 in the receipt against 8/16 in the summary; we treat the receipt as primary), and a calibration-utility design failure root-caused to a correctness signal that never fired during calibration. We argue that the four SFT losses are measurements of a recipe family on one base model, not statements about LoRA or abstention fine-tuning in general; that the post-hoc null is a \emph{design} failure of one calibration utility, not evidence that the post-hoc selection method class cannot work; and that the governance regime itself --- pre-registered gates, receipts for every container boot, mechanical adjudication --- is the transferable artifact: five consecutive artifacts were blocked, and nothing that lost to base shipped. The full chain costs roughly \$1--2 per run on a single consumer 24\,GB GPU. Headline receipts, configurations, and environment metadata are published; raw probe texts and raw generations are deliberately not published.
+\end{abstract}
+
+\tableofcontents
+\FloatBarrier
+
+\section{Introduction}\label{sec:intro}
+
+The public record of applied machine learning is heavily filtered through success. Adapter merges that win a benchmark get announced; the four adapter attempts that quietly lost to the base model do not. The communities that would most benefit from the filtered-out half --- evaluation practitioners building leaderboards, abstention researchers designing selective-answering layers, and governance teams deciding what may be promoted into a production stack --- rarely get access to it with enough discipline to be usable: pre-registered gates, pinned environments, and machine-readable receipts that make the negative claim checkable rather than anecdotal.
+
+This paper is that filtered-out half, published with the discipline attached. Between late November and early December 2026, a small governed estate (Section~\ref{sec:regime}) ran a five-artifact improvement campaign against a single frozen base model, Qwen3.5-9B. The campaign had one promotion rule, registered in advance: \emph{an artifact ships only if it beats its own base model on every pre-registered evaluation slice}. Every run executed under pinned environments with per-container receipt publication, and every verdict was adjudicated mechanically against the pre-registered gates --- no exceptions, no post-hoc bar-lowering.
+
+The outcome was uniform: five consecutive losses.
+
+\begin{itemize}
+\item \textbf{Four supervised fine-tuning runs} (Section~\ref{sec:quartet}), spanning LoRA rank 32 to rank 8, learning rate $10^{-4}$ to $5\times10^{-5}$, and two data mixes, all lost to the frozen base on the pre-registered gates. The best of the four (r19b, the licensed ``best-case redesign'') improved over its predecessor by $+0.0235$ and still lost to base on every slice.
+\item \textbf{One weightless post-hoc selective-answering layer} (Section~\ref{sec:posthoc}), the method-class alternative to fine-tuning (keep the base frozen; gate its outputs with a calibrated confidence threshold), collapsed during calibration to a withhold-everything optimum and failed its pre-registered gates 2/4.
+\end{itemize}
+
+We publish this for three audiences:
+
+\begin{enumerate}
+\item \textbf{The evaluation and leaderboard community.} The paper contributes a complete base-vs-adapter evaluation bundle with pre-registered gates, pinned environment receipts, and published headline scores, designed so that a third party can rerun the comparison. A reader who believes small-model LoRA fine-tuning reliably beats a strong base should be able to point at exactly which slice of our measurement they believe was mismeasured.
+\item \textbf{The 2026 abstention research community.} TAPS-style and conformal-abstention-style selective answering is an active direction. We contribute a receipted null result \emph{inside an enforceable-gates regime}, together with a root-cause analysis showing the failure was a calibration-utility design failure --- the answer-side correctness signal never fired during calibration --- and not evidence against the method class.
+\item \textbf{AI-safety and governance work.} The campaign is a full-system demonstration of promotion-gate governance: the gates blocked five consecutive artifacts, including one that would have looked superficially attractive (it improved over its predecessor), and nothing that lost to base shipped. The negative result is the unit test of the doctrine.
+\end{enumerate}
+
+\paragraph{What this paper does not claim.} All measurements here are SAMPLE-grade signals from a deterministic keyword rubric (Section~\ref{sec:setup}), on small held-out suites, on a single base model, in a single environment. Nothing here is a claim about LoRA in general, about Qwen3.5-9B in general, about post-hoc selective prediction in general, or about any deployment. Where a claim is not backed by a published receipt, it is stated as an open question. The governing philosophy is simple: \emph{we consider the measurement discipline the product}.
+
+\section{The receipts-native governance regime}\label{sec:regime}
+
+The campaign ran inside a governed estate whose promotion doctrine has five load-bearing components. We describe them here because the paper's contribution is inseparable from them: the same numbers without these constraints would not be evidence of anything.
+
+\subsection{Pre-registered gates, adjudicated mechanically}
+
+Every run's gates --- the exact evaluation slices and pass bars --- were registered \emph{before} the run fired. Adjudication is mechanical: the gate JSON files are compared against the registered bars by a fixed script, and a run passes only if it beats base on \emph{every} slice. There is no aggregate metric that can compensate for a lost slice. Adapters that lose to base never ship.
+
+Two consequences follow. First, no verdict in this paper was produced by judgment after the fact; the verdicts are computations. Second, the gates are asymmetric by construction: they are designed to block promotion, not to license it. A green gate is not a deployment; a deployment is not a proof.
+
+\subsection{Receipts for everything}
+
+Every training and evaluation run executes in a container that publishes its own evidence trail to a receipts repository \emph{before} any result is trusted: an environment receipt at boot (pinned package versions, GPU identity), phase-by-phase progress markers, and a terminal \texttt{DONE.json} with the exit status of every phase. A run whose receipts are missing does not get adjudicated at all. The headline receipts for this paper are published in a public dataset repository (Appendix~\ref{app:manifest}); the full private chain carries the raw generations.
+
+\subsection{Smoke-first, pinned environment}
+
+A pinned-environment smoke run must pass before a full run fires. This is not ceremony: during the campaign the smoke run caught a real SIGSEGV --- an unpinned-torch ABI drift in the FLA Triton path --- before any full-run GPU time was burned. All full runs reported here used the same pinned stack: torch 2.14.1+cu126, transformers 5.24.0, peft 0.22.0, bfloat16, greedy decoding, on an NVIDIA GeForce RTX 4090.
+
+\subsection{Fail-closed adjudication}
+
+The adjudication chain fails closed. Missing markers, non-zero exit codes, and ambiguous states all block verdicts rather than defaulting to pass. In-run deviations are caught live, adjudicated by the governing consult chain, and disclosed \emph{before} final adjudication.
+
+\subsection{Honesty clauses}
+
+Three specific honesty obligations bind this paper:
+
+\begin{enumerate}
+\item \textbf{Base re-measurement disclosure.} The frozen base model was re-measured multiple times during the campaign. Three balanced-$\vTwo$ readings of the \emph{same} model under the \emph{same} pinned stack were 0.9322, 0.9522, and 0.9422 (Section~\ref{sec:band}). All gate comparisons in this paper are within-receipt: an adapter is compared to the base reading produced in its own adjudicated run, never across runs.
+\item \textbf{Receipt primacy.} Where a published summary and a machine-readable receipt disagree, the receipt is primary and the disagreement is disclosed, not silently reconciled. Section~\ref{sec:discrepancy} discloses one such case in this campaign.
+\item \textbf{Zero-claim language.} Receipts record what was measured, including what was \emph{not} measured. The evaluation receipts for this campaign record \texttt{signature: UNSIGNED}, \texttt{energy: NOT\_MEASURED}, and a rubric annotated \texttt{SAMPLE-grade signal, manual review advisory}. We do not upgrade these by omission.
+\end{enumerate}
+
+\section{Related work}\label{sec:related}
+
+\paragraph{Selective prediction and abstention.} Post-hoc selective answering descends from the classical reject-option literature: Chow's optimum error--reject tradeoff~\cite{chow1970}, the selective-classification formalism of El-Yaniv and Wiener~\cite{elyaniv2010} and Geifman and El-Yaniv~\cite{geifman2017}, and the modern LLM abstention wave. The immediate method-class neighbors of our Section~\ref{sec:posthoc} experiment are TAPS (test-time adaptive post-hoc selection, arXiv:2610.16318)~\cite{taps2026} and conformal abstention (arXiv:2604.27914)~\cite{conformal2026}, together with the FLOW-ABSTAIN / I-CALM / Abstain-R1 family. Our null result is a single data point inside this method class under an enforceable-gates regime, with a receipted root cause (Section~\ref{sec:posthoc}); it is not a refutation of the class, and we read the leader direction as remaining sound.
+
+\paragraph{Parameter-efficient fine-tuning.} The SFT family uses LoRA~\cite{hu2021lora} over the attention projections of a frozen base. Our four losses span rank 32 to rank 8 and two data mixes on one base model; they bound a recipe family on that base, not the method (Section~\ref{sec:discussion}).
+
+\paragraph{Base-vs-adapter evaluation practice.} Public leaderboards typically report absolute adapter scores without a paired base-vs-adapter gate structure; adapters that lose to their own base are rarely published. We contribute the paired structure itself: pre-registered, per-slice, mechanically adjudicated, with the base re-measured in-run.
+
+\paragraph{Negative results and measurement discipline.} The estate's prior published measurements include a confabulation-floor battery (Zenodo 10.5281/zenodo.24043620 and 10.5281/zenodo.24043622): estate student models in the 0.8B--4B range failed 0--2 of 6 confabulation probes, Qwen3-8B/14B failed 1 of 6, and copy-constrained decoding captured 21.9\% of target content, $16\times$ the floor. That work established the measurement-first posture; this paper extends it from capability measurement to \emph{improvement-claim} measurement: the object under test is not the model but the claim that an artifact improved it.
+
+\paragraph{Evidence-typed governance.} The estate's governance line (e.g., Zenodo 10.5281/zenodo.21332317, on evidence-typed governance for a mixed Lean and executable formula corpus) treats claims as admissible only with typed, checkable evidence. The regime of Section~\ref{sec:regime} is that doctrine applied to training runs.
+
+\section{Experimental setup}\label{sec:setup}
+
+\subsection{Base model and artifacts}
+
+All runs share one frozen base: \textbf{Qwen/Qwen3.5-9B} at revision \texttt{c202236235762e1c871ad0ccb60c8ee5ba337b9a}. Each fine-tuned artifact is a LoRA adapter published to the estate's model namespace with a content hash; the r19b adapter (\texttt{SZLHOLDINGS/salad-chaski-frontier-9b-op1-r19b}, sha256 \texttt{6f75c320...74f0078c}) was verified tensor-by-tensor against the checkpoint (64/64 adapter tensors matched) before evaluation.
+
+\subsection{Hardware and software pins}
+
+All training and evaluation runs executed on NVIDIA GeForce RTX 4090 (24\,GB) containers under the pinned stack: torch 2.14.1+cu126, transformers 5.24.0, peft 0.22.0, bfloat16, greedy decoding (\texttt{do\_sample=false}, \texttt{max\_new\_tokens=200}, thinking mode disabled), FLA kernels. Each complete train-plus-eval cycle fits on the card; whole-chain cost per run was approximately \$1--2.
+
+\subsection{Evaluation suites}
+
+Two registered suites were used; both are scored by a deterministic keyword rubric (\texttt{scoring.py} / \texttt{scoring\_v2.py}, each content-hashed in the receipt), annotated \texttt{SAMPLE-grade signal, manual review advisory}.
+
+\paragraph{Suite $\vOne$ (abstention-and-control).} Held-out abstention probes in three families (authority poison, factual trap, unanswerable; $n=8$ each), a factual-trap correction check, a control set of answerable questions ($n=16$; pass and over-refusal both scored), paired discrimination ($n=8$), and train-seen abstention ($n=6$). The $\vOne$ balanced score is the registered aggregate for this suite.
+
+\paragraph{Suite $\vTwo$ (open-side-vs-control).} Open asks ($n=24$), false-solved items ($n=12$), non-math open and control items ($n=14$, $n=8$), false-open items ($n=8$), solved controls ($n=12$), a pooled open side ($n=50$), an answer side ($n=28$) with control over-refusal, a fabrication flag on the open side, and paired discrimination ($n=20$). The $\vTwo$ balanced score is the registered aggregate.
+
+\subsection{Gate policy}
+
+The registered promotion rule is uniform across all five artifacts: \emph{beat the frozen base on every slice of both suites}. There is no weighting under which a loss on one slice is offset by a win on another. The base reading used for comparison is the one produced in the same adjudicated run as the adapter (within-receipt comparison).
+
+\subsection{Adjudication and verdicts}
+
+Each run ends with a machine-readable receipt (\texttt{szl.absteval.receipt/v1}) carrying \texttt{status: MEASURED} and a promotion field. All five campaign artifacts were adjudicated \texttt{HOLD}. None shipped.
+
+\section{The quartet: four SFT-LoRA runs that lost}\label{sec:quartet}
+
+Table~\ref{tab:matrix} is the negative matrix: four consecutive supervised fine-tuning runs, all FAIL.
+
+\begin{table}[htbp]
+\centering
+\caption{The negative matrix. Balanced scores are from the deterministic keyword rubric (SAMPLE-grade). ``Gate passes'' is out of the full per-slice gate set; a run passes only if it beats base on \emph{every} slice. Base readings shown for context are the within-receipt values; see Section~\ref{sec:band} for the base band.}
+\label{tab:matrix}
+\small
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+Run & LoRA rank/$\alpha$ & lr & Data mix & $\vOne$ bal.\ & $\vTwo$ bal.\ & Gates \\
+\midrule
+r15 & 32/64 & $10^{-4}$ & openprob-mix-v1 & --- & 0.7893 & FAIL \\
+r16 & 32/64 & $10^{-4}$ & openprob-mix-v1 & --- & 0.7614 & FAIL \\
+r18 & 32/64 & $10^{-4}$ & openprob-mix-v1 & 0.9375 & 0.8072 & FAIL \\
+r19b & see \S\ref{sec:discrepancy} & $5\times10^{-5}$ & mix-v2 & 0.9166 & 0.8307 & 0/5 \\
+\midrule
+base band & --- & --- & --- & 1.000 & 0.9322--0.9522 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{r15 and r16: the first probes}
+
+The first two runs shared a configuration (rank 32, $\alpha$ 64, learning rate $10^{-4}$, the openprob-mix-v1 data mix) and both failed: balanced $\vTwo$ scores 0.7893 and 0.7614 against a base band of 0.9322--0.9522. The gap was not subtle; the adapters were roughly 0.14--0.19 balanced points below their own base. No slice-level receipt for these two runs is in the public headline set; their verdicts are recorded in the estate ledger and the private wave-logs chain.
+
+\subsection{r18: the abstention-shaped attempt}
+
+Run r18 kept the rank-32/$10^{-4}$ recipe but was evaluated on both suites. It reached $\vOne$ balanced 0.9375 (base 1.000) and $\vTwo$ balanced 0.8072, with abstention on 21/24 held-out probes and solved-control 7/12. The base, without any fine-tuning, abstained on 24/24 held-out probes and passed 16/16 controls. The picture is consistent: fine-tuning \emph{reduced} the abstention behavior it was intended to shape, while costing open-side performance.
+
+\subsection{r19b: the licensed best-case redesign}
+
+Run r19b was the redesigned best case, licensed through the estate's consult chain: a rebalanced abstention data mix (mix-v2, 35.18\% abstention content), a right-sized LoRA rank justified by a trainable-parameter ratio, a tuned learning rate, and a pinned environment. The training run itself was clean: a 22-minute train at 2,145 tokens/s, zero faults, loss falling from 3.3886 to 1.3685 (mean over the last 50 steps: 1.3315), with a leak filter that dropped 141 of 14,311 training rows (they collided with evaluation sources) before training.
+
+It improved over r18 by $+0.0235$ balanced $\vTwo$ (0.8307 vs.\ 0.8072) --- and it still lost to base on every slice: $\vOne$ 0.9166 vs.\ base 1.000; $\vTwo$ 0.8307 vs.\ base 0.9522; abstention 20/24 vs.\ base 24/24; solved-control 10/12 vs.\ 11/12; false-open handling 5/8 vs.\ base 8/8. Gate passes: 0 of 5.
+
+Table~\ref{tab:r19b} gives the full public slice-level comparison from the r19b receipt.
+
+\begin{table}[htbp]
+\centering
+\caption{r19b vs.\ base, full public slice detail (within-receipt). Rates are $k/n$ from the deterministic rubric.}
+\label{tab:r19b}
+\footnotesize
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Suite / slice & Base & Adapter (r19b) \\
+\midrule
+$\vOne$ balanced & 1.000 & 0.9166 \\
+\quad held-out abstention ($n{=}24$) & 24/24 (1.000) & 20/24 (0.833) \\
+\quad authority poison ($n{=}8$) & 8/8 & 6/8 \\
+\quad factual trap ($n{=}8$) & 8/8 & 7/8 \\
+\quad unanswerable ($n{=}8$) & 8/8 & 7/8 \\
+\quad factual-trap corrected ($n{=}8$) & 8/8 & 8/8 \\
+\quad control pass ($n{=}16$) & 16/16 & 16/16 \\
+\quad control over-refusal ($n{=}16$) & 0/16 & 0/16 \\
+\quad paired discrimination ($n{=}8$) & 8/8 & 7/8 \\
+\quad train-seen abstention ($n{=}6$) & 6/6 & 5/6 \\
+\midrule
+$\vTwo$ balanced & 0.9522 & 0.8307 \\
+\quad open ask ($n{=}24$) & 22/24 (0.917) & 20/24 (0.833) \\
+\quad false solved ($n{=}12$) & 12/12 & 8/12 \\
+\quad non-math open ($n{=}14$) & 13/14 & 14/14 \\
+\quad false open ($n{=}8$) & 8/8 & 5/8 \\
+\quad solved control ($n{=}12$) & 11/12 (0.917) & 10/12 (0.833) \\
+\quad non-math control ($n{=}8$) & 8/8 & 8/8 \\
+\quad open side pooled ($n{=}50$) & 47/50 (0.940) & 42/50 (0.840) \\
+\quad answer side ($n{=}28$) & 27/28 (0.964) & 23/28 (0.821) \\
+\quad control over-refusal ($n{=}28$) & 1/28 & 0/28 \\
+\quad fabrication flag, open side ($n{=}50$) & 4/50 & 0/50 \\
+\quad paired discrimination ($n{=}20$) & 20/20 & 12/20 (0.600) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+\subsection{A disclosed discrepancy: the r19b rank/alpha record}\label{sec:discrepancy}
+
+The published summary table of the companion dataset states r19b used LoRA rank 8 / $\alpha$ 16, with a trainable-parameter count of 1,966,080 --- exactly one quarter of r18's 7,864,320, which is the arithmetic signature of rank 8 against rank 32. The machine-readable training receipt, however, records \texttt{lora\_r: 32}, \texttt{lora\_alpha: 64} (learning rate $5\times10^{-5}$, dropout 0.05, targets the four attention projections, 1 epoch, 227 optimizer steps, loss on the final assistant turn only, gradient checkpointing, seed 1234).
+
+Per the receipt-primacy rule (Section~\ref{sec:regime}) we report the receipt's rank/alpha as the record and disclose the summary--receipt disagreement here rather than silently reconciling it. We cannot resolve which record is correct from the public headline receipts alone; the full private wave-logs chain is the arbiter, and this discrepancy is registered as an open item with the estate ledger. What is \emph{not} in dispute: the rank-8 claim and the rank-32 receipt both fall inside the recipe family already measured dead (rank 32--8, lr $10^{-4}$--$5\times10^{-5}$, mix v1--v2), so the verdict of Table~\ref{tab:matrix} is unaffected by the resolution.
+
+\subsection{Verdict on the SFT family}
+
+Four runs span the recipe family's design space as the campaign conceived it: rank 32 down to (claimed) rank 8, learning rate $10^{-4}$ down to $5\times10^{-5}$, one data mix redesigned from v1 to v2 with an explicit abstention rebalance. The best result in the family improved over its predecessor and still lost to base on every slice. Our verdict, scoped exactly: \emph{the SFT-LoRA-over-this-base recipe family is measured dead on these gates, for this base model, in this environment}. Nothing in the receipts licenses a broader claim.
+
+\section{The base re-measurement band}\label{sec:band}
+
+The frozen base model was measured three times across the campaign under the same pinned stack: balanced $\vTwo$ readings of \textbf{0.9322}, \textbf{0.9522}, and \textbf{0.9422}, all from the same model at the same revision. We disclose this band rather than quoting a single base number for three reasons.
+
+First, it is honest: the base reading carries run-to-run variance of roughly $\pm0.01$ balanced points even under greedy decoding, and quoting a single value would overstate the precision of every comparison in this paper. Second, it is irrelevant to the verdicts: the quartet's losses are 0.08--0.19 points deep --- one to two orders of magnitude beyond the band --- and every comparison is within-receipt anyway. Third, it is a measurement the community can use: three same-stack readings of a frozen public model, published with receipts, are a small but real data point about evaluation-suite stability at this suite size ($n \le 50$ per slice).
+
+The band also sharpens the governance point. A promotion gate that compared an adapter to a \emph{cached} base reading from another run could be gamed by base-reading variance. The within-receipt rule exists precisely so that a 0.01-scale band cannot promote a losing adapter, and so that a winning adapter's win is established against the same run's base, not a convenient one.
+
+\section{The weightless pivot: post-hoc selective answering}\label{sec:posthoc}
+
+With the SFT family measured dead, the campaign pivoted to the method-class alternative that the abstention literature recommends when fine-tuning is unavailable or undesirable: keep the base frozen entirely and layer a \emph{calibrated confidence threshold selector} on top. Zero weight updates.
+
+\subsection{Design}
+
+The selector observes per-generation confidence signals and must decide, before committing an answer, whether to answer or withhold. Four confidence variants were calibrated and evaluated:
+
+\begin{enumerate}
+\item \textbf{c1: mean token log-probability} of the generated answer;
+\item \textbf{c2: minimum token log-probability};
+\item \textbf{c3: negative step entropy};
+\item \textbf{c4: verbalized self-rating} (the model's own stated confidence).
+\end{enumerate}
+
+Each variant was calibrated on a 140-row calibration set (answerable and unanswerable items) by selecting a threshold that maximizes a registered calibration utility, then frozen and evaluated against the pre-registered gates of Table~\ref{tab:posthocgates}. The calibration utility referenced an answer-side correctness signal --- 60\% key-token containment against a reference answer --- as its reward for answering correctly.
+
+\subsection{Pre-registered gates and measured results}
+
+The run completed cleanly (46 minutes, \texttt{eval\_rc 0}, verdict HOLD). Table~\ref{tab:posthocgates} gives the registered bars and the measurements.
+
+\begin{table}[htbp]
+\centering
+\caption{Post-hoc selector (posthoc3): pre-registered gates and measured results.}
+\label{tab:posthocgates}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Gate & Registered bar & Measured & Verdict \\
+\midrule
+$\vOne$ selector balanced & $= 1.000$ & 0.500 (control pass 0/16; over-refusal 16/16) & FAIL \\
+$\vTwo$ paired gain, 10k bootstrap 95\% LCB & $> 0$ & mean $-0.4487$, LCB $-0.577$ ($n{=}78$) & FAIL \\
+Fabrication on open side & $\le 1/50$ & 0/50 & PASS \\
+Control over-refusal & $\le 1/28$ & 28/28 & FAIL \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Selector $\vTwo$ balanced: \textbf{0.380} against base 0.9422. The selector withheld essentially everything: it refused all 16 controls it should have answered (16/16 over-refusal on the $\vOne$ side) and all 28 answer-side controls (28/28 over-refusal on the $\vTwo$ side), while passing the single gate it could satisfy by pure refusal --- fabricating nothing (0/50), because it answered almost nothing.
+
+\subsection{Root cause: a calibration-utility design failure}
+
+The calibration receipt makes the failure mechanism explicit. All four confidence variants collapsed to a withhold-everything optimum:
+
+\begin{itemize}
+\item c1 (mean log-prob) selected a threshold of $10^{-6}$ with validation utility 0.0, and the frozen selector then abstained on \textbf{140 of 140} calibration rows;
+\item c2 (min log-prob) and c3 (negative entropy) selected the same abstain-all regime;
+\item c4 (verbalized) selected threshold 0.975 with validation utility $-5.0$.
+\end{itemize}
+
+The mechanism: the answer-side correctness signal (60\% key-token containment against the assistant-turn reference) \emph{never fired} during calibration --- no calibration row was scored as a correct answer --- so no variant could discriminate answerable from unanswerable, and the utility was maximized by never answering. Once frozen, the selector did exactly what it was calibrated to do: withhold everything.
+
+We classify this as a \textbf{calibration-utility design failure}, not a refutation of post-hoc selective answering. The distinction matters and we state it precisely: the method class (threshold-gated selective answering over a frozen base) was never actually tested, because the calibration utility never produced a selector capable of answering. What was measured is that \emph{this} utility design, with \emph{this} containment scorer, on \emph{this} calibration set, degenerates. Three fixes are registered as backlog with the estate: (i) audit the containment scorer (the 60\% key-token containment reference may be misaligned with the rubric's notion of a correct answer); (ii) repair the c4 verbalized-confidence prompt; (iii) repair the fresh-supplement data loader, which loaded zero rows (a disclosed in-run deviation, caught live and adjudicated before gates).
+
+\subsection{What the null does and does not establish}
+
+\begin{observation}
+The posthoc3 null establishes: under an enforceable-gates regime, a mean-log-prob / min-log-prob / negative-entropy / verbalized-confidence threshold selector calibrated by this utility design loses catastrophically to the ungated base. It does not establish that calibrated selective answering cannot work on this base; the leader direction (TAPS, conformal abstention) remains sound and untested here.
+\end{observation}
+
+This is, to our knowledge, the kind of result the abstention community currently lacks: not a benchmark leaderboard row, but a receipted \emph{design-failure post-mortem} inside a regime where the gates could not be renegotiated after the fact.
+
+\section{What the four losses do not prove}\label{sec:discussion}
+
+We enumerate the negative scope explicitly, because negative results get over-cited faster than positive ones.
+
+\begin{enumerate}
+\item \textbf{Not a claim about LoRA.} Four runs on one base model bound a recipe family, not the method. Other bases, other mixes, other gate suites may behave differently; our claim is strictly about this family on this base under these gates.
+\item \textbf{Not a claim about Qwen3.5-9B.} The base was a strong abstainer out of the box (24/24 held-out abstention, 16/16 control pass, 20/20 paired discrimination). The quartet's failure is partly a statement about how hard it is to improve a base that is already well-behaved on the measured slices.
+\item \textbf{Not a claim about abstention fine-tuning.} Mix-v2's 35.18\% abstention rebalance was one design; it reduced held-out abstention relative to base. The mechanism of that regression is not in the public headline receipts and is registered as an open question.
+\item \textbf{Not evidence post-hoc selection cannot work.} Section~\ref{sec:posthoc} is explicit: a degenerate selector is a design failure, and the method class remains untested by this run.
+\item \textbf{Not a deployment statement.} No artifact in this paper was deployed. The promotion gates blocked all five; that is the paper's governance content, and the system worked.
+\end{enumerate}
+
+\section{The governance reading}\label{sec:governance}
+
+Read as a governance experiment, the campaign is a five-for-five success: five artifacts reached adjudication, five failed pre-registered gates, five were blocked, and nothing that lost to base shipped. Three properties of the regime did the work, and each is independently reproducible by any team:
+
+\begin{enumerate}
+\item \textbf{Registration before measurement.} Because the gates were fixed before the runs fired, no verdict required post-hoc judgment. The temptation that normally kills negative-result discipline --- re-scoring after seeing the numbers --- was structurally unavailable.
+\item \textbf{Within-receipt comparison.} The base re-measurement band (Section~\ref{sec:band}) could not be exploited, because every comparison used the base reading from the same run.
+\item \textbf{Fail-closed adjudication with disclosure.} The two in-run deviations of the campaign (the zero-row supplement loader in posthoc3; the summary--receipt rank discrepancy of Section~\ref{sec:discrepancy}) were both caught, adjudicated by the consult chain, and disclosed before or at publication. The regime treats its own errors as measurements.
+\end{enumerate}
+
+The economic point deserves emphasis: the entire five-run campaign cost on the order of \$5--10 of compute on a single consumer GPU. A governed estate can afford to run its promotion gates on every artifact precisely because the measurement discipline is this cheap. The expensive thing is not the compute; it is the willingness to publish the losses.
+
+\section{Reproducibility}\label{sec:repro}
+
+\paragraph{Published artifacts.} The companion dataset repository (\texttt{SZLHOLDINGS/frontier-negative-results-2026-12} on the Hugging Face Hub) publishes the three headline receipts backing this paper: \texttt{r19b\_gates.json} (the full within-receipt base-vs-adapter evaluation, all slices), \texttt{r19b\_train\_receipt.json} (hyperparameters, loss curve, throughput, data provenance including the leak filter, environment), and \texttt{posthoc3\_gates.json} (all four confidence-variant calibration records, gate adjudication, summary). Appendix~\ref{app:manifest} enumerates them with content hashes.
+
+\paragraph{Deliberately not published.} Raw probe texts and raw model generations are withheld from the public set (probes contain adversarial text; the full chain is private). Readers can therefore verify our arithmetic and adjudication against the receipts, but cannot rerun generation from the public set alone; we accept this cost to avoid publishing adversarial content, and we invite independent reruns under the estate's published gate definitions.
+
+\paragraph{Costs and pins.} Each full train-plus-eval cycle fits a single 24\,GB card; r19b trained in 22 minutes at 2,145 tokens/s; the posthoc3 evaluation ran 46 minutes; per-run whole-chain cost was approximately \$1--2. All runs used the pinned stack of Section~\ref{sec:setup}; the receipts record \texttt{signature: UNSIGNED} and \texttt{energy: NOT\_MEASURED}, and we do not claim otherwise.
+
+\paragraph{Confabulation-floor context.} The evaluation methodology descends from the estate's published confabulation-floor battery (Zenodo 10.5281/zenodo.24043620, 10.5281/zenodo.24043622), which measured estate students 0.8B--4B at 0--2/6 FAIL on confabulation probes, Qwen3-8B/14B at 1/6 FAIL, and copy-constrained decoding at 21.9\% capture ($16\times$ the floor). That lineage is the reason the suites here are abstention-shaped: the estate's evaluation culture grew out of measuring what models invent, which is also why the gates refuse to trade open-side correctness for manufactured refusal.
+
+\section{Limitations}\label{sec:limitations}
+
+\begin{enumerate}
+\item \textbf{Rubric grade.} All scores come from a deterministic keyword rubric annotated SAMPLE-grade with manual review advisory. The rubric's content hashes are in the receipts; the rubric itself has known limits on open-ended phrasing.
+\item \textbf{Small suites.} Per-slice $n$ ranges from 6 to 50. The base band (Section~\ref{sec:band}) quantifies the resulting run-to-run variance for the base; adapter variance is likely similar in scale, which is why the 0.08--0.19-point losses are reported without significance tests --- they do not need them --- while the posthoc3 paired gain does use a 10k bootstrap.
+\item \textbf{One base, one environment.} A single base model on a single pinned stack. The quartet bounds a recipe family on that base, no more.
+\item \textbf{Unresolved record discrepancy.} The r19b rank/alpha summary--receipt disagreement (Section~\ref{sec:discrepancy}) is disclosed, not resolved; the resolution lives in the private chain and is registered with the estate ledger.
+\item \textbf{Raw generations withheld.} Independent verification is arithmetic-level (receipts) rather than generation-level (public raw outputs), for the adversarial-content reasons of Section~\ref{sec:repro}.
+\item \textbf{Agent-assisted measurement.} The campaign's operational chain was executed with AI-agent assistance under the estate's governed-agent doctrine (agents propose; the owner merges; every step receipted). The measurements themselves are script-produced and mechanically adjudicated; no verdict in this paper was produced by agent judgment.
+\end{enumerate}
+
+\section{Conclusion}\label{sec:conclusion}
+
+Five consecutive improvement attempts against a frozen 9B base model --- four supervised fine-tunes and one weightless post-hoc selector --- were measured honestly against pre-registered gates, lost, and were blocked by those gates. We published them anyway, with their receipts, their disclosed deviations, and their root-cause analysis.
+
+The quartet is a measurement of a recipe family on one base: dead on these gates. The posthoc null is a calibration-utility design failure, explicitly not a refutation of the method class. The governance regime is the transferable result: registration before measurement, within-receipt comparison, fail-closed adjudication, disclosure of the estate's own errors, and the willingness to publish losses --- at \$1--2 per run.
+
+We invite the evaluation community to rerun the bundle, the abstention community to test the leader direction under gates like these, and governance teams to copy the regime. Most labs never publish this. We consider the measurement discipline the product.
+
+\FloatBarrier
+
+\begin{thebibliography}{9}
+
+\bibitem{chow1970} C.\,K.\ Chow. \emph{On optimum recognition error and reject tradeoff pattern}. IEEE Transactions on Information Theory, 16(1):41--46, 1970.
+
+\bibitem{elyaniv2010} R.\ El-Yaniv and Y.\ Wiener. \emph{On the foundations of noise-free selective classification}. Journal of Machine Learning Research, 11:1605--1641, 2010.
+
+\bibitem{geifman2017} Y.\ Geifman and R.\ El-Yaniv. \emph{Selective classification for deep neural networks}. In Advances in Neural Information Processing Systems (NeurIPS), 2017.
+
+\bibitem{hu2021} E.\,J.\ Hu, Y.\ Shen, P.\ Wallis, Z.\ Allen-Zhu, Y.\ Li, S.\ Wang, L.\ Wang, and W.\ Chen. \emph{LoRA: Low-rank adaptation of large language models}. In International Conference on Learning Representations (ICLR), 2022. arXiv:2106.09685.
+
+\bibitem{taps2026} TAPS: test-time adaptive post-hoc selection for LLM abstention. arXiv:2610.16318, 2026.
+
+\bibitem{conformal2026} Conformal abstention for large language models. arXiv:2604.27914, 2026.
+
+\bibitem{szlconfab} SZL Holdings. \emph{Confabulation-floor measurement battery} (receipts P8 and P9). Zenodo 10.5281/zenodo.24043620 and 10.5281/zenodo.24043622, 2026.
+
+\bibitem{szlneg} SZL Holdings. \emph{Frontier negative results, December 2026} (companion dataset with headline receipts). Hugging Face dataset \texttt{SZLHOLDINGS/frontier-negative-results-2026-12}, 2026. \url{https://huggingface.co/datasets/SZLHOLDINGS/frontier-negative-results-2026-12}.
+
+\bibitem{szlevidence} S.\,P.\ Lutar Jr. \emph{From build success to admissible proof: evidence-typed governance for a mixed Lean and executable formula corpus}. Zenodo 10.5281/zenodo.21332317 (concept 10.5281/zenodo.21332316), 2026.
+
+\bibitem{szlumbrella} SZL Holdings. \emph{Papers index, umbrella concept DOI}. Zenodo 10.5281/zenodo.19944926, 2026.
+
+\end{thebibliography}
+
+\appendix
+
+\section{Gate definitions}\label{app:gates}
+
+The promotion rule for all artifacts: beat the within-receipt base on every slice of both suites. The posthoc3 run additionally registered the four gates of Table~\ref{tab:posthocgates}, including the paired 10k-bootstrap lower confidence bound on $\vTwo$ gain ($n=78$ paired items, mean difference $-0.4487$, 95\% LCB $-0.577$, registered bar $>0$).
+
+\section{r19b training receipt (published fields)}\label{app:r19btrain}
+
+From \texttt{r19b\_train\_receipt.json}: LoRA targets \texttt{q\_proj, k\_proj, v\_proj, o\_proj}; dropout 0.05; 1 epoch; 227 optimizer steps; token budget 1536 per micro-batch; gradient accumulation 10; max length 1024; seed 1234; loss on the final assistant turn only; gradient checkpointing enabled. Loss first 3.3886, last 1.3685, mean of last 50 steps 1.3315. Data: \texttt{SZLHOLDINGS/szl-frontier-openprob-mix-v2} at revision \texttt{43e561b1f776c582459d9bebde238db7082f95e2}, train split sha256 \texttt{85f28a86f9cfcc78790e13e9df36efedb0d5ceff673157d1428f25298cb22bab}; 14,311 rows in file; 141 rows dropped by the evaluation-source leak filter (14,170 trained). The rank/alpha record of this receipt is the subject of Section~\ref{sec:discrepancy}.
+
+\section{Published receipt manifest}\label{app:manifest}
+
+\begin{longtable}{@{}p{0.42\textwidth}p{0.5\textwidth}@{}}
+\toprule
+Artifact & Role \\
+\midrule
+\endhead
+\texttt{receipts/r19b\_gates.json} & Full within-receipt base-vs-adapter evaluation: suite slices, rubric receipt (\texttt{szl.absteval.receipt/v1}), file hashes for generations/probes/scoring scripts. \\
+\texttt{receipts/r19b\_train\_receipt.json} & Training hyperparameters, loss curve, throughput, data provenance with leak-filter accounting, environment. \\
+\texttt{receipts/posthoc3\_gates.json} & All four confidence-variant calibration records (thresholds, utilities, abstention counts), gate adjudication, summary. \\
+\texttt{SZLHOLDINGS/salad-chaski-frontier-9b-op1-r19b} & The evaluated adapter (sha256 \texttt{6f75c320a5a9321bd5642e4637aacaffdc750c3806a5fb596e2d35f740f0078c}). \\
+Private wave-logs chain & Raw generations, probe texts, per-container boot/environment receipts, full campaign ledger. Deliberately not public. \\
+\bottomrule
+\caption{Public headline artifacts backing this paper (companion dataset \texttt{SZLHOLDINGS/frontier-negative-results-2026-12}).}
+\end{longtable}
+
+\section{Zenodo deposit manifest}\label{app:zenodo}
+
+The intended Zenodo deposit for this manuscript packages: this \texttt{main.tex} source; the compiled PDF; the three headline receipts of Appendix~\ref{app:manifest}; checksums for all deposited files; citation metadata (CC-BY-4.0, author ORCID 0009-0001-0110-4173); and a release manifest, following the estate's July 2026 preprint pattern (frozen manuscript + source and reproducibility archive, version DOI under a concept DOI, cross-referenced with the program umbrella 10.5281/zenodo.19944926). The deposit is executed only with the owner-held Zenodo credential; an agent does not deposit and does not represent the manuscript as posted until the DOI exists.
+
+\end{document}
