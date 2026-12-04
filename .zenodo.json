@@ -1,47 +1,48 @@
 {
-  "access_right": "open",
+  "title": "Governed Type-Safe Triage: Qwen3.5-0.8B LoRA Distillation with a Refusal-Preserving Evaluation Gate",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>Preprint and reproducibility bundle for the SZL governed type-safe triage classifier: LoRA distillation of a 0.8B base, a refusal-preserving evaluation gate, and a 12-check promotion gate that blocks release when refusal behaviour regresses. SHA-256 provenance for every mirrored artifact.</p>",
   "creators": [
     {
-      "affiliation": "SZL Holdings",
-      "name": "Lutar, Stephen P.",
-      "orcid": "0009-0001-0110-4173"
+      "name": "Lutar, Stephen P., Jr.",
+      "orcid": "0009-0001-0110-4173",
+      "affiliation": "SZL Holdings"
     }
   ],
-  "description": "<p>Preprint and receipt bundle: four measured-dead SFT attempts (r15, r16, r18, r19b) and one collapsed weightless post-hoc selective-answering layer against a frozen Qwen3.5-9B base, all adjudicated by gates registered before measurement. Every number is grounded in published machine-readable receipts (companion dataset SZLHOLDINGS/frontier-negative-results-2026-12 on Hugging Face, MIT). Three deliberate honesty disclosures ship in the text: a base re-measurement band (0.9322/0.9522/0.9422), a rank/alpha summary-receipt discrepancy resolved by receipt primacy (32/64 in the machine-readable receipt against 8/16 in the summary), and a calibration-utility design failure root-caused to a correctness signal that never fired. 15-page compiled PDF (sha256 c647088d5b2e7d5c48f230ea7b33655de078ccd5e12750fbed833e5bc166b1ce). Verdicts are HOLD at every gate: publication is not promotion. Unsigned receipts; sample-grade rubric; not peer reviewed.</p>",
   "keywords": [
     "governed AI",
-    "SZL Holdings",
-    "provenance",
-    "negative results",
-    "selective prediction",
-    "abstention",
-    "LoRA",
-    "SFT",
-    "pre-registered gates",
-    "receipts",
-    "model governance"
+    "governed post-determinism",
+    "formal verification",
+    "Lean 4",
+    "Mathlib",
+    "Byzantine fault tolerance",
+    "open quantum systems",
+    "Lindblad dephasing",
+    "coherence monotone",
+    "quantum biology",
+    "Lutar Omega formalism"
   ],
-  "language": "eng",
   "license": "cc-by-4.0",
-  "publication_type": "preprint",
+  "access_right": "open",
+  "version": "1.0.1",
+  "language": "eng",
   "related_identifiers": [
     {
+      "relation": "isSupplementTo",
       "identifier": "https://github.com/szl-holdings/szl-papers",
-      "relation": "isSupplementTo",
       "scheme": "url"
     },
     {
-      "identifier": "https://huggingface.co/datasets/SZLHOLDINGS/frontier-negative-results-2026-12",
-      "relation": "isSupplementTo",
-      "scheme": "url"
+      "relation": "references",
+      "identifier": "10.5281/zenodo.20020841",
+      "scheme": "doi"
     },
     {
-      "identifier": "10.5281/zenodo.19944926",
-      "relation": "isPartOf",
+      "relation": "references",
+      "identifier": "10.5281/zenodo.20020846",
       "scheme": "doi"
     }
   ],
-  "title": "Four Losses and a Null: A Receipt-Native, Pre-Registered Audit of Small-Model SFT and Post-Hoc Selective Answering",
-  "upload_type": "publication",
-  "version": "1.0.0"
+  "notes": "REFERENCE ONLY â€” GitHub-triggered Zenodo depositing creates a new record and cannot update DOI 10.5281/zenodo.21184984. Keep auto-mint disabled for this repository; edit the existing record through an authenticated Zenodo session/API. See ZENODO_DEPOSIT_POLICY.md. Unconditional Lambda uniqueness is disproved as stated; weaker-condition uniqueness remains open; trust never 100%."
 }
