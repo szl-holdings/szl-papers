@@ -1,0 +1,22 @@
+[
+ {
+  "Description": "Detected a Generic API Key, potentially exposing access to various services and sensitive operations.",
+  "StartLine": 8020,
+  "EndLine": 8020,
+  "StartColumn": 25,
+  "EndColumn": 47,
+  "Match": "key\": \"REDACTED\"",
+  "Secret": "REDACTED",
+  "File": "preprints/readiness-is-not-evidence/v0.1.0/sources/a11oy-f3e2c7c/serve.py",
+  "SymlinkFile": "",
+  "Commit": "3bb24754869e54db32487209069ebdca042c235c",
+  "Entropy": 3.640224,
+  "Author": "Stephen P. Lutar Jr.",
+  "Email": "stephenlutar2@gmail.com",
+  "Date": "2026-07-13T05:52:28Z",
+  "Message": "docs(preprints): stage fail-closed AI services release\n\nAdd the audited 24-page preprint package and switch the root release metadata to the second Zenodo-triggering GitHub release. Preserve CC BY 4.0 for the manuscript and Apache-2.0 notices for bundled code; do not pre-assign a DOI.\n\nSigned-off-by: Stephen P. Lutar Jr. \u003cstephenlutar2@gmail.com\u003e",
+  "Tags": [],
+  "RuleID": "generic-api-key",
+  "Fingerprint": "3bb24754869e54db32487209069ebdca042c235c:preprints/readiness-is-not-evidence/v0.1.0/sources/a11oy-f3e2c7c/serve.py:generic-api-key:8020"
+ }
+]
