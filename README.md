@@ -42,6 +42,10 @@
 
 ---
 
+## Scope and data boundary
+
+Clinical status and data-acceptance rules are UNKNOWN. The excerpt does not establish that the repository is non-clinical, excludes patient data or PHI, or is synthetic-only.
+
 ## What this is
 
 Each AI-governance claim published in this repository traces to a versioned, machine-checked source. This repository is that paper trail: the preprints, thesis versions, and open problems that underpin the proof backbone.
@@ -119,6 +123,15 @@ deployment, or claim promotion.
 <sub>No production ATO claimed · repository-scoped SLSA L1 · Λ = Conjecture 1 (advisory, not a theorem) — the original unconditional uniqueness statement is disproved as stated (machine-checked counterexample published; conditional Theorem U holds) · Not affiliated with Defense Unicorns</sub>
 
 Estate on Hugging Face: models, datasets and Spaces are published under the [SZLHOLDINGS](https://huggingface.co/SZLHOLDINGS) org.
+
+## What this is NOT
+
+- The historical locked-registry summaries are not a publication or runtime-readiness certificate.
+- Passing schema, anchor, or hash checks does not replay Lean or establish runtime refinement, empirical validity, or publication approval.
+- The claim-contract ratings are draft paper-wording comparisons with pinned Lean evidence, not findings that the formulas are false.
+- v22–v26 are repository source versions and must not be described as separately DOI-published until matching Zenodo records exist.
+- v26/P3 remains on hold, preserved as repository source and outside the current two-paper arXiv wave.
+- The claims harvest is partial, and the Zenodo metadata check is currently report-only.
 
 ## License
 
