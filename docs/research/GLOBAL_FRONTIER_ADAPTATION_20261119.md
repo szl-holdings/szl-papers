@@ -21,7 +21,7 @@ Use the existing owners, rather than creating a parallel control plane:
   independently testable Python math/runtime checks;
 - [lutar-lean](https://github.com/szl-holdings/lutar-lean) for pinned Lean
   declarations and kernel-replayed proof evidence;
-- [szl-gpu-bridge](https://github.com/szl-holdings/szl-gpu-bridge) for the
+- szl-gpu-bridge (`szl-holdings/szl-gpu-bridge`, private repository; link removed) for the
   existing signed-dispatch/trainer/evidence gates, **only after owner admission**;
 - [szl-forge](https://github.com/szl-holdings/szl-forge),
   [szl-receipt](https://github.com/szl-holdings/szl-receipt) and
@@ -132,7 +132,7 @@ type, promoted proof, or signed queue schema.
 ## Entry / exit controls and source owners
 
 - [ ] **Prerequisite HOLD:** resolve the existing
-  [GPU bridge owner issue #260](https://github.com/szl-holdings/szl-gpu-bridge/issues/260),
+  GPU bridge owner issue #260 (`szl-holdings/szl-gpu-bridge/issues/260`, private repository; link removed),
   prove a sole authenticated dispatcher and re-run source-matched storage
   preflight. A workstation may have >50 GiB free yet have zero authorized
   dispatch owners. No new watcher, lease, task or trainer may be installed
