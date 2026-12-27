@@ -1,5 +1,4 @@
 ---
-license: apache-2.0
 tags:
 - mathematics
 - formal-verification
@@ -32,14 +31,14 @@ configs:
 
 [Dataset files](https://huggingface.co/datasets/SZLHOLDINGS/thesis-corpus-v18/tree/main) · [SZL catalog](https://huggingface.co/SZLHOLDINGS) · [Proof and documentation](https://a11oy.net/)
 
-Orbit artwork: Stephen P. Lutar / SZL Holdings · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Native source](https://github.com/szl-holdings/szl-brand/tree/fd62fe5856ed8e5f660eaae5a9c52957cd71b0a7/kit/logos/orbit-v2) · [Trademark notice](https://github.com/szl-holdings/szl-brand/blob/fd62fe5856ed8e5f660eaae5a9c52957cd71b0a7/NOTICE). Dataset rights remain as declared in its original metadata and documentation.
+Orbit artwork: Stephen P. Lutar / SZL Holdings · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Native source](https://github.com/szl-holdings/szl-brand/tree/fd62fe5856ed8e5f660eaae5a9c52957cd71b0a7/kit/logos/orbit-v2) · [Trademark notice](https://github.com/szl-holdings/szl-brand/blob/fd62fe5856ed8e5f660eaae5a9c52957cd71b0a7/NOTICE). The artwork and its attribution are unchanged; see the scoped thesis rights statement below.
 <!-- /szl:card-presentation:v1 -->
 
 <div align="center">
 <p>
 
 [![dataset](https://img.shields.io/badge/dataset-thesis%20corpus%20v18-3af4c8?style=flat-square)](https://huggingface.co/datasets/SZLHOLDINGS/thesis-corpus-v18/tree/main)
-[![license](https://img.shields.io/badge/license-apache--2.0-7e8aa3?style=flat-square)](https://huggingface.co/datasets/SZLHOLDINGS/thesis-corpus-v18)
+[![original thesis rights](https://img.shields.io/badge/original%20thesis-CC%20BY%204.0-7e8aa3?style=flat-square)](https://creativecommons.org/licenses/by/4.0/)
 
 </p>
 </div>
@@ -49,6 +48,16 @@ Orbit artwork: Stephen P. Lutar / SZL Holdings · [CC BY 4.0](https://creativeco
 The **v18 Ouroboros Invariant thesis** — LaTeX chapters, the **179 formal blocks**
 (theorem / lemma / definition / axiom environments) as a flat CSV, and the per-version
 delta ledger that tracks how every formal block evolved v1 → v18.
+
+<a id="rights-scope-source-only-correction-dataset-admission-hold"></a>
+
+## Rights scope — source-only correction; dataset admission HOLD
+
+The owner has confirmed **CC BY 4.0** ([license text](https://creativecommons.org/licenses/by/4.0/)) for Stephen P. Lutar Jr.'s original v18 thesis corpus material. This is consistent with the repository [LICENSE](../../../LICENSE) and the thesis's exact version publication [10.5281/zenodo.20434276](https://doi.org/10.5281/zenodo.20434276), whose Zenodo metadata declares CC-BY-4.0. The concept DOI is not a grant for every dataset artifact.
+
+This scoped confirmation covers only the owner's original material; it does not grant rights to third-party quotations, figures, software, proof libraries, external references, or mixed/unclear derived records. Preserve all existing copyright, attribution, source and modification notices. For original-only extracted records, confirm provenance and inclusion under this grant before admission. For every other record, record and verify the applicable grant or exclude it. The aggregate CSV, JSON, source bundles and associated code have not been rights-cleared. The generic Apache-2.0 dataset statement in the historical imported card is withdrawn as an assertion for this source candidate. No dataset-wide machine-readable license is asserted pending a reviewed per-component/record rights map; this is not a new or expanded license grant. Existing grants and notices remain unaffected.
+
+This source edit does not approve or execute publication, mirror sync, DOI changes, access/visibility changes, training or redistribution. The observed Hub revision `e8653e6960a5482267afb220f5e35d229fc0290d` has not been updated. Keep the mixed/unclear derivative corpus **HOLD** until rights and privacy review, owner confirmation of exact approved artifact scope, immutable source-to-payload binding, and separate publication authorization.
 
 ## Contents
 
@@ -73,7 +82,8 @@ Each formal block has a **status** column (proven / sorry / axiom / conjecture /
 
 **Cite this.** Part of the SZL Holdings *Ouroboros Thesis* (Governed Post-Determinism).  
 Concept DOI (always-latest): [10.5281/zenodo.19944926](https://doi.org/10.5281/zenodo.19944926) · This artifact’s version DOI: [10.5281/zenodo.20434276](https://doi.org/10.5281/zenodo.20434276).  
-Author: Stephen P. Lutar Jr. · [ORCID 0009-0001-0110-4173](https://orcid.org/0009-0001-0110-4173) · Dataset license: Apache-2.0; the cited program publication is CC-BY-4.0.  
+Author: Stephen P. Lutar Jr. · [ORCID 0009-0001-0110-4173](https://orcid.org/0009-0001-0110-4173) · Original thesis material: CC BY 4.0; the aggregate dataset remains rights-admission HOLD as described above.
+
 Full DOI-pinned lineage (v1→v26) + the 8 papers: [szl-papers PAPERS_INDEX](https://github.com/szl-holdings/szl-papers/blob/main/PAPERS_INDEX.md).
 
 Honesty (Doctrine v11): Λ unconditional uniqueness is **Conjecture 1** (machine-checked FALSE as stated) — never a theorem; conditional uniqueness is **Theorem U** (axiom-free). Locked-proven formulas = **exactly 8** {F1,F4,F7,F11,F12,F18,F19,F22}; ~185 experimental theorems are a separate CI-green tier; Khipu BFT safety = Conjecture 2. Trust never 100%.

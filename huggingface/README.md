@@ -12,14 +12,11 @@ original imports; the native presentation projection below is a later source edi
 | [`SZLHOLDINGS/why-we-lead`](https://huggingface.co/datasets/SZLHOLDINGS/why-we-lead) | `51df5c36889742255e9bee91b156cde58ff99bb3` | `c58289fee591efa76df92c0294898923beb69705ee1d48c8a70ce24e8b88e1bd` |
 | [`SZLHOLDINGS/thesis-corpus-v18`](https://huggingface.co/datasets/SZLHOLDINGS/thesis-corpus-v18) | `e24c1e718ffe0ee989da7230a922b0065035b1b0` | `f0f0334b4e0706ee786e62e6c928e17343d54f377dc87cc38b083ba2196b0f5e` |
 
-## License conflict (owner decision required)
+## License conflict (scoped owner decision; remaining decisions required)
 
-This repository's [`LICENSE`](../LICENSE) is **CC-BY-4.0**. All four Hub cards declare
-`license: apache-2.0`. The original metadata remains unchanged, so the source cards still carry the Hub's
-declaration. That declaration is recorded here as the Hub's current state. It is not a
-licensing decision made by this repository.
+This repository's [`LICENSE`](../LICENSE) is **CC-BY-4.0**. The four historical imported Hub cards declared `license: apache-2.0`. The import table remains a historical record. The owner has now confirmed CC BY 4.0 for their original v18 thesis corpus material only, consistent with the exact Zenodo version DOI [10.5281/zenodo.20434276](https://doi.org/10.5281/zenodo.20434276). The source-only [thesis-corpus-v18 card](datasets/thesis-corpus-v18/README.md#rights-scope--source-only-correction-dataset-admission-hold) records that scoped grant and withdraws the unsupported dataset-wide Apache assertion; it does not assert a replacement aggregate license. Mixed/unclear derived records and third-party material remain HOLD; preserve applicable notices and confirm exact per-component rights before use. The other three source cards and historical Hub metadata are unchanged.
 
-No mirror may publish these cards until the owner decides one of the following:
+No mirror may publish these cards or payloads until each asset's exact rights scope, lineage, and separate publication authorization are complete. For the other three datasets, the previously identified owner decisions remain unresolved:
 
 - **Relicense the Hub datasets to CC-BY-4.0.** The cards are then re-rendered with
   `license: cc-by-4.0`.
@@ -44,7 +41,7 @@ No mirror may publish these cards until the owner decides one of the following:
 
 No workflow publishes these cards or payloads yet. Three things are missing:
 
-1. the license decision above;
+1. remaining asset/record-specific rights decisions and exact approved payload scope;
 2. the org-level `reusable-hf-mirror.yml` in `szl-holdings/.github` (not yet present);
 3. a Hugging Face credential in this repository: an `HF_TOKEN` scoped to these datasets,
    or a Trusted Publisher.
@@ -63,6 +60,4 @@ full inverse-splice checks. Every original byte outside the declared presentatio
 splice is preserved. Dataset licenses, data files, claims, theorem counts and all
 existing publication constraints remain unchanged.
 
-This is source presentation work. It does not resolve the four-dataset licensing
-decision above or create a Hub writer. The imported Hub-revision table remains
-historical provenance, not a claim that these new source bytes are published.
+The presentation record is historical and remains unchanged. Its candidate hash and unchanged-metadata proof describe the October 13 presentation-only change, not the subsequent scoped v18 original-thesis rights correction. Neither change is a Hub publication or a new writer. The imported Hub-revision table remains historical provenance, not a claim that these new source bytes are published.
