@@ -5,6 +5,16 @@ This repository is part of the SZL Holdings governed-AI estate
 ("AI that signs its work"). It is licensed under the terms of the
 LICENSE file (Apache License, Version 2.0) unless otherwise stated.
 
+Specific exception — original Ouroboros Thesis v18 corpus material only:
+The owner's original thesis material is confirmed CC BY 4.0, consistent
+with the repository LICENSE text and Zenodo version DOI
+10.5281/zenodo.20434276. See the scoped rights statement in
+huggingface/datasets/thesis-corpus-v18/README.md. The preceding generic
+Apache wording and all-rights-reserved statement do not override this
+specific grant. No aggregate dataset-wide license, third-party grant, or
+license change to unrelated code or other assets is asserted here. Keep
+mixed/unclear derivative material on HOLD and preserve applicable notices.
+
 PROVENANCE AND ATTRIBUTION
 - DSSE governed receipts, MEASURED energy attestations, and Lambda
   advisory scores in this repository are produced by SZL Holdings.
