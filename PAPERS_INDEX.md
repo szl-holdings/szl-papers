@@ -98,3 +98,16 @@ not shift them.
 |-------|-------|---------------|----------------|--------|
 | **P5** | Four Losses and a Null: A Receipt-Native, Pre-Registered Audit of Small-Model SFT and Post-Hoc Selective Answering | `cs.LG` (x-list cs.CL/cs.AI/cs.CY) | None; receipt-native SFT + post-hoc selective-answering audit against a frozen Qwen3.5-9B base with pre-registered gates; companion dataset [SZLHOLDINGS/frontier-negative-results-2026-12](https://huggingface.co/datasets/SZLHOLDINGS/frontier-negative-results-2026-12) | **Zenodo-published 2026-12-04: [10.5281/zenodo.24841935](https://doi.org/10.5281/zenodo.24841935) (concept [10.5281/zenodo.24841934](https://doi.org/10.5281/zenodo.24841934)), 15 pp, CC-BY-4.0; arXiv submission pending (founder-manual); no arXiv identifier implied** |
 
+
+## December 19, 2026: DOI reconciliation (metadata readback)
+
+This append-only update preserves the pinned earlier lines. The records below were confirmed as findable by DataCite on 2026-12-29, with creator ORCID 0009-0001-0110-4173 and CC-BY-4.0 metadata. This supersedes any implication that P1/P2 still need a first Zenodo DOI; it does not establish arXiv publication, journal peer review, artifact equivalence, or operational qualification.
+
+| Work | Version-specific DOI | Concept DOI | Reported resource type | Publication date |
+|---|---|---|---|---|
+| P1 — Verifiable Append-Only Governance | [10.5281/zenodo.25402015](https://doi.org/10.5281/zenodo.25402015) | [10.5281/zenodo.25402014](https://doi.org/10.5281/zenodo.25402014) | JournalArticle (repository metadata only) | 2026-12-19 |
+| P2 — A Lean 4 Audit of Graph-Shaped Governance | [10.5281/zenodo.25402017](https://doi.org/10.5281/zenodo.25402017) | [10.5281/zenodo.25402016](https://doi.org/10.5281/zenodo.25402016) | JournalArticle (repository metadata only) | 2026-12-19 |
+
+The DataCite version fields for both records are null; the Zenodo dashboard displays v1. Both are existing paper-specific records. No journal acceptance or arXiv identifier was verified. The P2 archive was byte-read and matched its Zenodo metadata checksum: 30,986 bytes, SHA-256 `bc31065f4941407fb1f8e9930b75ba4389c232f3facc9b19fc6d4d2a70635110`, containing three source files (LaTeX, bibliography, metadata), no compiled PDF. P1 archive metadata lists `append-only-governance.zip` (28,637 bytes); byte verification is separate. The currently reviewed source and these archived bytes must not be assumed identical merely because titles match.
+
+**Triage ledger reconciliation required:** DataCite and Zenodo confirm [10.5281/zenodo.25127258](https://doi.org/10.5281/zenodo.25127258) reports v1.0.1 (2026-12-12), while the historical ledger points tag `typesafe-triage-v1.0.1` to [10.5281/zenodo.23089536](https://doi.org/10.5281/zenodo.23089536), which reports v1.0.0. Both records report concept DOI 10.5281/zenodo.20567256. The later Zenodo file is named `szl-holdings/szl-papers-v0.0.1.zip`; do not equate that filename, title or version metadata with an exact Git commit. Keep historical ledger bytes until the tag/archive comparison and explicit correction are reviewed. Do not mint a duplicate DOI to fix this discrepancy.
