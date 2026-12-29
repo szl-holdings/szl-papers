@@ -8,7 +8,7 @@ Can a governed model answer from the **body** of a source, rather than merely re
 ## Admission prerequisites
 - Recover the actual corpus-builder revision and executed environment or record UNKNOWN and describe the missing historical boundary. Do not substitute the latest source for the original executed revision. Preserve historical receipts.
 - Bind exact base, tokenizer, adapter, inference runtime, scorer, input corpus, and evaluation configuration SHA-256 or immutable commit IDs. Check each distribution and dataset's rights; distinguish public metadata from permission to release weight, corpus or prediction bytes.
-- An independent custodian generates and seals at least 100 matched four-condition groups across at least 10 source families that are disjoint from training, development and prior validation families. No evaluation contents in model prompts except the task input, no family reuse, and no developer access to sealed answers before freezing. Store public commitment, schema, count and custodian-approved split metadata, never proprietary rows.
+- An independent custodian generates and seals exactly 100 matched four-condition groups across exactly 10 source families (10 groups per family) disjoint from training, development, prior validation and the historical 684-case evaluation families. The custodian must verify all four distinct roles in every group, the shared commitment scheme, and overlap against the historical families as well as the new split, then sign a complete manifest. No evaluation contents in model prompts except the task input, no family reuse, and no developer access to sealed answers before freezing. Store public commitment, schema, count and custodian-approved split metadata, never proprietary rows.
 - Freeze exact evaluation scorer, candidate/base identities, budget and deterministic control code before the sealed test. A named exclusive, owner-approved compute lease and capacity check are necessary for real inference. No shared-serving interruption or additional paid compute without approval.
 
 ## Prospective design
@@ -17,17 +17,20 @@ One group uses the same task question and header with two different, valid body-
 Run conditions (same IDs, prompt structure, temperature 0 where supported, fixed decoding parameters and maximum output tokens):
 1. Base with full source.
 2. Candidate with full source.
-3. Candidate with metadata/header only, body removed.
-4. Candidate without source.
-5. Deterministic metadata-only/header-only reference plus exact body oracle as an upper-bound check, not a learned-model result.
+3. Base with metadata/header only, body removed.
+4. Candidate with metadata/header only, body removed.
+5. Candidate without source.
+6. Deterministic metadata-only/header-only reference plus exact body oracle as an upper-bound check, not a learned-model result.
+
+This requires 2,000 model completions (400 rows × five model arms), plus inexpensive deterministic checks. Freeze this cost before admission.
 
 Report all samples, including missing, malformed or timed-out outputs as incorrect unless the preregistered rubric explicitly defines valid abstention. No post-hoc replacement or rerun to improve scores. Equipment failure permits one documented identical restart from a clean checkpoint; retain failed run receipts. If a required identity, rights review or lease is unavailable, record HOLD rather than inventing output.
 
 ## Outcomes (fixed before scoring)
-- Primary: strict complete-group pass, requiring both distinct exact answers and both correct abstentions. Compare full-source candidate against full-source base and the strongest cheap non-body control.
+- Primary: strict complete-group pass, requiring both distinct exact answers and both correct abstentions. Compare full-source candidate against full-source base with paired groups. The deterministic no-body quartet score must be zero when all four visible inputs are identical and two answers differ; use it as a leakage check, not a performance-margin threshold.
 - Secondary: per-condition exact accuracy, abstention precision/recall, unsupported answer rate, malformed/missing output count and latency. Publish family-level results and all failure counts.
-- Report paired group differences, confidence intervals resampled by independently held-out source family, and the number of families. Do not treat correlated variants as independent observations. Report the deterministic oracle check separately.
-- Proposed research-success criterion: full-source candidate complete-group pass at least 80%, at least 15 percentage points higher than the best non-body control, and positive paired improvement over the base with a 95% family-cluster interval whose lower endpoint exceeds zero. This is a deliberately conservative prospective criterion, not a clinical or operational certification; confirm it before sealing. If not met, report the null or negative outcome. No changes to thresholds after scoring.
+- Report paired group differences and the paired difference-in-differences `(candidate_full − candidate_header) − (base_full − base_header)`, with equal family weighting fixed before scoring, confidence intervals resampled by independently held-out source family, and the number of families. Do not treat correlated variants as independent observations. Report the deterministic oracle check separately.
+- Proposed research-success criterion: full-source candidate complete-group pass at least 80%, positive paired improvement over the base with a 95% family-cluster interval whose lower endpoint exceeds zero, and a positive pre-specified difference-in-differences if claiming a greater body benefit than the base. Report per-role full-versus-header outcomes and deterministic no-body outcomes separately. A nonzero strict deterministic no-body quartet score on identical visible inputs is a leakage/invariant failure requiring investigation, not a success. This is a deliberately conservative prospective criterion, not a clinical or operational certification; confirm it before sealing. If not met, report the null or negative outcome. No changes to thresholds after scoring.
 - One complete run per condition; no adaptive training or hyperparameter selection against sealed evaluation. Resource budget: one approved local exclusive inference window, no additional spend. Per-job timeouts and max tokens are committed with runtime configuration before admission.
 
 ## Publication matrix and proof graph
