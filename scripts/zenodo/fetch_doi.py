@@ -36,12 +36,27 @@ def search(title: str, version: str, reject_concept_dois: frozenset[str] | None 
     req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": "szl-papers-doi-sync"})
     with urllib.request.urlopen(req, timeout=30) as r:
         payload = json.loads(r.read().decode("utf-8"))
+    if not isinstance(payload.get("hits"), dict) or payload["hits"].get("total") is None:
+        raise ValueError("search result does not establish completeness")
     return pick(payload, version, title=title, reject_concept_dois=reject_concept_dois)
 
 
 def pick(payload: dict, version: str, title: str = "", reject_concept_dois: frozenset[str] | None = None) -> dict | None:
-    hits = (payload.get("hits") or {}).get("hits") or []
+    """Choose one unambiguous, complete record; discovery is not publication proof."""
+    envelope = payload.get("hits")
+    if not isinstance(envelope, dict) or not isinstance(envelope.get("hits"), list):
+        raise ValueError("invalid search result")
+    hits = envelope["hits"]
+    total = envelope.get("total")
+    if total is not None:
+        if isinstance(total, dict):
+            if total.get("relation") != "eq":
+                raise ValueError("inexact search total")
+            total = total.get("value")
+        if type(total) is not int or total != len(hits):
+            raise ValueError("incomplete result set")
     rejected = reject_concept_dois or frozenset()
+    matches = []
     for h in hits:
         md = h.get("metadata") or {}
         if version and str(md.get("version", "")) != version:
@@ -53,12 +68,20 @@ def pick(payload: dict, version: str, title: str = "", reject_concept_dois: froz
         concept = h.get("conceptdoi") or md.get("conceptdoi")
         if doi in rejected or concept in rejected:
             continue
-        if doi:
-            return {"record_id": h.get("id"), "doi": doi, "concept_doi": concept,
-                    "title": found_title, "version": md.get("version"),
-                    "published": md.get("publication_date"), "url": h.get("links", {}).get("self_html")}
-    return None
-
+        if not doi or not concept:
+            raise ValueError("matching record lacks DOI identity")
+        if h.get("doi") and md.get("doi") and h["doi"] != md["doi"]:
+            raise ValueError("inconsistent version DOI")
+        if h.get("conceptdoi") and md.get("conceptdoi") and h["conceptdoi"] != md["conceptdoi"]:
+            raise ValueError("inconsistent concept DOI")
+        if doi == concept:
+            raise ValueError("version DOI equals concept DOI")
+        matches.append({"record_id": h.get("id"), "doi": doi, "concept_doi": concept,
+                        "title": found_title, "version": md.get("version"),
+                        "published": md.get("publication_date"), "url": h.get("links", {}).get("self_html")})
+    if len(matches) > 1:
+        raise ValueError("ambiguous title/version match; explicit DOI review required")
+    return matches[0] if matches else None
 
 def _read_json(path: pathlib.Path) -> dict:
     doc = json.loads(path.read_text(encoding="utf-8"))
@@ -155,6 +178,29 @@ def self_test() -> None:
     assert found["doi"] == "10.5281/zenodo.300"
     assert found["concept_doi"] == "10.5281/zenodo.301"
     assert found["title"] == p3["title"]
+
+    def require(condition: bool, message: str) -> None:
+        if not condition:
+            raise AssertionError(message)
+
+    def rejects(candidate: dict, message: str) -> None:
+        try:
+            pick(candidate, "1.0.0", title=p3["title"])
+        except ValueError:
+            return
+        raise AssertionError(message)
+
+    first = good["hits"]["hits"][0]
+    second = dict(first, id=302, doi="10.5281/zenodo.302", conceptdoi="10.5281/zenodo.303")
+    for pair in ([first, second], [second, first]):
+        rejects({"hits": {"hits": pair, "total": 2}}, "ambiguous result")
+    rejects({"hits": {"hits": [first], "total": 2}}, "truncated result")
+    rejects({"hits": {"hits": [first], "total": {"value": 1, "relation": "gte"}}}, "inexact count")
+    rejects({"hits": {"hits": [dict(first, conceptdoi=None)]}}, "missing concept")
+    rejects({"hits": {"hits": [dict(first, conceptdoi=first["doi"])]}}, "same version and concept")
+    inconsistent = dict(first, metadata=dict(first["metadata"], doi="10.5281/zenodo.999"))
+    rejects({"hits": {"hits": [inconsistent]}}, "inconsistent identity")
+    require(pick({"hits": {"hits": [first], "total": 1}}, "1.0.0", title=p3["title"])["doi"] == first["doi"], "unique match")
 
 
 def main() -> None:
