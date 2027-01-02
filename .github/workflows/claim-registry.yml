@@ -24,6 +24,10 @@ on:
       - 'scripts/check_preprint_publication_records.py'
       - 'scripts/check_claim_backing.py'
       - 'scripts/check_review_ledger.py'
+      - 'scripts/verify_claims.py'
+      - 'preprints/**'
+      - 'thesis/arxiv/append-only-governance/**'
+      - 'huggingface/datasets/thesis-corpus-v18/README.md'
       - 'scripts/check_locked_claim_contract.py'
       - 'metadata/locked-claim-contract.json'
       - 'evidence/lutar-lean/**'
@@ -43,6 +47,10 @@ on:
       - 'scripts/check_preprint_publication_records.py'
       - 'scripts/check_claim_backing.py'
       - 'scripts/check_review_ledger.py'
+      - 'scripts/verify_claims.py'
+      - 'preprints/**'
+      - 'thesis/arxiv/append-only-governance/**'
+      - 'huggingface/datasets/thesis-corpus-v18/README.md'
       - 'scripts/check_locked_claim_contract.py'
       - 'metadata/locked-claim-contract.json'
       - 'evidence/lutar-lean/**'
@@ -85,3 +93,6 @@ jobs:
 
       - name: Exact locked-claim contract
         run: python3 scripts/check_locked_claim_contract.py
+
+      - name: Check preprint mathematics, citations and overclaim fixtures
+        run: python3 scripts/verify_claims.py
