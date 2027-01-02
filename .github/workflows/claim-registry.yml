@@ -25,6 +25,7 @@ on:
       - 'scripts/check_claim_backing.py'
       - 'scripts/check_review_ledger.py'
       - 'scripts/verify_claims.py'
+      - 'scripts/build_claim_review.py'
       - 'preprints/**'
       - 'thesis/arxiv/append-only-governance/**'
       - 'huggingface/datasets/thesis-corpus-v18/README.md'
@@ -48,6 +49,7 @@ on:
       - 'scripts/check_claim_backing.py'
       - 'scripts/check_review_ledger.py'
       - 'scripts/verify_claims.py'
+      - 'scripts/build_claim_review.py'
       - 'preprints/**'
       - 'thesis/arxiv/append-only-governance/**'
       - 'huggingface/datasets/thesis-corpus-v18/README.md'
@@ -96,3 +98,14 @@ jobs:
 
       - name: Check preprint mathematics, citations and overclaim fixtures
         run: python3 scripts/verify_claims.py
+
+      - name: Generate review bundle from validated evidence
+        run: |
+          python3 scripts/build_claim_review.py "$RUNNER_TEMP/claim-review"
+          git apply --check "$RUNNER_TEMP/claim-review/v26-wording.patch"
+      - name: Save proposed wording and evidence for independent review
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: claim-review
+          path: ${{ runner.temp }}/claim-review/
+          if-no-files-found: error
