@@ -659,7 +659,7 @@ Verdict **inventory (no verdict)** · severity - · surface: inventory
 - szl-papers `drafts/doubly-verified-receipt.md:15` @ `5f2f75f1`: `` certified by `locked_count_eight`). ``
 - szl-papers `drafts/lambda-uniqueness-counterexample-note.md:19` @ `5f2f75f1`: `stated it is **machine-checked FALSE**`
 - szl-papers `huggingface/datasets/ouroboros-arxiv-preprint/README.md:115` @ `5f2f75f1`: `(machine-checked FALSE as stated)`
-- szl-papers `huggingface/datasets/thesis-corpus-v18/README.md:79` @ `5f2f75f1`: `(machine-checked FALSE as stated)`
+- szl-papers `huggingface/datasets/thesis-corpus-v18/README.md:89` @ `5f2f75f1`: `(machine-checked FALSE as stated)`
 - szl-papers `huggingface/datasets/thesis-v18-formal-verification/README.md:116` @ `5f2f75f1`: `(machine-checked FALSE as stated)`
 - lutar-lean `Lutar/Puriq/Formulas/ProvedFormulas.lean:60-61` @ `04f904ec`: `fold-replay of an append-only event log conserves balance.`
 - lutar-lean `Lutar/Puriq/Formulas/ProvedFormulas.lean:77` @ `04f904ec`: `Disjoint-region budgets add.`
