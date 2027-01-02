@@ -87,13 +87,14 @@ mathematics is claimed.
 
 ## 3. The Free-Energy Certificate
 
-Given a model M, a certified probe suite of n probes, and a declared prior P:
+Given a hypothesis space containing a model M, a certified probe suite of n probes,
+a prior P over that space, and a posterior Q over the same hypothesis space:
 
-1. **Measure accuracy**: run M on the probes; count errors → empirical risk R̂.
-   Each probe's result is receipted (Khipu chain).
-2. **Measure complexity**: compute KL(M‖P) — the divergence of the model's
-   output distribution from the prior. In practice: the KL divergence of the
-   model's response distribution on the probe set from the prior's.
+1. **Measure accuracy**: evaluate the hypotheses under Q on the probes; count
+   errors → empirical risk R̂. Each probe's result is receipted (Khipu chain).
+2. **Measure complexity**: compute KL(Q‖P) — the divergence of the posterior
+   from the prior over hypotheses, not between model-output or response
+   distributions.
 3. **Compute the bound**: R(M) ≤ R̂ + √((KL + ln(2√n/δ))/(2n)).
    This is the free energy: accuracy + complexity.
 4. **Attach the proof status**: the McAllester bound is a conditional theorem
@@ -103,6 +104,8 @@ Given a model M, a certified probe suite of n probes, and a declared prior P:
    license check, or a measured confabulation is **still NO_GO** — zero-veto.
 6. **Seal with a receipt**: the certificate is a Khipu receipt, DSSE-signed,
    independently verifiable.
+
+**Erratum (2027-01-02):** the prior derivation wording incorrectly took KL over model outputs.
 
 ## 4. The Ancient Lineage
 
