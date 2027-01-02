@@ -55,14 +55,14 @@ different action sequences, so accountability cannot rest on re-deriving a
 deterministic trace. It must instead rest on a \emph{record} whose structural
 invariants are themselves verifiable. We give a machine-checked foundation for
 three such invariants over an AI decision-receipt substrate, with proof terms
-checked by Lean~4 at the named snapshot: (F4) the modeled receipt directed
-acyclic graph (DAG) is acyclic and remains acyclic under append; (F7) draining
-a modeled \emph{Chaski} batch preserves first-in-first-out (FIFO) order, with a
-positional witness that the $i$-th received message equals the $i$-th sent
-message; and (F22) the constructed range-based sequence log extends by one and
-is strictly monotone by position. These are model-level results; durable broker
-ordering and storage overwrite prevention remain deployment refinement
-obligations.
+checked by Lean~4 at the named snapshot. For F4, each edge of a finite
+graph points to a smaller natural number. Appending edges satisfying this
+condition preserves acyclicity. For F7, the in-memory drain is the identity
+on lists, so appending a batch to the empty list and draining returns the
+same elements in order. For F22, extending \texttt{List.range} from $n$ to
+$n+1$ appends $n$, and values strictly increase by position. Durable broker
+ordering, storage integrity and a deployed emit path require separate
+refinement arguments.
 These three results, kernel-verified and non-vacuous as of 2026-06-10, raise
 SZL Holdings' \emph{locked-proven} formula count from five to exactly eight,
 $\{F1,F4,F7,F11,F12,F18,F19,F22\}$ --- a count itself certified by the kernel

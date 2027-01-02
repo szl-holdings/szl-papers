@@ -516,8 +516,8 @@ Verdict **EXCEEDS** · severity major · surface: manuscript
 - lutar-lean `Lutar/Puriq/Formulas/ProvedFormulas.lean:48` @ `04f904ec`: `namespace Puriq.Formula.Proved`
 - lutar-lean `Lutar/Wave8/AxiomDisclosure.lean:46` @ `04f904ec`: `namespace Lutar.Wave8.AxiomDisclosure`
 - lutar-lean @ `c7c0ba17`: git ls-tree -r c7c0ba17 lists 135 paths, none of them ProvedFormulas.lean or Wave8/AxiomDisclosure.lean (read 2026-10-06).
-- szl-papers `PAPERS_INDEX.md:81` @ `5f2f75f1`: `` at proof snapshot `5cfaf9a3b55fd75e8a2a1197502a93dd8ca68be3` ``
-- szl-papers `PAPERS_INDEX.md:81` @ `5f2f75f1`: `` the distinct frozen Doctrine-v11 canonical-count baseline is `c7c0ba17` (749/14/163) ``
+- szl-papers `PAPERS_INDEX.md:79-81` @ `5f2f75f1`: `` at proof snapshot `5cfaf9a3b55fd75e8a2a1197502a93dd8ca68be3` ``
+- szl-papers `PAPERS_INDEX.md:79-81` @ `5f2f75f1`: `` the distinct frozen Doctrine-v11 canonical-count baseline is `c7c0ba17` (749/14/163) ``
 
 **Proposed wording** (for the owner; not applied):
 
@@ -586,7 +586,7 @@ Verdict **PARTIAL** · severity moderate · surface: manuscript
 - lutar-lean `claims/locked-formulas.v1.json:31` @ `04f904ec`: `"status": "CONJECTURE_1_OPEN_FALSE_AS_STATED",`
 - szl-papers `bounty/README.md:9` @ `5f2f75f1`: `**Conjecture 1 is disproved as stated.** Conditional Theorem U is proven on its declared hypotheses; the weaker-condition uniqueness question remains open.`
 - szl-papers `bounty/README.md:31` @ `5f2f75f1`: `**A4** | Zero-absorption`
-- szl-papers `PAPERS_INDEX.md:81` @ `5f2f75f1`: `Λ **Conjecture 1 is disproved as stated**; conditional **Theorem U** is axiom-free, and only the weaker-condition question remains open.`
+- szl-papers `PAPERS_INDEX.md:79-81` @ `5f2f75f1`: `Λ **Conjecture 1 is disproved as stated**; conditional **Theorem U** is axiom-free, and only the weaker-condition question remains open.`
 - szl-papers `ARXIV_SUBMISSION_GUIDE.md:83` @ `5f2f75f1`: `**Conjecture 1 is disproved as stated**; conditional **Theorem U** is proven and only the weaker-condition uniqueness question remains open.`
 
 **Proposed wording** (for the owner; not applied):
@@ -649,8 +649,8 @@ Verdict **inventory (no verdict)** · severity - · surface: inventory
 - szl-papers `thesis/arxiv/gpd-unified-v26/PAPER_NOTES.md:61` @ `5f2f75f1`: `Conjecture 1 — machine-checked FALSE`
 - szl-papers `PAPERS_INDEX.md:61` @ `5f2f75f1`: `Kernel-Proven Acyclicity, FIFO Reception, and Emit Monotonicity`
 - szl-papers `PAPERS_INDEX.md:77` @ `5f2f75f1`: `` genuine non-vacuous F4/F7/F22 proofs (2026-06-10); `locked_count_eight` by `decide` ``
-- szl-papers `PAPERS_INDEX.md:81` @ `5f2f75f1`: `` certified by `locked_count_eight` (by `decide`) ``
-- szl-papers `PAPERS_INDEX.md:81` @ `5f2f75f1`: `F4/F7 were previously vacuous and were replaced by genuine statements.`
+- szl-papers `PAPERS_INDEX.md:79-81` @ `5f2f75f1`: `` certified by `locked_count_eight` (by `decide`) ``
+- szl-papers `PAPERS_INDEX.md:79-81` @ `5f2f75f1`: `F4/F7 were previously vacuous and were replaced by genuine statements.`
 - szl-papers `ARXIV_SUBMISSION_GUIDE.md:82` @ `5f2f75f1`: `` certified by `locked_count_eight`. ``
 - szl-papers `thesis/THESIS_LINEAGE.md:15` @ `5f2f75f1`: `` `Lutar.Wave8.AxiomDisclosure.locked_count_eight` proves the registry count `= 8` by `decide` ``
 - szl-papers `thesis/THESIS_LINEAGE.md:48` @ `5f2f75f1`: `` after genuine, non-vacuous **F4**, **F7**, and **F22** proof terms land; the registry count is itself a theorem (`locked_count_eight`, by `decide`) ``
@@ -658,9 +658,9 @@ Verdict **inventory (no verdict)** · severity - · surface: inventory
 - szl-papers `drafts/README.md:7` @ `5f2f75f1`: `uniqueness is machine-checked FALSE`
 - szl-papers `drafts/doubly-verified-receipt.md:15` @ `5f2f75f1`: `` certified by `locked_count_eight`). ``
 - szl-papers `drafts/lambda-uniqueness-counterexample-note.md:19` @ `5f2f75f1`: `stated it is **machine-checked FALSE**`
-- szl-papers `huggingface/datasets/ouroboros-arxiv-preprint/README.md:115` @ `5f2f75f1`: `(machine-checked FALSE as stated)`
-- szl-papers `huggingface/datasets/thesis-corpus-v18/README.md:79` @ `5f2f75f1`: `(machine-checked FALSE as stated)`
-- szl-papers `huggingface/datasets/thesis-v18-formal-verification/README.md:116` @ `5f2f75f1`: `(machine-checked FALSE as stated)`
+- szl-papers `huggingface/datasets/ouroboros-arxiv-preprint/README.md:115-118` @ `5f2f75f1`: `(machine-checked FALSE as stated)`
+- szl-papers `huggingface/datasets/thesis-corpus-v18/README.md:82-89` @ `5f2f75f1`: `(machine-checked FALSE as stated)`
+- szl-papers `huggingface/datasets/thesis-v18-formal-verification/README.md:116-119` @ `5f2f75f1`: `(machine-checked FALSE as stated)`
 - lutar-lean `Lutar/Puriq/Formulas/ProvedFormulas.lean:60-61` @ `04f904ec`: `fold-replay of an append-only event log conserves balance.`
 - lutar-lean `Lutar/Puriq/Formulas/ProvedFormulas.lean:77` @ `04f904ec`: `Disjoint-region budgets add.`
 - lutar-lean `PROVEN_FORMULAS.md:81` @ `04f904ec`: `the locked set cannot silently grow`

@@ -4,10 +4,10 @@
 
 Preprint P6 — **not peer reviewed**. The paper is [`main.md`](main.md).
 
-**One-line summary:** Landauer, Bekenstein, PAC-Bayes, Hoeffding, Kraft, and
-the Λ gate are all the same principle — information has a cost, and the cost
-must be paid before the information is trusted. The estate's 21-formula atlas
-carries every bound; the governed admission gate enforces them simultaneously.
+**Repository correction, pending review.** The paper compares heat, entropy, risk, prefix lengths and code distance.
+The revised tables state the assumptions and direction of each bound
+separately from any admission policy.
+The linked DOI identifies the earlier deposit.
 
 **Deposit route:** GitHub–Zenodo reads only the repository-root `.zenodo.json`,
 which stays reference-only and must not be minted as this paper (see root

@@ -194,7 +194,7 @@ Ly and Gong proved that the reproducibility program in deep learning rests on ge
 
 [6] Bouthillier, X., et al. (2021). Accounting for variance in machine learning benchmarks. *MLSys*.
 
-[7] Picard, D. (2021). torch.manual_seed(3407) is all you need: The curious case of neural networks. arXiv:2109.12678. (Seed-variance evidence; the estate's training pipeline historically used seed 3407, an unremarked instance of the practice this literature examines.)
+[7] Picard, D. (2021). [Torch.manual_seed(3407) is all you need: On the influence of random seeds in deep learning architectures for computer vision](https://arxiv.org/abs/2109.08203). arXiv:2109.08203. (Seed-variance evidence. The estate's training pipeline historically used seed 3407.)
 
 [8] Irreducible model variability as rationalized by [1]; measured instances in the estate's three-condition ablation (confabulation rates 4/6, 3/6, 5/6 across training conditions on the same probe family), receipts published [12].
 

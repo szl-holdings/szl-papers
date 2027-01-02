@@ -1,6 +1,6 @@
 {
  "title": "The Free-Energy Certification: PAC-Bayes Bounds as Governed AI Admission Criteria",
- "description": "Preprint. The McAllester PAC-Bayes bound and Friston's Free Energy Principle decompose into the same two terms: accuracy (empirical risk) and complexity (KL divergence). We exploit this identity to define a governed certification for AI models with Lean proof status, statistical bounds, and cryptographic receipts.",
+ "description": "Unreviewed repository correction. A PAC-Bayes risk certificate requires KL between a posterior and an independent prior on hypotheses. The paper distinguishes the square-root risk bound from the linear Gibbs variational identity and describes the limits of the historical Lean evidence.",
  "creators": [
   {
    "name": "Lutar, Stephen P. Jr.",
