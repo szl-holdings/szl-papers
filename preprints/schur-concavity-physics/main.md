@@ -3,8 +3,9 @@
 **Stephen P. Lutar Jr.**
 SZL Holdings, North Salem, NY · ORCID 0009-0001-0110-4173 · stephen@szlholdings.com
 
-*Preprint. Not peer reviewed. Version 1.0.0. The Lean proof is real; the physics
-prediction derived from it is a hypothesis.*
+*Preprint. Not peer reviewed. Version 1.0.0. The two-axis transfer theorem is
+presented as proved in Lean. The general n-axis statement is an unproved axiom;
+the physics prediction is a hypothesis.*
 
 **DOI:** [10.5281/zenodo.24025922](https://doi.org/10.5281/zenodo.24025922) — published on Zenodo, 2026-11-06.
 
@@ -12,17 +13,21 @@ prediction derived from it is a hypothesis.*
 
 ## Abstract
 
-We observe that the Schur-concavity of the Λ aggregator — proved in the Lean 4
-proof assistant with zero remaining obligations as the "Robin Hood lemma"
-(equalizing transfers weakly increase Λ) — produces a falsifiable prediction
-when applied to the acoustoelastic stress tensor of the Aero-FF Navier-Stokes
-regularization hypothesis: **systems with balanced stress across their Murnaghan
-constants should be more resistant to velocity blowup than systems with the
-same total stress concentrated in a single constant.** This prediction is
-derived from a proved mathematical property, not from the physical hypothesis
-itself; it is testable by varying the stress balance in the physical device
-and measuring the regularization stability. We present the Lean proof status,
-the derivation of the prediction, the falsifiable experimental design, and the
+We examine how Schur-concavity of the Λ aggregator, if established in general,
+would produce a falsifiable prediction when applied to the acoustoelastic stress
+tensor of the Aero-FF Navier-Stokes regularization hypothesis: **systems with
+balanced stress across their Murnaghan constants should be more resistant to
+velocity blowup than systems with the same total stress concentrated in a single
+constant.** Only the two-axis equalizing-transfer theorem (the "Robin Hood
+lemma") is presented as proved in Lean 4. The former n-axis `Majorises` predicate
+required every corresponding subset sum to dominate while total sums were equal,
+which forces coordinatewise equality and rejects the equal-mass vectors
+(.5,.5,.5) and (1,.5,0) in both argument orders. The former axiom also asserted
+the reverse of the intended inequality. Its corrected statement remains an axiom,
+not a proof. The physics prediction is therefore conditional and is not derived
+from a proved general n-axis theorem; it is testable by varying stress balance
+and measuring regularization stability. We present the precise Lean proof status,
+the conditional derivation, the falsifiable experimental design, and the
 connection to the peer-reviewed acoustic OAM literature (Liu et al., Nature
 Communications 16:2823, 2025) that provides the experimental foundation.
 
@@ -31,20 +36,31 @@ topological protection; falsifiable prediction; governed AI
 
 ---
 
-## 1. The Proved Property
+## 1. The Property and Its Proof Status
 
 The Λ aggregator (szl.lambda/v1) is a weighted geometric mean over axis scores
-in [0,1]. Its Schur-concavity is proved in Lean 4:
+in [0,1]. Its two-axis equalizing-transfer property is presented as proved in
+Lean 4:
 
-**Theorem (Robin Hood lemma).** If x is more balanced than y (x is majorized
-by y), then Λ(x) ≥ Λ(y). Equalizing transfers weakly increase the aggregate.
+**Theorem (two-axis Robin Hood lemma).** An equalizing transfer between two axes
+weakly increases Λ.
 
-**Proof status:** PROVED in `Lutar/Lambda/SchurConcave.lean` with **zero sorry**
-obligations. The two-axis case is proved via the product lemma; the general
-case follows by induction on transfers.
+**Proof status:** `lambda_two_axis_schur_concave` and its product lemma in
+`Lutar/Lambda/SchurConcave.lean` are presented as proved with **zero sorry**
+obligations. This correction did not run a Lean build; cloud verification is
+still required.
 
-This is a property of the aggregator's mathematics, independent of any physical
-application.
+The full n-axis statement is **not proved**. In the former source,
+`Majorises y x` required equal total sums and domination for every corresponding
+coordinate subset. At equal totals, singleton and complementary subsets force
+coordinatewise equality. Exact-rational checks confirm that this predicate rejects
+(.5,.5,.5) and (1,.5,0) in both argument orders. Moreover, the former axiom
+concluded Λ(x) ≤ Λ(y) from `Majorises y x`, opposite to its "y more spread out"
+semantics. Branch `fix/schur-axiom-20270102` replaces subset domination with
+descending-sorted partial sums plus equal total sums and corrects the conclusion
+to Λ(y) ≤ Λ(x). True majorization accepts (1,.5,0) ≽ (.5,.5,.5) and rejects the
+reverse; the two vectors have Λ values 0 and .5 respectively. The corrected
+general declaration remains explicitly **axiomatized**, not proved.
 
 ## 2. The Application to Navier-Stokes Regularization
 
@@ -59,8 +75,9 @@ that regularizes 3D vorticity. The 4-step pathway:
 4. **Forced acceleration** (Chern): Cₙ = m, L_ph = mℏ
 
 The stress kick depends on the combination **2A + 10B + 6C** — the third-order
-Murnaghan constants enter through a weighted sum. The Schur-concavity of Λ
-applied to this sum produces the prediction.
+Murnaghan constants enter through a weighted sum. A general Schur-concavity
+theorem, if proved, would support the Λ-based part of the prediction. Because
+the general statement is currently an axiom, that derivation is conditional.
 
 ## 3. The Prediction
 
@@ -71,15 +88,19 @@ Consider two systems with the same total third-order contribution S = 2A + 10B +
 
 Normalizing the contributions to [0,1] axes and computing Λ:
 
-- Λ(balanced) > Λ(concentrated) — by the proved Schur-concavity
+- For the equal-mass example vectors (.5,.5,.5) and (1,.5,0), direct evaluation
+  gives Λ(balanced) = .5 > 0 = Λ(concentrated). This example is not a proof of
+  general n-axis Schur-concavity.
 
 **The prediction:** the balanced system should exhibit MORE STABLE NS
 regularization than the concentrated system, because:
 
-1. Higher Λ → more balanced evidence → more robust governance (the proved property)
+1. Higher Λ → more balanced evidence → more robust governance (the two-axis
+   transfer theorem is proved in the source; the general statement is axiomatized)
 2. Balanced stress → more uniform mode conversion → more isotropic regularization
    (the physical interpretation)
-3. The Robin Hood lemma says equalizing is always weakly better — never worse
+3. The two-axis Robin Hood lemma says an equalizing transfer is weakly better;
+   no general n-axis "always" claim is established by that theorem
 
 **This is falsifiable:** construct two Aero-FF devices with the same S but
 different balance; measure the regularization stability; if the concentrated
@@ -98,8 +119,9 @@ lifetime).
 **Control:** total stress S held constant; only the distribution varies.
 
 **Prediction:** stability should correlate positively with the balance index.
-The Schur-concavity says this is a mathematical necessity for the Λ aggregate;
-whether it holds for the physical device is the test.
+General Schur-concavity would make the Λ comparison a mathematical necessity if
+proved; whether the physical device follows that comparison is a separate test.
+The proved two-axis theorem alone does not establish the general n-axis result.
 
 ## 5. Connection to Peer-Reviewed Literature
 
@@ -118,14 +140,16 @@ stable when the generating stress is balanced.
 
 | Claim | Status |
 |---|---|
-| Schur-concavity of Λ (Robin Hood lemma) | **PROVED** in Lean, 0 sorry |
-| The prediction: balanced → more stable | **HYPOTHESIS** derived from the proved property |
+| Two-axis equalizing-transfer theorem (Robin Hood lemma) | **PROVED in the source, 0 sorry**; cloud re-verification pending |
+| General n-axis Schur-concavity of Λ | **AXIOMATIZED, NOT PROVED**; former predicate was defective and inequality reversed |
+| The prediction: balanced → more stable | **HYPOTHESIS**, conditional on the general property and physical interpretation |
 | Acoustic OAM generation (Liu et al.) | **PEER-REVIEWED** (experimentally verified) |
 | Aero-FF NS regularization | **HYPOTHESIS_UNVERIFIED** (Barnard's claim) |
 | NS millennium prize resolution | **NOT_ESTABLISHED** |
 
-The Lean proof is real mathematics. The physics prediction derived from it is
-a hypothesis — testable, falsifiable, and stated as such.
+The two-axis Lean theorem does not establish the full n-axis statement. The
+physics prediction is a hypothesis — testable, falsifiable, and not established
+by the axiomatized general declaration.
 
 ## 7. Implementation
 
@@ -137,23 +161,26 @@ The prediction is implemented in `szl-holdings/acoustic-validation`:
 - `src/aero_ff.py` — the 7 operating values as executable formulas
 
 All code is public, tested (26 tests passing), and carries honesty labels:
-`HYPOTHESIS_FROM_PROVED_PROPERTY`.
+`HYPOTHESIS_FROM_PROVED_PROPERTY`. For the n-axis application, that pre-existing
+label must not be read as claiming a proved general theorem: the derivation is
+conditional on an axiomatized statement.
 
 ## 8. Conclusion
 
-A Lean-proved theorem about a governance aggregator makes a falsifiable
-prediction about fluid dynamics. This is, to our knowledge, the first case of
-a formally verified AI governance formula producing a testable physics
-prediction. If the prediction holds, it establishes that the estate's
-governance math has physical predictive power beyond computational admission
-control. If it fails, the Schur-concavity remains a proved property of the
-aggregator — the physics application was wrong, not the math.
+A proved two-axis theorem about a governance aggregator motivates, but does not
+by itself establish, a general n-axis prediction about fluid dynamics. The former
+general Lean declaration was defective and has been corrected on a branch, but
+it remains an axiom pending cloud verification and a genuine proof. If the
+prediction holds, that would be experimental evidence for the physical hypothesis,
+not evidence that an axiom has been proved. If it fails, the two-axis theorem's
+proof status is unaffected; neither outcome upgrades the general axiom to a theorem.
 
-Either way, the prediction is honest, testable, and derived from a proof.
+The prediction is falsifiable and conditional; it is not derived from a proved
+general n-axis theorem.
 
 ## References
 
-1. Lutar, S.P. Jr. Lutar/Lambda/SchurConcave.lean. szl-holdings/lutar-lean (PROVED, 0 sorry).
+1. Lutar, S.P. Jr. Lutar/Lambda/SchurConcave.lean. szl-holdings/lutar-lean: two-axis transfer theorem presented as PROVED, 0 sorry; general n-axis statement AXIOMATIZED, correction pending cloud verification on `fix/schur-axiom-20270102`.
 2. Barnard, C. Aero-FF Technology: Helicoidal Waveform Distributor. Molecular Audio Canada (2026).
 3. Liu, S., Ge, H., et al. Generation of spatiotemporal acoustic vortices with
    arbitrarily oriented orbital angular momentum. Nature Communications 16:2823 (2025).
@@ -162,8 +189,9 @@ Either way, the prediction is honest, testable, and derived from a proof.
 
 ---
 
-*Honesty note: the Schur-concavity is PROVED in Lean with 0 sorry. The physics
-prediction is HYPOTHESIS_FROM_PROVED_PROPERTY. The NS regularization is
-HYPOTHESIS_UNVERIFIED. The millennium prize claim is NOT_ESTABLISHED. The
-peer-reviewed OAM generation (Liu et al. 2025) is the verified foundation.
-No claim is made without its proof status stated.*
+*Honesty note: the two-axis transfer theorem is presented as PROVED in Lean with
+0 sorry. General n-axis Schur-concavity is AXIOMATIZED, NOT PROVED; its former
+predicate and inequality were defective. The physics prediction is a conditional
+HYPOTHESIS. The NS regularization is HYPOTHESIS_UNVERIFIED. The millennium prize
+claim is NOT_ESTABLISHED. The peer-reviewed OAM generation (Liu et al. 2025) is
+the verified foundation. No claim is made without its proof status stated.*
