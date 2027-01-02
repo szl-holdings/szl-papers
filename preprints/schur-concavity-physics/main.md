@@ -3,8 +3,8 @@
 **Stephen P. Lutar Jr.**
 SZL Holdings, North Salem, NY · ORCID 0009-0001-0110-4173 · stephen@szlholdings.com
 
-*Preprint. Not peer reviewed. Version 1.0.0. The Lean proof is real; the physics
-prediction derived from it is a hypothesis.*
+*Unreviewed repository correction, 2 January 2027. The DOI below identifies
+the earlier deposited version. These revisions have not been deposited.*
 
 **DOI:** [10.5281/zenodo.24025922](https://doi.org/10.5281/zenodo.24025922) — published on Zenodo, 2026-11-06.
 
@@ -12,41 +12,57 @@ prediction derived from it is a hypothesis.*
 
 ## Abstract
 
-We observe that the Schur-concavity of the Λ aggregator — proved in the Lean 4
-proof assistant with zero remaining obligations as the "Robin Hood lemma"
-(equalizing transfers weakly increase Λ) — produces a falsifiable prediction
-when applied to the acoustoelastic stress tensor of the Aero-FF Navier-Stokes
-regularization hypothesis: **systems with balanced stress across their Murnaghan
-constants should be more resistant to velocity blowup than systems with the
-same total stress concentrated in a single constant.** This prediction is
-derived from a proved mathematical property, not from the physical hypothesis
-itself; it is testable by varying the stress balance in the physical device
-and measuring the regularization stability. We present the Lean proof status,
-the derivation of the prediction, the falsifiable experimental design, and the
-connection to the peer-reviewed acoustic OAM literature (Liu et al., Nature
-Communications 16:2823, 2025) that provides the experimental foundation.
+A transfer from a larger to a smaller coordinate can increase the
+equal-weight geometric mean at a fixed sum. We show exactly what the
+two-coordinate Lean result establishes and why an earlier n-axis
+declaration cannot support the broader claim. We then propose a
+separate experiment on stress balance and wave lifetime. The conjectured
+link between those quantities requires physical evidence.
 
 **Keywords:** Schur-concavity; Lean; Navier-Stokes; acoustoelasticity;
 topological protection; falsifiable prediction; governed AI
 
 ---
 
-## 1. The Proved Property
+## 1. The transfer calculation
 
-The Λ aggregator (szl.lambda/v1) is a weighted geometric mean over axis scores
-in [0,1]. Its Schur-concavity is proved in Lean 4:
+Let a ≥ b ≥ 0 and 0 ≤ t ≤ a−b. The transfer to (a−t,b+t) preserves
+the sum, and the change in product is
 
-**Theorem (Robin Hood lemma).** If x is more balanced than y (x is majorized
-by y), then Λ(x) ≥ Λ(y). Equalizing transfers weakly increase the aggregate.
+> (a−t)(b+t) − ab = t(a−b−t) ≥ 0.
 
-**Proof status:** PROVED in `Lutar/Lambda/SchurConcave.lean` with **zero sorry**
-obligations. The two-axis case is proved via the product lemma; the general
-case follows by induction on transfers.
+Taking square roots preserves the inequality. This is the equal-weight
+two-axis comparison in `lambda_two_axis_schur_concave` at the
+[reviewed revision](https://github.com/szl-holdings/lutar-lean/blob/0629e96e037b1fc2700bbae7a2295942511502c9/Lutar/Lambda/SchurConcave.lean).
+The corresponding n-axis declaration there was an **axiom**. Counting
+proof placeholders misses assumptions introduced this way.
 
-This is a property of the aggregator's mathematics, independent of any physical
-application.
+For ordinary majorization, y majorizes x when the descending prefix sums
+of y dominate those of x and their totals are equal. Then the equal-weight
+geometric means satisfy G(y) ≤ G(x). For example, take
 
-## 2. The Application to Navier-Stokes Regularization
+| Vector | Prefix sums in descending order | G |
+|---|---|---|
+| y = (1, 1/2, 0) | 1, 3/2, 3/2 | 0 |
+| x = (1/2, 1/2, 1/2) | 1/2, 1, 3/2 | 1/2 |
+
+The reversed conclusion would require 1/2 ≤ 0. The old Lean predicate
+compared sums on **the same subset** for every subset. Singletons then
+give coordinatewise dominance and equal totals force equality. Consequently
+this pair diagnoses the intended direction but cannot satisfy that old
+premise. It gave no information on unequal vectors.
+
+For a direct mathematical argument, suppose x = Dy for a doubly stochastic
+matrix D. For positive y, Jensen's inequality gives
+ln xᵢ ≥ Σⱼ Dᵢⱼ ln yⱼ. Summing over i and using the column sums gives
+G(x) ≥ G(y). If any entry of y is zero, G(y) = 0 and the result follows
+from nonnegativity. This argument concerns equal weights.
+
+Fixed weights (3/4, 1/4) give Λ(1,1/4) = 1/√2, whereas the equalized
+pair (5/8,5/8) scores only 5/8. Ordinary Schur-concavity requires
+permutation symmetry, which these fixed unequal weights lack.
+
+## 2. Aero-FF and Navier-Stokes regularization — HYPOTHESIS
 
 The Aero-FF hypothesis (Barnard, Molecular Audio Canada) claims that physical
 fluid channels undergo acoustoelastic mode conversion under extreme localized
@@ -58,112 +74,57 @@ that regularizes 3D vorticity. The 4-step pathway:
 3. **Kinetic energy** (EP): G = 2/(1−|R|²)
 4. **Forced acceleration** (Chern): Cₙ = m, L_ph = mℏ
 
-The stress kick depends on the combination **2A + 10B + 6C** — the third-order
-Murnaghan constants enter through a weighted sum. The Schur-concavity of Λ
-applied to this sum produces the prediction.
+These relations are proposed modelling assumptions. In particular,
+holding S = 2A + 10B + 6C fixed leaves the third-order contribution in
+step 1 unchanged. There is no term in that expression which distinguishes
+two partitions of S. A stability effect would require another mechanism.
 
-## 3. The Prediction
+## 3. A measurable hypothesis
 
-Consider two systems with the same total third-order contribution S = 2A + 10B + 6C:
+For nonnegative contributions and S > 0 let x = (2A,10B,6C)/S. Then
+Σ xᵢ = 1. By AM–GM, G(x) ≤ 1/3, with equality only when the three
+**contributions** coincide. The index is undefined for S = 0, and signed
+contributions require a different model. This comparison gives no ordering
+of wave lifetimes.
 
-- **System 1 (balanced):** the contributions are evenly distributed across A, B, C
-- **System 2 (concentrated):** one constant dominates
+**HYPOTHESIS.** At a common S, a device with more balanced contributions
+has a longer mean wave lifetime under a fixed perturbation protocol. The
+premise that a device can realize these conditions also needs testing.
 
-Normalizing the contributions to [0,1] axes and computing Λ:
+## 4. Experimental design
 
-- Λ(balanced) > Λ(concentrated) — by the proved Schur-concavity
+Choose realizable compositions before observing lifetimes. Compare a
+balanced condition and a specified concentrated condition at matched S,
+geometry, temperature, driving power and perturbation. Measure A, B and C
+and their uncertainties independently. Exclude compositions outside the
+index domain using a prespecified rule.
 
-**The prediction:** the balanced system should exhibit MORE STABLE NS
-regularization than the concentrated system, because:
+Randomize run order. Blind the assessment of the time until the wave
+amplitude falls below a fixed threshold. Prespecify independent replicate
+units, timeout treatment and a confidence interval for the difference in
+mean lifetimes. An interval wholly below zero contradicts the directional
+prediction. An interval spanning zero is inconclusive. A positive result
+would apply to that device protocol. It would leave global fluid regularity
+unresolved.
 
-1. Higher Λ → more balanced evidence → more robust governance (the proved property)
-2. Balanced stress → more uniform mode conversion → more isotropic regularization
-   (the physical interpretation)
-3. The Robin Hood lemma says equalizing is always weakly better — never worse
+## 5. Evidence and scope
 
-**This is falsifiable:** construct two Aero-FF devices with the same S but
-different balance; measure the regularization stability; if the concentrated
-system is MORE stable, the prediction is falsified.
-
-## 4. The Experimental Design
-
-**Independent variable:** the balance index of the Murnaghan contributions:
-- balance = 1 − variance(2A, 10B, 6C) / max_variance
-- balance = 1.0: perfectly balanced; balance = 0.0: maximally concentrated
-
-**Dependent variable:** the regularization stability, measured as the persistence
-of the helicoidal surface wave under perturbation (the topological protection
-lifetime).
-
-**Control:** total stress S held constant; only the distribution varies.
-
-**Prediction:** stability should correlate positively with the balance index.
-The Schur-concavity says this is a mathematical necessity for the Λ aggregate;
-whether it holds for the physical device is the test.
-
-## 5. Connection to Peer-Reviewed Literature
-
-The experimental foundation is Liu et al. (Nature Communications 16:2823, 2025):
-"Generation of spatiotemporal acoustic vortices with arbitrarily oriented orbital
-angular momentum." This peer-reviewed, experimentally verified paper demonstrates:
-- 3D spatiotemporal acoustic vortices carrying longitudinal and transverse OAM
-- Arbitrarily oriented OAM through rotation and intersection
-- Experimental generation using a 121-speaker phased array
-
-The Aero-FF hypothesis builds on this verified phenomenon. The Schur-concavity
-prediction adds a testable constraint: the OAM regularization should be more
-stable when the generating stress is balanced.
-
-## 6. What is Proved and What is Hypothesis
-
-| Claim | Status |
+| Claim | Evidence |
 |---|---|
-| Schur-concavity of Λ (Robin Hood lemma) | **PROVED** in Lean, 0 sorry |
-| The prediction: balanced → more stable | **HYPOTHESIS** derived from the proved property |
-| Acoustic OAM generation (Liu et al.) | **PEER-REVIEWED** (experimentally verified) |
-| Aero-FF NS regularization | **HYPOTHESIS_UNVERIFIED** (Barnard's claim) |
-| NS millennium prize resolution | **NOT_ESTABLISHED** |
+| Two-axis equal-weight transfer | Lean product calculation at the revision above |
+| Equal-weight n-axis inequality | Mathematical argument in §1. The reviewed revision assumed a vacuous form |
+| Unrestricted fixed weights | Refuted by the two-axis example |
+| Acoustic orbital angular momentum | Liu et al. demonstrated generation of acoustic vortices [3] |
+| Balanced stress improves lifetime | HYPOTHESIS, no device data reported |
+| Aero-FF regularization and global Navier-Stokes regularity | Unestablished |
 
-The Lean proof is real mathematics. The physics prediction derived from it is
-a hypothesis — testable, falsifiable, and stated as such.
-
-## 7. Implementation
-
-The prediction is implemented in `szl-holdings/acoustic-validation`:
-- `src/lambda_ns_prediction.py` — `schur_concavity_prediction()` computes the
-  Λ gap between actual and equalized stress distributions; `murnaghan_balance_index()`
-  computes the balance of third-order contributions
-- `src/ns_regularization.py` — the full 4-step pathway as falsifiable checks
-- `src/aero_ff.py` — the 7 operating values as executable formulas
-
-All code is public, tested (26 tests passing), and carries honesty labels:
-`HYPOTHESIS_FROM_PROVED_PROPERTY`.
-
-## 8. Conclusion
-
-A Lean-proved theorem about a governance aggregator makes a falsifiable
-prediction about fluid dynamics. This is, to our knowledge, the first case of
-a formally verified AI governance formula producing a testable physics
-prediction. If the prediction holds, it establishes that the estate's
-governance math has physical predictive power beyond computational admission
-control. If it fails, the Schur-concavity remains a proved property of the
-aggregator — the physics application was wrong, not the math.
-
-Either way, the prediction is honest, testable, and derived from a proof.
+The acoustic experiment [3] concerns vortex generation. No result about
+control of blowup follows from it. The [numerical regressions](../../scripts/verify_claims.py)
+check the transfer examples independently of any physics model.
 
 ## References
 
-1. Lutar, S.P. Jr. Lutar/Lambda/SchurConcave.lean. szl-holdings/lutar-lean (PROVED, 0 sorry).
+1. Lutar, S. P. Jr. [SchurConcave.lean, reviewed source](https://github.com/szl-holdings/lutar-lean/blob/0629e96e037b1fc2700bbae7a2295942511502c9/Lutar/Lambda/SchurConcave.lean).
 2. Barnard, C. Aero-FF Technology: Helicoidal Waveform Distributor. Molecular Audio Canada (2026).
 3. Liu, S., Ge, H., et al. Generation of spatiotemporal acoustic vortices with
-   arbitrarily oriented orbital angular momentum. Nature Communications 16:2823 (2025).
-4. Lutar, S.P. Jr. P6: The Information-Thermodynamic Certification. Zenodo (DOI-minted).
-5. McAllester, D. PAC-Bayesian model averaging. COLT (1999).
-
----
-
-*Honesty note: the Schur-concavity is PROVED in Lean with 0 sorry. The physics
-prediction is HYPOTHESIS_FROM_PROVED_PROPERTY. The NS regularization is
-HYPOTHESIS_UNVERIFIED. The millennium prize claim is NOT_ESTABLISHED. The
-peer-reviewed OAM generation (Liu et al. 2025) is the verified foundation.
-No claim is made without its proof status stated.*
+   arbitrarily oriented orbital angular momentum. [Nature Communications 16, 2823 (2025)](https://doi.org/10.1038/s41467-025-58154-1).

@@ -3,8 +3,8 @@
 **Stephen P. Lutar Jr.**
 SZL Holdings, North Salem, NY · ORCID 0009-0001-0110-4173 · stephen@szlholdings.com
 
-*Preprint. Not peer reviewed. Version 1.0.0. All Lean declarations cited at pinned
-commits; all model measurements cite published receipts.*
+*Unreviewed repository correction, 2 January 2027. The DOI below identifies
+the earlier deposited version. These revisions have not been deposited.*
 
 **DOI:** [10.5281/zenodo.24025918](https://doi.org/10.5281/zenodo.24025918) — published on Zenodo, 2026-11-06.
 
@@ -12,171 +12,138 @@ commits; all model measurements cite published receipts.*
 
 ## Abstract
 
-We observe that the McAllester PAC-Bayes bound — already carried as a conditional
-theorem in the SZL Lean surface — decomposes into exactly the two terms of Friston's
-Free Energy Principle: an accuracy term (empirical risk) and a complexity term
-(KL divergence to a prior). This identity is not metaphorical; the formulas are
-the same. We exploit this to define a **free-energy certification** for AI models:
-a certificate that computes a model's measured accuracy on a certified probe suite
-and its complexity (KL to a declared prior), then bounds the model's true risk
-using the McAllester inequality — with the bound itself carrying a Lean proof
-status, a Hoeffding confidence interval, and a cryptographic receipt. The
-certificate is then aggregated under the Λ-spine governance gate (advisory;
-Conjecture 1 machine-checked false as stated), where a single failed measured
-check vetoes admission regardless of the bound. We connect this to the deep
-mathematical lineage of the estate: Liu Hui's polygon method (the first certified
-computation with an error bound), Madhava's series (convergence with explicit
-remainder), and the Schur-concavity of the Λ aggregator (proved in Lean as the
-Robin Hood lemma). The result is a certification product that is simultaneously
-statistical (PAC-Bayes), formal (Lean), governed (Λ-spine), and provenance-backed
-(Khipu receipts) — a combination we believe to be novel.
+A model can agree with another model on every probe while assigning very
+different probability to hypotheses. This distinction determines what a
+PAC-Bayes certificate can establish. We derive a bound on the expected loss
+of a randomized predictor, specify the evidence needed to compute it, and
+give a counterexample to estimating its complexity from output frequencies.
+A separate linear objective has a variational free-energy interpretation.
+We distinguish these calculations from the proposed admission policy and
+from the formal results available at the cited Lean revision.
 
 **Keywords:** PAC-Bayes; free energy principle; model certification; Lean;
 governed AI; statistical learning theory
 
 ---
 
-## 1. Introduction
+## 1. What the bound covers
 
-Two results from different fields state the same principle.
+Fix a finite hypothesis set H, a distribution D on examples, and a loss
+ℓ(h,z) in [0,1]. Draw S = (Z₁,…,Zₙ) independently from D, with n ≥ 8.
+Choose δ in (0,1) and a prior probability P on H independently of S.
+The posterior Q on H may depend on S. Require Q(h) = 0 whenever P(h) = 0.
+All logarithms are natural.
 
-**Friston's Free Energy Principle** (neuroscience/philosophy): any adaptive
-system that persists must minimize
+- R̂_S(h) = (1/n) Σᵢ ℓ(h,Zᵢ) and R̂_S(Q) = Σₕ Q(h) R̂_S(h).
+- R(Q) = Σₕ Q(h) E_{Z∼D} ℓ(h,Z), the risk of drawing a hypothesis from Q.
+- KL(Q‖P) = Σ_{h:Q(h)>0} Q(h) ln(Q(h)/P(h)), in nats.
 
-  F = −⟨log p(model|data)⟩ = Accuracy + Complexity
+By [Maurer (2004), Theorem 5](https://arxiv.org/pdf/cs/0411099#page=7),
+with probability at least 1−δ over S, simultaneously for all such Q,
 
-where Accuracy measures how well the model predicts observations, and Complexity
-measures how far the model's internal states diverge from prior expectations.
+> kl(R̂_S(Q)‖R(Q)) ≤ (KL(Q‖P) + ln(2√n/δ)) / n.
 
-**McAllester's PAC-Bayes bound** (statistical learning theory): with probability
-≥ 1−δ over samples S of size n:
+Here kl is the relative entropy of two Bernoulli distributions. Applying
+Pinsker's inequality kl(u‖v) ≥ 2(u−v)² and taking the upper side gives
 
-  R(Q) ≤ R̂_S(Q) + √((KL(Q‖P) + ln(2√n/δ)) / (2n))
+> R(Q) ≤ R̂_S(Q) + √((KL(Q‖P) + ln(2√n/δ)) / (2n)).
 
-where R̂_S is the empirical risk (Accuracy), KL(Q‖P) is the KL divergence from
-posterior to prior (Complexity), and the bound holds for any posterior Q.
+One can cap the result at 1. A raw upper bound of 1 or more gives no
+improvement on the range of the loss. A majority vote, a selected member
+of an ensemble, or risk conditional on answering needs its own analysis.
 
-The identity: **empirical risk IS the accuracy term; KL divergence IS the
-complexity term; the PAC-Bayes bound IS the free-energy bound applied to model
-selection.** The connection has been noted in passing (Friston himself cites
-PAC-Bayes as a precursor), but never exploited as a *certification product*:
-a bound on a model's true risk, computed from measured data, with formal proof
-status, governed by an admission gate, and sealed with a receipt.
+## 2. Why output frequencies fail
 
-This paper does exactly that.
+Take two hypotheses that agree on every probe and differ elsewhere.
+Let P assign half its mass to each and Q put all its mass on the first.
+The induced output distributions on the probes coincide, so their KL is
+zero. Yet KL(Q‖P) = ln 2. More generally, passing the hypotheses through
+the same observation channel can discard information. Substituting the
+smaller divergence can shrink the upper bound without justification.
 
-## 2. The Lean Surface
+For a single selected model h in this discrete setting, Q = δₕ gives
+KL(Q‖P) = −ln P(h). A prior chosen after inspecting the evaluation sample
+cannot be justified by calling it a baseline. A point mass on a model to
+which P assigns zero mass has infinite KL. If only output histograms are
+available, report descriptive output drift and withhold this certificate.
 
-The estate's Lean surface (lutar-lean, pinned at commit `04f904ec`) contains:
+## 3. Proposed certificate procedure
 
-- **TH13: PAC-Bayes bound for the Λ-gate governance head** — the McAllester bound
-  as a conditional theorem, with two sorries discharged (BoundedIntegrability via
-  Mathlib's `Integrable.mono'`, ChernoffOptimisation via explicit algebra).
-  Status: **Theorem (conditional on Mathlib MomentSubGaussian)**.
-- **Schur-concavity of Λ** (Lutar/Lambda/SchurConcave.lean): the Robin Hood
-  lemma — equalizing transfers weakly increase Λ — **PROVED, 0 sorry**.
-  This means the aggregator *prefers* balanced evidence over concentrated
-  evidence, which is the resource-allocation principle the free-energy
-  bound formalizes.
-- **A2 (positive homogeneity) and A4 (boundedness) of Λ**: **PROVEN** in Lean.
-- The full doctrine count: **749 declarations, 14 axioms, 163 sorries** —
-  the honest inventory, carried verbatim.
+1. Record H, P, their identifiers and the evidence of prior independence.
+   Define the bounded loss, sampling unit, target population and confidence
+   level before evaluation. Preserve the sample provenance and exclusions.
+2. Record Q and the per-hypothesis losses on the **same** sample. Compute
+   R̂_S(Q) and the hypothesis KL. A certified upper bound on that KL also
+   suffices. Record how it was obtained.
+3. Report n, δ, the empirical risk, KL, raw bound and capped bound. Reject
+   missing support, provenance or sampling evidence. A curated challenge
+   set alone provides no i.i.d. population guarantee.
+4. Apply any license, provenance and safety vetoes separately. Record the
+   policy and decision. A signature requires an actual signing step and a
+   verifiable identity. A calculated bound cannot establish either.
 
-The free-energy certification uses exactly these ingredients. No new
-mathematics is claimed.
+For a numerical check, take n = 100, δ = 0.05, 10 errors and P(h) = 1/2
+for the selected h. The upper bound is 0.1 + √(ln(800)/200) ≈ 0.283.
+Replacing KL by zero would give about 0.273.
 
-## 3. The Free-Energy Certificate
+## 4. What free energy means here
 
-Given a model M, a certified probe suite of n probes, and a declared prior P:
+For fixed β > 0 define Z_β = Σₕ P(h) exp(−β R̂_S(h)) and
+Q_β(h) = P(h) exp(−β R̂_S(h)) / Z_β. Expanding KL(Q‖Q_β) yields
 
-1. **Measure accuracy**: run M on the probes; count errors → empirical risk R̂.
-   Each probe's result is receipted (Khipu chain).
-2. **Measure complexity**: compute KL(M‖P) — the divergence of the model's
-   output distribution from the prior. In practice: the KL divergence of the
-   model's response distribution on the probe set from the prior's.
-3. **Compute the bound**: R(M) ≤ R̂ + √((KL + ln(2√n/δ))/(2n)).
-   This is the free energy: accuracy + complexity.
-4. **Attach the proof status**: the McAllester bound is a conditional theorem
-   in Lean (TH13); the Hoeffding bound is proven; both are carried verbatim.
-5. **Gate the certificate**: the free-energy bound is one axis of the Λ-spine
-   gate. A model with a strong bound but a failed provenance check, a failed
-   license check, or a measured confabulation is **still NO_GO** — zero-veto.
-6. **Seal with a receipt**: the certificate is a Khipu receipt, DSSE-signed,
-   independently verifiable.
+> β R̂_S(Q) + KL(Q‖P) = KL(Q‖Q_β) − ln Z_β.
 
-## 4. The Ancient Lineage
+Thus Q_β minimizes the linear Gibbs objective. For example, with a
+preselected Catoni parameter c > 0 and β = cn, the bounded-loss upper
+bound is
 
-The free-energy certification is the modern form of an ancient practice:
+> [1 − exp(−c R̂_S(Q) − (KL(Q‖P) + ln(1/δ))/n)] / [1 − exp(−c)].
 
-- **Liu Hui (3rd century CE)** computed π using polygon approximations with
-  an explicit error bound: the difference between the inscribed and circumscribed
-  polygons gives a certified interval. This is the first known *certified
-  computation* — a result with its own error bound. The estate carries Liu Hui's
-  formula in the 21-formula atlas.
-- **Madhava of Sangamagrama (14th century)** derived series for π, sin, and cos
-  with explicit remainder terms — convergence with certified truncation error.
-  Again: a result with its own accuracy guarantee. The estate carries Madhava's
-  series.
-- **The Schur-concavity of Λ** (proved in Lean as the Robin Hood lemma):
-  spreading evidence more equally across axes weakly increases the aggregate.
-  This is the resource-allocation principle that the free-energy bound
-  formalizes: a model that is accurate on everything but expert at nothing
-  has higher Λ (more balanced) than one that is perfect on one axis and
-  fails another.
+Its exponent contains the linear objective. Selecting among several c
+values using S requires a simultaneous guarantee, for example a prespecified
+finite grid with the confidence budget split across the grid. See
+[Germain et al. (2016)](https://arxiv.org/abs/1605.08636) for the
+connection between PAC-Bayes and Bayesian inference.
 
-The free-energy certificate continues this lineage: a computational result
-with its own error bound, its own proof status, and its own receipt.
+For a negative log likelihood, the variational objective combines expected
+negative log likelihood with KL to the prior, as in variational free energy.
+That loss can be unbounded. Section 1 requires bounded loss and puts KL
+**inside a square root**. Its resemblance to Friston's formulation is an
+analogy. The linear identity above explains precisely where the analogy ends.
 
-## 5. Connections to the Leaders
+## 5. Formal evidence and admission policy
 
-| Leader | Connection |
-|---|---|
-| **Tao (compressed sensing)** | The probe suite is a compressed measurement: few probes, provable bound. Tao's uncertainty principle work connects to the Bohr/Kochen-Specker formulas in the atlas. |
-| **Susskind (holography)** | The certificate is a boundary encoding of the model's bulk behavior. The Bekenstein bound (in the atlas) is the entropy limit of the holographic encoding. |
-| **Verlinde (entropic gravity)** | The Landauer formula (in the atlas) gives the energy cost of information. The free-energy certificate's complexity term IS an information cost. |
-| **Deutsch (constructor theory)** | The Λ gate is an admission principle: what tasks are possible vs impossible, independent of the constructor (the model). |
-| **Friston (free energy)** | The McAllester bound IS the free-energy bound. This paper makes the identity computational. |
+At [lutar-lean 04f904ec](https://github.com/szl-holdings/lutar-lean/tree/04f904ecd5683753a481ab2b1ded69ac01a7a661/Lutar)
+the TH13 wrapper in `PACBayes.lean` takes a scalar complexity and relies
+on the local `MomentSubGaussian` axiom. The Hoeffding wrapper shares this
+assumption. A bounded gap alone cannot supply it. For n = t = 1 and
+constant gap 1, it would require exp(1) ≤ exp(1/8). Neither wrapper proves
+the simultaneous statement about posteriors in Section 1. The mathematical
+justification here is Maurer's theorem.
 
-## 6. Implementation
+At that revision `Lambda/SchurConcave.lean` proves a two-axis equal-weight
+transfer lemma. Its n-axis declaration was an axiom with a degenerate
+premise and a reversed inequality for ordinary majorization. The
+[three-axis example](../schur-concavity-physics/main.md#1-the-transfer-calculation)
+explains why the general proof claim was withdrawn. Unequal fixed weights
+need separate analysis. Λ is advisory. Unconditional uniqueness (Conjecture 1)
+was refuted as stated. A veto is a policy choice independent of the bound.
 
-The certification is implemented in `formal-ai-underwriting/certification/bounds.py`
-(merged to main): `pac_bayes_mcallester()` computes the bound from measured
-inputs; `certify_risk()` produces the full certificate with both bounds and
-the honesty contract. The Λ gate is implemented in `second_brain/hirag.py`
-(merged to main) and `acoustic-validation/src/formula_governance.py` (merged).
+## 6. Implementation limits
 
-## 7. Limitations
+In [bounds.py](https://github.com/szl-holdings/formal-ai-underwriting/blob/main/certification/bounds.py),
+`pac_bayes_mcallester()` evaluates the square-root expression given a
+caller-supplied KL. The function cannot check how the caller obtained it.
+The KL = 0 comparison in `certify_risk()` has a PAC-Bayes interpretation
+only when Q = P with P independent of S. Its one-sided Hoeffding bound
+applies separately to a fixed predictor evaluated on independent probes.
+The calculator alone supplies no signing or admission evidence.
 
-- The PAC-Bayes bound in Lean is **conditional** (TH13, on Mathlib
-  MomentSubGaussian); the SORRY status is carried verbatim and never upgraded.
-- The KL divergence measurement in practice requires declaring a prior; the
-  choice of prior affects the bound. The certificate requires the prior to be
-  declared and the KL to be measured, not assumed.
-- The free-energy identity with Friston's principle is an observation about
-  the structure of the formulas, not a claim that AI models are brains.
-- The Λ aggregator is advisory; Conjecture 1 (uniqueness) is machine-checked
-  false as stated. The gate does not depend on uniqueness.
-- No claim that the certification predicts real-world performance; it bounds
-  risk on the probe distribution, with the confidence level stated.
+## Reproducibility
 
-## 8. Conclusion
-
-The McAllester PAC-Bayes bound and Friston's Free Energy Principle are the
-same formula. The estate's Lean surface already carries the bound as a
-conditional theorem; the Schur-concavity of the aggregator is proved; the
-certification infrastructure exists. The free-energy certificate combines
-statistical learning theory, formal verification, governed admission, and
-cryptographic provenance into one product. Liu Hui would recognize it.
-
-## Data Availability
-
-- Lean surface: `szl-holdings/lutar-lean` at pinned commits
-- Formula atlas: `szl-holdings/szl-formulas` (21 executable, 30 attributed)
-- Certification bounds: `szl-holdings/formal-ai-underwriting` (merged)
-- Λ gate: `szl-holdings/second-brain` (HIRAG, merged) and
-  `szl-holdings/acoustic-validation` (formula_governance, merged)
-- Governance validation certificates: `SZLHOLDINGS/model-eval-receipts`
-- Reasoning corpus: `SZLHOLDINGS/reasoning-puzzles-sft-v1`
+The worked examples and the Gibbs identity are checked by
+[`scripts/verify_claims.py`](../../scripts/verify_claims.py). These checks
+use synthetic examples. They do not qualify any deployed model.
 
 ## References
 
@@ -185,12 +152,5 @@ cryptographic provenance into one product. Liu Hui would recognize it.
 3. Catoni, O. (2007). PAC-Bayesian supervised classification. IMS Lecture Notes 56.
 4. Friston, K. (2010). The free-energy principle: a unified brain theory? Nat Rev Neurosci.
 5. Maurer, A. (2004). A note on the PAC-Bayesian theorem. arXiv:cs/0411099.
-6. Lutar, S.P. Jr. Ouroboros thesis line; Doctrine v11 (749/14/163). Zenodo concept DOI 10.5281/zenodo.19944926.
-7. Lutar, S.P. Jr. TH13: PAC-Bayes bound for the Λ-gate. lutar-lean, pinned commit.
-
----
-
-*Honesty note: the PAC-Bayes Lean obligation is SORRY (conditional); the Schur-concavity
-is PROVED; Λ is advisory; Conjecture 1 is machine-checked false as stated. The
-free-energy identity is an observation about formula structure, not a claim about
-brains. No capability claim is made without a receipt.*
+6. Germain, P., Bach, F., Lacoste, A. and Lacoste-Julien, S. (2016).
+   [PAC-Bayesian Theory Meets Bayesian Inference](https://arxiv.org/abs/1605.08636). NeurIPS.

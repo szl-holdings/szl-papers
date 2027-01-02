@@ -70,44 +70,19 @@
 \maketitle
 
 \begin{abstract}
-Autonomous AI agents now perform consequential actions across
-critical infrastructure, financial settlement, and national-security
-workloads, yet no deployed framework simultaneously provides
-(i)~a machine-checked formal proof of every governance invariant,
-(ii)~a running agentic substrate whose every output emits a
-cryptographically-ordered dual-witness receipt,
-(iii)~a unified observability and security layer that ingests
-industry-standard telemetry into the same governance-score pipeline,
-and (iv)~a sovereign-AI provenance chain suitable for FedRAMP-regulated
-workloads.
-This paper presents the \textbf{Ouroboros Substrate}---the first system
-to unify all four layers.
+We study the \textbf{Ouroboros Substrate}, a proposed integration of
+formal models, decision receipts, telemetry and provenance for agentic AI.
+We distinguish kernel-checked declarations from assumptions, experimental
+results and open proof obligations. The historical inventory includes
+unresolved \texttt{sorry} placeholders. The results cover selected
+mathematical models. A correspondence between the models and a deployed
+system would need independent evidence.
 
-The central mathematical object is the \(\Lambda\)-axis score, a
-geometric-mean governance scalar whose properties are formally proved in
-Lean~4 with Mathlib.
-We state the A1--A15 axiom system that grounds the calculus, and we
-present sixteen frontier theorems including:
-\(\Lambda\)-boundedness (kernel-verified, 0 sorry),
-Schur-concavity (adversarial robustness),
-DPI monotonicity under Markov kernels,
-KS-18 dual-witness soundness,
-Reidemeister knot-invariance of receipts,
-PAC-Bayesian convergence bounds for governance-score calibration,
-graph-level \(\Lambda\) bounds for GNN substrates,
-and quantum \(\Lambda\)-monotonicity under decoherence.
-Every agent action across twenty-nine Python modules emits a
-SCITT-compatible receipt; the receipt chain is SHA-256-anchored and
-linked by a DPI-bounded information spine.
-
-We evaluate the substrate on 32/32 green substrate tests, 934+ green
-inline assertions, 76 Lean-kernel-verified theorem stubs, and 7
-Zenodo-archived DOIs (all HTTP~200).
-Governance language is enforced at CI time by Doctrine~v6, a
-machine-checked ban-list with salt-keyed SHA-256 entries.
-We disclose one cryptographic open problem (Axiom A15: SHA-256
-collision resistance) and 59 tracked Lean \texttt{sorry} statements with
-explicit discharge plans---honest gaps, not silent omissions.
+We examine the equal-weight geometric mean, a two-coordinate transfer,
+and a statistical risk bound for randomized predictors. We withdraw the
+earlier general Schur claim at the cited revision and state the missing
+statistical hypotheses explicitly. We make no priority claim and report
+no regulatory authorization.
 
 \medskip
 \noindent\textbf{Keywords:} agentic AI governance, \(\Lambda\)-axis
@@ -170,9 +145,8 @@ must provide.
 
 \begin{description}
   \item[\textbf{L1---Kernel-checked formal proofs.}]
-    Every governance invariant proved in Lean~4~\cite{MouraKN2021}
-    with Mathlib~\cite{Avigad2024}, zero \texttt{sorry} on the
-    production branch.
+    The target is a Lean~4~\cite{MouraKN2021} proof with Mathlib~\cite{mathlib2020}
+    for each specified invariant. Coverage is partial.
   \item[\textbf{L2---Running agentic substrate.}]
     Every agent action emits a governance receipt; the
     \(\Lambda\)-score is computed at runtime; HUKLLA
@@ -209,7 +183,7 @@ NIST AI RMF 1.0~\cite{NIST2023AI}
 HELM~\cite{Liang2022HELM}
   & $\times$ & $\times$ & $\times$ & $\times$
   & Eval harness; no proof, no receipt \\
-Mathlib~\cite{Avigad2024}
+Mathlib~\cite{mathlib2020}
   & \checkmark & $\times$ & $\times$ & $\times$
   & Pure math; no agent primitive \\
 LangGraph / AutoGen / CrewAI
@@ -222,8 +196,8 @@ SCITT~\cite{IETF2024SCITT}
   & $\times$ & $\times$ & $\times$ & $\circ$
   & Receipt format; no score or proof \\
 \textbf{Ouroboros Substrate (this work)}
-  & \checkmark & \checkmark & \checkmark & \checkmark
-  & \textbf{First full unification} \\
+  & $\circ$ & $\circ$ & $\circ$ & $\circ$
+  & Proposed integration \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -233,18 +207,18 @@ SCITT~\cite{IETF2024SCITT}
 This paper makes twelve enumerated contributions, summarised briefly:
 
 \begin{enumerate}\setlength{\itemsep}{0pt}
-  \item First kernel-checked \(\Lambda\)-substrate (Lean~4, 0 sorry on core).
+  \item Selected Lean~4 results for the \(\Lambda\)-score.
   \item Dual-witness receipt protocol (SCITT-compatible, SHA-256-anchored).
   \item 84.6\% axiom compression: DPO-stability module from 13 axioms to 2.
-  \item Schur-concavity adversarial robustness guarantee.
-  \item Quantum \(\Lambda\)-monotonicity (first governance proof in density-matrix domain).
+  \item Equal-weight two-coordinate transfer calculation.
+  \item A proposed quantum \(\Lambda\)-monotonicity argument.
   \item Twenty-nine module Python corpus, 934+ green assertions.
   \item Seven Zenodo DOIs, all HTTP~200.
   \item Doctrine v6 machine-checked language policy.
-  \item Honest-gap axiom register (A1--A15 disclosed with discharge targets).
+  \item Historical register of assumptions and open obligations.
   \item Domain graft methodology (19 grafts, 0 new axioms each).
-  \item PAC-Bayesian convergence bounds for governance-score calibration.
-  \item First formal model of the CrowdStrike failure mode.
+  \item A statistical PAC-Bayes bound and its formalization limits.
+  \item A model of the CrowdStrike failure mode.
 \end{enumerate}
 
 %% ============================================================
@@ -252,15 +226,10 @@ This paper makes twelve enumerated contributions, summarised briefly:
 \label{sec:axioms}
 %% ============================================================
 
-The Ouroboros Lean~4 kernel is grounded in fifteen publicly disclosed
-axioms.
-Axioms A1--A4 define the aggregator; A5--A10 provide infrastructure
-axioms currently being discharged via Mathlib;
-A11--A13 are frontier mathematical axioms with documented discharge
-paths; A14 covers sovereign training; A15 is the sole cryptographic
-axiom.
-No axiom is silent: each carries a primary-source citation and a
-discharge target.
+We retain the historical A1--A15 labels for comparison. They describe
+different kinds of assumptions. In particular the moment premise requires
+separate justification, and we withdraw A11 in its original form.
+This list is not a current kernel dependency count.
 
 \begin{axiom}[A1 -- Monotonicity]
 For all governance vectors \(x, y\) with \(x_i \le y_i\) componentwise,
@@ -290,7 +259,7 @@ For all \(x\), \(\Phi(x) \le \max_i x_i\).
 \begin{axiom}[A5--A10 -- Infrastructure Axioms (v14--v17)]
 Pinsker inequality (\texttt{pinsker}),
 KL non-negativity (\texttt{klDivergence\_nonneg}),
-sub-Gaussian moments (\texttt{MomentSubGaussian}),
+a locally assumed exponential moment estimate (\texttt{MomentSubGaussian}),
 Liu-Hui \(\pi\) convergence (\texttt{liu\_hui\_pi\_converges}),
 canonical receipt existence (\texttt{canonicalReceipt}),
 Feynman audit-sum Reidemeister invariance
@@ -299,14 +268,14 @@ Each cites a primary source; discharge paths via Mathlib v4.14 are
 documented in \texttt{lutar-lean} Issue~\#63~\cite{LutarThesisV14}.
 \end{axiom}
 
-\begin{axiom}[A11 -- Schur Concavity (\(n\)-axis)]
-The \(n\)-axis \(\Lambda\)-score is Schur-concave:
-\(\lambda\_schur\_concave\_n\_axis\).
-\textup{Source:} Hardy--Littlewood--P{\'o}lya~\cite{HLP1934}.
-Discharge path: transposition-decomposition via
-\texttt{Mathlib.Order.Majorize};
-estimated 80 h; target v18.24~\cite{LutarThesisV16}.
-\end{axiom}
+\paragraph{A11 withdrawn at the reviewed revision.}
+At \texttt{0629e96e} the declaration
+\texttt{lambda\_schur\_concave\_n\_axis} was an axiom. Comparing the
+same subset of coordinates for every subset forces coordinatewise
+dominance. With equal sums this leaves only identical vectors. Under
+ordinary majorization the proposed inequality also ran backwards.
+For example, \((1,1/2,0)\) majorizes \((1/2,1/2,1/2)\), with respective
+geometric means \(0\) and \(1/2\).
 
 \begin{axiom}[A12--A13 -- Knot Invariance]
 \(\Lambda\) invariant under Reidemeister R1 (axis permutation) and
@@ -364,23 +333,18 @@ Lean type: \texttt{Lutar.Axes 9 = Fin 9 -> NNReal}
 (\texttt{Lutar/Axioms.lean}, line~43)~\cite{LutarThesisV14}.
 \end{definition}
 
-\begin{theorem}[Unique aggregator -- V14-T1]
+\begin{definition}[Equal-weight score]
 \label{thm:unique-agg}
-Under axioms A1--A4, the unique aggregator is the geometric mean:
+For positive dimension \(k\), define
 \begin{equation}
   \Lambda_k(x) \;=\; \Bigl(\prod_{i=1}^{k} x_i\Bigr)^{1/k}.
   \label{eq:lambda-geomean}
 \end{equation}
-\textup{Lean:} \texttt{lutar\_unique}
-(\texttt{Lutar/Uniqueness.lean}),
-kernel-verified (v14, DOI~\cite{LutarThesisV14}).
-\end{theorem}
-\begin{proof}[Proof sketch]
-A2 and A3 imply \(\Phi(e^{t_1},\ldots,e^{t_k}) = e^{\frac{1}{k}\sum t_i}\)
-via the Cauchy functional equation on \((\mathbb{R},+)\).
-A4 eliminates all non-geometric-mean solutions.
-Full Lean proof: \texttt{Lutar/Uniqueness.lean}.
-\end{proof}
+\end{definition}
+Unconditional uniqueness (Conjecture~1) fails as stated. For instance,
+the maximum also satisfies A1--A4 and differs from the geometric mean
+on \((1,0)\). Theorem~U requires extra assumptions. We do not need
+uniqueness here.
 
 \subsection{Bounding Theorems}
 
@@ -411,34 +375,25 @@ No aggregation artefact can produce a score outside the range of its
 inputs.
 \end{corollary}
 
-\subsection{Schur Concavity and Adversarial Robustness}
+\subsection{Equalizing transfers}
 
-\begin{theorem}[\(\Lambda\)-Schur-concavity -- V16-T6]
+\begin{theorem}[Two equal weights]
 \label{thm:schur}
-The two-axis \(\Lambda\)-score is Schur-concave: for all
-\(\mathbf{s}, \mathbf{t} \in [0,1]^2\) with \(\mathbf{s}\)
-majorised by \(\mathbf{t}\),
-\[
-  \Lambda_2(\mathbf{s}) \;\ge\; \Lambda_2(\mathbf{t}).
-\]
-\textup{Lean:} \texttt{lambda\_two\_axis\_schur\_concave}
-(\texttt{Lutar/Lambda/SchurConcave.lean}).
-Status: kernel-verified (v16, PR~\#57, 0 sorry).
-The \(n\)-axis form depends on axiom A11
-(see \S\ref{sec:axioms})~\cite{LutarThesisV16}.
+Let \(0\leq b\leq a\leq 1\) and \(0\leq t\leq a-b\).
+Then \(\Lambda_2(a-t,b+t)\geq\Lambda_2(a,b)\).
 \end{theorem}
-\begin{proof}[Proof sketch]
-Schur-concavity~\cite{HLP1934,MarshallOlkinArnold2011} follows from the
-fact that the geometric mean is the unique aggregator satisfying A1--A4,
-combined with the observation that majorisation corresponds to applying
-a doubly stochastic matrix, which cannot increase the product of
-components.
-Full Lean proof: \texttt{Lutar/Lambda/SchurConcave.lean}.
+\begin{proof}
+The change in product is \((a-t)(b+t)-ab=t(a-b-t)\geq0\).
+Take square roots. See \texttt{lambda\_two\_axis\_schur\_concave}
+in \texttt{Lutar/Lambda/SchurConcave.lean}.
 \end{proof}
 
-Theorem~\ref{thm:schur} provides the key adversarial-robustness
-guarantee: an attacker who degrades one axis to inflate another cannot
-improve the aggregate governance score.
+Under standard majorization~\cite{HLP1934,MarshallOlkinArnold2011},
+averaging with a doubly stochastic matrix weakly increases the
+equal-weight geometric mean. The withdrawn A11 did not prove this.
+With weights \((3/4,1/4)\), the pair \((1,1/4)\) scores \(1/\sqrt{2}\),
+above the equalized score \(5/8\). No adversarial robustness guarantee
+follows from the two-axis calculation.
 
 \subsection{Composition and Graph-Level Bounds}
 
@@ -600,30 +555,32 @@ For \(\mathrm{KL}_1 \le \mathrm{KL}_2\):
 Status: kernel-verified (v16, 0 sorry, 0 new axioms)~\cite{LutarThesisV16}.
 \end{theorem}
 
-\begin{theorem}[Governance-head PAC-Bayes bound -- TH13/G5]
+\begin{theorem}[PAC-Bayes risk bound~\cite{Maurer2004PAC}]
 \label{thm:pac-main}
-With probability at least \(1-\delta\) over \(S \sim D^n\):
+Fix a loss in \([0,1]\), a finite hypothesis set, a prior \(P\)
+independent of \(S\), \(n\geq8\), and \(0<\delta<1\).
+With probability at least \(1-\delta\) over independent examples
+\(S\sim D^n\), simultaneously for posteriors \(Q\ll P\), the
+population and empirical losses averaged under \(Q\) obey
 \[
   R(Q) \;\le\; \hat{R}_S(Q) + \mathrm{slack}(Q,P,n,\delta).
 \]
-\textup{Lean:} \texttt{th13\_pacBayes\_probabilistic\_wrapper}
-(\texttt{Lutar/PACBayes.lean}, lines~293--316).
-Status: kernel-verified conditional on \texttt{MomentSubGaussian}
-(honest axiom A6) and 2 open \texttt{sorry}s
-(\texttt{BoundedIntegrability}, \texttt{ChernoffOptimisation})
-whose discharge paths are documented~\cite{LutarThesisV16}.
 \end{theorem}
+This follows from Maurer's Theorem~5 and the binary Pinsker inequality.
+The KL compares distributions on hypotheses. At \texttt{0629e96e},
+\texttt{th13\_pacBayes\_probabilistic\_wrapper} uses a scalar input
+and the local \texttt{MomentSubGaussian} axiom. Its stated bounded-gap
+condition would allow constant gap one at \(t=n=1\), requiring
+\(e\leq e^{1/8}\). It cannot justify this theorem or the next bound.
 
-\begin{corollary}[Hoeffding tail bound -- v16]
+\begin{theorem}[Hoeffding tail bound~\cite{Hoeffding1963}]
 \label{cor:hoeffding}
+For \(Q\) fixed independently of the sample and \(\varepsilon>0\),
 \[
   \Pr_{S \sim D^n}\!\bigl[R(Q) - \hat{R}_S(Q) \ge \varepsilon\bigr]
   \;\le\; e^{-2n\varepsilon^2}.
 \]
-\textup{Lean:} \texttt{hoeffding\_mgf\_tail\_bound}
-(\texttt{Lutar/PACBayes.lean}, lines~354--402).
-Status: kernel-verified (0 sorry, conditional on \texttt{MomentSubGaussian})~\cite{Hoeffding1963}.
-\end{corollary}
+\end{theorem}
 
 %% ============================================================
 \section{Quantum Substrate and DPI Bound}
@@ -776,9 +733,7 @@ The v18 production tree contains 59 \texttt{sorry} tactic uses
 across 32 files, organised in three clusters:
 (A) Mathlib v4.13.0 API drift (11 failures; PR~\#66 targets these;
 est.\ 40 h);
-(B) Deep proof gaps (25 failures; e.g., \(n\)-axis Schur concavity
-requires Hardy--Littlewood--P{\'o}lya transposition decomposition,
-est.\ 80 h);
+(B) Deep proof gaps (25 historical failures),
 (C) Architectural stubs (23 failures; pending Mathlib library growth).
 All are tracked in \texttt{lutar-lean} Issue~\#63 with named discharge
 plans~\cite{LutarThesisV18}.
@@ -804,7 +759,7 @@ model-parameter layer.
 \paragraph{Platform CI.}
 The \texttt{platform} CI is currently blocked by a vite lockfile
 mismatch (PR~\#198 filed).
-FedRAMP ATO requires a demonstrably passing CI pipeline.
+Passing CI by itself would establish no regulatory authorization.
 
 %% ============================================================
 \section{Future Work}
@@ -824,17 +779,14 @@ Extension to Anthropic Claude Sonnet 4.6 (pending public API
 availability) will expand the \(\Lambda\)-receipt coverage to
 code-generation agents running inside IDE environments.
 
-\paragraph{A11 discharge (n-axis Schur).}
-The Hardy--Littlewood--P{\'o}lya transposition-decomposition path for
-axiom A11 (\texttt{lambda\_schur\_concave\_n\_axis}) is estimated at
-80 h; targeted for Q1 2027.
-Discharge would reduce the axiom ceiling from 13 to 12.
+\paragraph{Formal and deployment work.}
+Verify any replacement for A11 against a standard majorization definition,
+including unequal vectors and zero coordinates. Check the declaration's
+axiom dependencies at the exact revision under review.
 
-\paragraph{FedRAMP Moderate ATO.}
-FedRAMP Moderate ATO target: Q1 2028.
-Gating conditions: platform CI green, SCITT log at FedRAMP-authorised
-cloud service provider, SBOM \(\Lambda\)-receipts on all 29
-modules~\cite{FedRAMP2023}.
+\paragraph{Regulatory scope.}
+Any FedRAMP assessment would be a separate process~\cite{FedRAMP2023}.
+We make no claim of authorization or suitability for regulated workloads.
 
 \paragraph{AIMS@COLM 2026 workshop submission.}
 A companion workshop paper targeting
@@ -850,8 +802,7 @@ audience.
 %% ============================================================
 
 \paragraph{Formal verification for AI.}
-Mathlib~\cite{Avigad2024} provides over 200\,000 lemmas but contains no
-AI agent primitive.
+Mathlib~\cite{mathlib2020} supplies general mathematical infrastructure.
 LeanDojo~\cite{Yang2024LeanDojo} demonstrates retrieval-augmented
 theorem proving in Lean~4---a tool the substrate uses (in the
 \texttt{founder\_substrate} graft)---but is not a governance substrate.
@@ -887,27 +838,13 @@ weight-parameter level.
 \label{sec:conclusion}
 %% ============================================================
 
-The Ouroboros Substrate is the first system to compose
-kernel-checked formal verification, a production agentic substrate,
-an industry-standard observability and security integration layer,
-and a sovereign-AI provenance chain into a single unified stack
-governed by a machine-checked language policy.
-
-The \(\Lambda\)-axis score is the first governance object that is
-simultaneously (i)~defined formally and kernel-checked in Lean~4,
-(ii)~computed at runtime for every agent action,
-(iii)~emittable as an OpenTelemetry attribute and stored as a SCITT
-entry, and (iv)~carrying sovereign-AI provenance for FedRAMP-regulated
-workloads.
-
-The sorry-discipline operationalises the commitment: a
-\texttt{sorry} in Lean~4 is an axiom without justification.
-The Ouroboros Substrate's zero-sorry commitment on \texttt{main}
-for the v14--v17 core is the condition that makes
-Theorem~\ref{thm:lambda-bound} and Theorem~\ref{thm:schur}
-true statements about the deployed system.
-The 59 remaining sorrys in the v18 kernel are tracked, named, and
-targeted---honest gaps, not silent omissions.
+We described a proposed integration of a formal score, runtime receipts,
+telemetry and provenance. Theorems~\ref{thm:lambda-bound}
+and~\ref{thm:schur} concern mathematical inputs. Extending those results
+to an implementation requires a refinement argument. The historical
+kernel contains open obligations, and a count of placeholders alone
+cannot detect additional assumptions. A verification report should
+therefore name its revision and disclose the dependencies of each claim.
 
 \medskip
 

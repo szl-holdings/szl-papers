@@ -4,9 +4,11 @@
 
 Preprint P7 — **not peer reviewed**. The paper is [`main.md`](main.md).
 
-**One-line summary:** the Lean-proved Robin Hood lemma (equalizing transfers
-weakly increase Λ) makes a falsifiable prediction about Navier-Stokes
-regularization: balanced stress is more stable than concentrated stress.
+**Repository correction, pending review.** The historical Lean result covers a two-axis equal-weight transfer.
+The general discussion corrects the majorization premise and direction.
+The proposed connection between stress balance and wave stability remains
+an untested hypothesis.
+The linked DOI identifies the earlier deposit.
 
 **Deposit route:** GitHub–Zenodo reads only the repository-root `.zenodo.json`,
 which stays reference-only and must not be minted as this paper (see root

@@ -4,10 +4,10 @@
 
 Preprint P5 — **not peer reviewed**. The paper is [`main.md`](main.md).
 
-**One-line summary:** the McAllester PAC-Bayes bound and Friston's Free Energy
-Principle are the same formula (accuracy + complexity); we exploit this identity
-to define a governed certification for AI models, with Lean proof status,
-Hoeffding confidence, Λ-spine admission, and Khipu receipts.
+**Repository correction, pending review.** The PAC-Bayes bound uses divergence between distributions over hypotheses.
+The revised derivation distinguishes this bound from a linear Gibbs
+free-energy identity and lists the inputs required for a certificate.
+The linked DOI identifies the earlier deposit.
 
 **Deposit route:** the per-paper `.zenodo.json` is local metadata only.
 GitHub–Zenodo reads the repository-root `.zenodo.json`, which stays
