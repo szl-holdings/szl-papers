@@ -1,0 +1,111 @@
+{
+  "schema": "szl.zenodo-archive-observation/v1",
+  "observed_at": "2026-12-29",
+  "source_repository": "https://github.com/szl-holdings/szl-papers",
+  "source_revision": "3030bb94df499156ed7e6e9c0961b95a1ad8f754",
+  "digest_domains": {
+    "archive_raw": "SHA-256 of downloaded ZIP bytes",
+    "member_raw": "SHA-256 of uncompressed member bytes",
+    "normalized": "SHA-256 of bytes after CRLF to LF only"
+  },
+  "records": [
+    {
+      "record_id": 25402015,
+      "version_doi": "10.5281/zenodo.25402015",
+      "concept_doi": "10.5281/zenodo.25402014",
+      "source_directory": "thesis/arxiv/append-only-governance",
+      "archive_name": "append-only-governance.zip",
+      "archive_bytes": 28637,
+      "zenodo_reported_md5": "a3b89fe0db7b05792b956587c6c5ab75",
+      "downloaded_archive_sha256": "2677e5d5565dc135829520d422736e1af13f7f7b5ecfdfca86ad64bd849f206f",
+      "archive_md5_verified": true,
+      "members": [
+        {
+          "name": "ARXIV_METADATA.md",
+          "archive_raw_sha256": "5e24ea631933330d149e5a6d53154c253178f1aa1c5b973b902211e4202cc9c5",
+          "github_raw_sha256": "fdc759502e9c0228655eb9ecae75432eb6aff81f8245b5d77dbbfbbb33c7f8be",
+          "archive_crlf_to_lf_sha256": "fdc759502e9c0228655eb9ecae75432eb6aff81f8245b5d77dbbfbbb33c7f8be",
+          "archive_crlf_count": 37,
+          "github_crlf_count": 0,
+          "raw_match": false,
+          "normalized_match": true
+        },
+        {
+          "name": "main.tex",
+          "archive_raw_sha256": "a85bb36b9f5476f467ff49f1d460f76dd78c7a341c955c92779fcf8ca25dff30",
+          "github_raw_sha256": "26444bbfbb167a0dc95fa03c79204314c79fa4bcc174e0c7a266d92c5177bed4",
+          "archive_crlf_to_lf_sha256": "26444bbfbb167a0dc95fa03c79204314c79fa4bcc174e0c7a266d92c5177bed4",
+          "archive_crlf_count": 1296,
+          "github_crlf_count": 0,
+          "raw_match": false,
+          "normalized_match": true
+        },
+        {
+          "name": "references.bib",
+          "archive_raw_sha256": "63c3ecf11150d6eff13b1c6d81fe20a436338c82975ab3c298e33e9d7ac7b02f",
+          "github_raw_sha256": "9ab7c9a7f471ed2f95e2b926e4a72bfd4c38089b13e524184a375bffbda2cc8b",
+          "archive_crlf_to_lf_sha256": "9ab7c9a7f471ed2f95e2b926e4a72bfd4c38089b13e524184a375bffbda2cc8b",
+          "archive_crlf_count": 68,
+          "github_crlf_count": 0,
+          "raw_match": false,
+          "normalized_match": true
+        }
+      ]
+    },
+    {
+      "record_id": 25402017,
+      "version_doi": "10.5281/zenodo.25402017",
+      "concept_doi": "10.5281/zenodo.25402016",
+      "source_directory": "thesis/arxiv/graph-substrate",
+      "archive_name": "graph-substrate.zip",
+      "archive_bytes": 30986,
+      "zenodo_reported_md5": "97e95e5e4ec13cbde7f2c08be5083153",
+      "downloaded_archive_sha256": "bc31065f4941407fb1f8e9930b75ba4389c232f3facc9b19fc6d4d2a70635110",
+      "archive_md5_verified": true,
+      "members": [
+        {
+          "name": "ARXIV_METADATA.md",
+          "archive_raw_sha256": "b38680a0d10c7498cc17d94c21b80b5fc49e3a97166bc93a822a6f393c1ccddc",
+          "github_raw_sha256": "40b039d4fb04464a8850dcb529262a6de141c15e7a0e6643d5402ee12b9047d6",
+          "archive_crlf_to_lf_sha256": "40b039d4fb04464a8850dcb529262a6de141c15e7a0e6643d5402ee12b9047d6",
+          "archive_crlf_count": 144,
+          "github_crlf_count": 0,
+          "raw_match": false,
+          "normalized_match": true
+        },
+        {
+          "name": "main.tex",
+          "archive_raw_sha256": "c6942121ad196ba65b001ff3967a5a81aac7acdda8670926865fca2cefe685d1",
+          "github_raw_sha256": "fb18cabd7de9635851b91bcba35d31b057636bec5aeea7f2b526b26c2f0ea68e",
+          "archive_crlf_to_lf_sha256": "fb18cabd7de9635851b91bcba35d31b057636bec5aeea7f2b526b26c2f0ea68e",
+          "archive_crlf_count": 1574,
+          "github_crlf_count": 0,
+          "raw_match": false,
+          "normalized_match": true
+        },
+        {
+          "name": "references.bib",
+          "archive_raw_sha256": "f6a7cd3119038eb016bb06ae024da31519e7055ddcfc2334c01aae767c4afb1a",
+          "github_raw_sha256": "042d73f57a02f380a243c3450985eb7be2ae5f2f020f8c558fec1c7aace053e6",
+          "archive_crlf_to_lf_sha256": "042d73f57a02f380a243c3450985eb7be2ae5f2f020f8c558fec1c7aace053e6",
+          "archive_crlf_count": 83,
+          "github_crlf_count": 0,
+          "raw_match": false,
+          "normalized_match": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "archives_verified": 2,
+    "raw_member_matches": 0,
+    "lf_normalized_member_matches": 6,
+    "member_count": 6
+  },
+  "limitations": [
+    "Observation, not a signed witness",
+    "No compiled PDF in these compared source archives",
+    "No independent Lean replay, historic build provenance, peer review or arXiv identity established",
+    "No public file mutation or new DOI"
+  ]
+}
