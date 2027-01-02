@@ -99,10 +99,15 @@ this from the measured probe sample.
 ### The Λ gate: evidence bounds admission
 
 The Λ-spine aggregator (szl.lambda/v1) computes a weighted geometric mean over
-measured axis scores. Its Schur-concavity (proved in Lean as the Robin Hood
-lemma) means that more balanced evidence scores higher than concentrated
-evidence. Its zero-veto property means a single failed measured check refuses
-admission regardless of other scores.
+measured axis scores. The two-axis Robin Hood lemma (an equalizing transfer
+weakly increases Λ) is presented as proved in Lean. General n-axis Schur-concavity
+is **axiomatized, not proved**: the former subset-based predicate collapsed to
+coordinatewise equality at equal totals, the former inequality was reversed, and
+both defects are corrected on `fix/schur-axiom-20270102` pending cloud Lean
+verification. The general claim that balanced evidence scores higher than
+concentrated evidence is therefore not established by a proved theorem here.
+The zero-veto property means a single failed measured check refuses admission
+regardless of other scores.
 
 ### Kraft and Singleton: code space and error correction
 
