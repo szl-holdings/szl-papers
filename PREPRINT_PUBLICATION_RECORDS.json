@@ -202,10 +202,10 @@
       "embedded_pdf_metadata_caveat": "The deposited PDF was compiled before the DOI was minted, so its embedded XMP Subject metadata cites no DOI; correction requires a new immutable Zenodo version.",
       "pdf_sha256": "c647088d5b2e7d5c48f230ea7b33655de078ccd5e12750fbed833e5bc166b1ce",
       "paper_path": "thesis/arxiv/frontier-negative-results",
-      "companion_dataset": "https://huggingface.co/datasets/SZLHOLDINGS/frontier-negative-results-2026-12",
+      "companion_receipts": "https://zenodo.org/records/24841935",
       "umbrella_concept_doi": "10.5281/zenodo.19944926",
       "arxiv_posted": false,
-      "honesty_disclosures": "Compiled 15 pp vs ~25 pp estimate disclosed; r19b rank/alpha receipt-vs-summary discrepancy resolved by receipt primacy (Section 5.4); base re-measurement band; verdicts HOLD at every gate."
+      "honesty_disclosures": "Compiled 15 pp vs ~25 pp estimate disclosed; r19b rank/alpha discrepancy remains open, with the training receipt used for reporting (Section 5.4); base re-measurement band; verdicts HOLD at every gate."
     }
   ],
   "note": "This aggregate-repository index records the later publication identities without rewriting deposited files, minting records, or assigning either paper's identity to the szl-papers repository as a whole."

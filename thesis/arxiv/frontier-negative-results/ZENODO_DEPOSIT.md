@@ -1,15 +1,17 @@
 # Zenodo Deposit Plan — P5 (Four Losses and a Null)
 
-Status: **prepared, not deposited.** The deposit is executed only by the owner-held Zenodo credential. Until a DOI exists, do not represent this manuscript as posted.
+Status: **published Zenodo preprint, not peer reviewed.** The existing version was published on 2026-12-04 as [10.5281/zenodo.24841935](https://doi.org/10.5281/zenodo.24841935) (concept DOI [10.5281/zenodo.24841934](https://doi.org/10.5281/zenodo.24841934)). The repository publication record pins version 1.0.0, the 15-page archived PDF, SHA-256 `c647088d5b2e7d5c48f230ea7b33655de078ccd5e12750fbed833e5bc166b1ce`, and [the corresponding GitHub release](https://github.com/szl-holdings/szl-papers/releases/tag/frontier-negative-results-v1.0.0). These are historical archive facts, not a new provider readback or arXiv submission. Do not mint a duplicate DOI.
 
-## Package contents (deposit bundle)
+## Historical package checklist (planned deposit bundle)
+
+The checklist is retained for context; consult the actual archived file inventory and checksums before relying on it.
 
 1. Compiled PDF of `main.tex` (compile with `tectonic main.tex` or pdflatex×2).
 2. `main.tex` source.
-3. The three public headline receipts from the companion dataset:
-   - `receipts/r19b_gates.json`
-   - `receipts/r19b_train_receipt.json`
-   - `receipts/posthoc3_gates.json`
+3. The [three public JSON receipts](https://zenodo.org/records/24841935) use these deposited filenames.
+   - `receipts_r19b_gates.json`
+   - `receipts_r19b_train_receipt.json`
+   - `receipts_posthoc3_gates.json`
 4. `sha256sums.txt` covering every deposited file.
 5. `ARXIV_METADATA.md` (citation metadata).
 6. A release manifest (this file, dated).
@@ -22,22 +24,22 @@ Status: **prepared, not deposited.** The deposit is executed only by the owner-h
 - **License:** CC-BY-4.0
 - **Keywords:** negative results; selective prediction; abstention; LoRA; SFT; pre-registered gates; receipts; model governance
 - **Related identifiers:**
-  - Companion dataset: `SZLHOLDINGS/frontier-negative-results-2026-12` (Hugging Face, MIT)
+  - [Deposited receipt files](https://zenodo.org/records/24841935)
   - Program umbrella concept DOI: 10.5281/zenodo.19944926
   - Confabulation-floor receipts: 10.5281/zenodo.24043620, 10.5281/zenodo.24043622
   - Evidence-typed governance preprint: 10.5281/zenodo.21332317 (concept 10.5281/zenodo.21332316)
 
-## Steps (owner or desktop-app session)
+## Existing archive verification (owner or desktop-app session)
 
-1. Compile and page-check the PDF (expect ~25 pp; no overfull boxes, no undefined references).
-2. Create a new version under the estate's Zenodo author profile; upload the bundle; mint the version DOI; record the concept DOI.
-3. Add the version DOI to `PAPERS_INDEX.md` in the arXiv-preprints section (not the published-papers table until a human review pass).
-4. Optionally cross-list the DOI as related identifier on the umbrella concept record.
-5. Receipt the deposit (DOI + checksums) to the wave-logs chain and the estate ledger.
+1. Verify the published version DOI, archived file inventory, and stored PDF SHA-256 against the publication record. Do not silently replace the archived bytes.
+2. For a later arXiv candidate, compile the exact source and measure the resulting PDF page count; check for overfull boxes and undefined references. The historical Zenodo build was 15 pages, not the pre-build estimate of 25.
+3. Cite the existing version DOI in the paper index and any outreach, keeping Zenodo publication distinct from arXiv posting and peer review.
+4. Consider a new Zenodo version only if the manuscript or deposited files change and an owner-approved versioning decision has been made. No new deposit is required to cite the published record.
+5. Preserve the original publication receipt, DOI and checksums; record any future archive verification or new version separately.
 
-## Honesty gates (do not deposit without)
+## Honesty gates (for any future submission or new version)
 
 - [ ] PDF compiles clean; page count recorded in the receipt.
-- [ ] All numbers in the manuscript match the published receipts exactly (spot-check Table 2 against `r19b_gates.json` and Table 3 against `posthoc3_gates.json`).
+- [ ] Check the r19b evaluation in Table 2 against `receipts_r19b_gates.json`, the posthoc3 gates in Table 3 against `receipts_posthoc3_gates.json` and the training details in Appendix B against `receipts_r19b_train_receipt.json`. Identify the r15, r16 and r18 figures as campaign summaries.
 - [ ] The r19b rank/alpha discrepancy stays disclosed in §5.4.
 - [ ] No arXiv identifier is implied anywhere until arXiv submission actually happens.
