@@ -4,9 +4,19 @@
 
 Preprint P7 — **not peer reviewed**. The paper is [`main.md`](main.md).
 
-**One-line summary:** the Lean-proved Robin Hood lemma (equalizing transfers
-weakly increase Λ) makes a falsifiable prediction about Navier-Stokes
-regularization: balanced stress is more stable than concentrated stress.
+**One-line summary:** the Lean-proved two-axis Robin Hood lemma (equalizing
+transfers weakly increase the equal-weight Λ; the n-axis extension is an
+axiom-tagged conjecture in-source) grounds a falsifiable prediction about
+Navier-Stokes regularization: balanced stress is more stable than
+concentrated stress.
+
+**Erratum 1.0.1 (2027-01-02):** version 1.0.0 overstated the Lean status
+("zero remaining obligations"); corrected in `main.md` Section 1 — the
+two-axis kernel is proved (0 sorry), the n-axis theorem is an axiom-tagged
+conjecture, and the Lean lemma is equal-weight while the v1/v3 Λ is weighted.
+**Cross-check addendum:** the as-encoded n-axis `Majorises` predicate is
+degenerate (it collapses to coordinatewise equality), so the axiom-tagged
+conjecture is vacuous as stated; see `main.md` Section 1.
 
 **Deposit route:** GitHub–Zenodo reads only the repository-root `.zenodo.json`,
 which stays reference-only and must not be minted as this paper (see root

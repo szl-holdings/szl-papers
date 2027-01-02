@@ -3,8 +3,9 @@
 **Stephen P. Lutar Jr.**
 SZL Holdings, North Salem, NY · ORCID 0009-0001-0110-4173 · stephen@szlholdings.com
 
-*Preprint. Not peer reviewed. Version 1.0.0. The Lean proof is real; the physics
-prediction derived from it is a hypothesis.*
+*Preprint. Not peer reviewed. Version 1.0.1 (erratum of 1.0.0, 2027-01-02). The
+two-axis Lean proof is real; the n-axis extension is an axiom-tagged conjecture
+in-source; the physics prediction derived from it is a hypothesis.*
 
 **DOI:** [10.5281/zenodo.24025922](https://doi.org/10.5281/zenodo.24025922) — published on Zenodo, 2026-11-06.
 
@@ -12,9 +13,10 @@ prediction derived from it is a hypothesis.*
 
 ## Abstract
 
-We observe that the Schur-concavity of the Λ aggregator — proved in the Lean 4
-proof assistant with zero remaining obligations as the "Robin Hood lemma"
-(equalizing transfers weakly increase Λ) — produces a falsifiable prediction
+We observe that the Schur-concavity of the Λ aggregator — whose two-axis
+"Robin Hood lemma" kernel is proved in the Lean 4 proof assistant with zero
+sorry, while the n-axis extension is an axiom-tagged conjecture in-source — and,
+as encoded, vacuous (see the corrected Section 1) — produces a falsifiable prediction
 when applied to the acoustoelastic stress tensor of the Aero-FF Navier-Stokes
 regularization hypothesis: **systems with balanced stress across their Murnaghan
 constants should be more resistant to velocity blowup than systems with the
@@ -39,9 +41,35 @@ in [0,1]. Its Schur-concavity is proved in Lean 4:
 **Theorem (Robin Hood lemma).** If x is more balanced than y (x is majorized
 by y), then Λ(x) ≥ Λ(y). Equalizing transfers weakly increase the aggregate.
 
-**Proof status:** PROVED in `Lutar/Lambda/SchurConcave.lean` with **zero sorry**
-obligations. The two-axis case is proved via the product lemma; the general
-case follows by induction on transfers.
+**Proof status (erratum, 2027-01-02):** the **two-axis kernel is PROVED** in
+`Lutar/Lambda/SchurConcave.lean` with **zero sorry** obligations
+(`product_weakly_increases_under_equalising_transfer`,
+`lambda_two_axis_schur_concave`). The **general (n-axis) theorem is NOT
+proved**: `lambda_schur_concave_n_axis` is an **axiom-tagged CONJECTURE**
+in-source ("Status: CONJECTURE — axiomatised pending the v18 Schur-Ostrowski
+transposition-decomposition proof", with an explicit ~80h Lean proof path via
+the Hardy–Littlewood–Pólya transposition decomposition). The previously
+published phrases "zero remaining obligations" and "the general case follows
+by induction on transfers" overstated the n-axis status and are **retracted**;
+the induction is the proof sketch, not a completed proof.
+
+**Predicate degeneracy (cross-check, 2027-01-02).** As encoded, the n-axis
+statement is **vacuous as stated**: the file's `Majorises` predicate requires
+the subset-sum inequality for *every* subset (`∀ S : Finset (Fin k),
+∑_{i∈S} y i ≥ ∑_{i∈S} x i`) together with equal total sums — which, applied
+to both `S` and its complement, forces coordinatewise equality `x = y`.
+Standard majorization (Marshall–Olkin–Arnold §1.A) requires the inequality
+only for the *m largest* entries for each `m`, not for all subsets. The
+axiom-tagged `lambda_schur_concave_n_axis` therefore asserts its conclusion
+only in the trivial case; the intended standard statement remains the open
+conjecture, and re-encoding the predicate (m-largest partial sums) is part
+of the pending proof work.
+
+**Scope note (audit evidence E14):** the Lean lemma is about the
+**equal-weight** geometric mean on `Axes k`; the v1/v3 Λ is a **weighted**
+geometric mean (Egyptian unit-fraction weights) — a different object. Naive
+equalizing transfers can fail on the weighted form, so the proved kernel does
+not automatically transfer to the weighted aggregator.
 
 This is a property of the aggregator's mathematics, independent of any physical
 application.
@@ -71,7 +99,10 @@ Consider two systems with the same total third-order contribution S = 2A + 10B +
 
 Normalizing the contributions to [0,1] axes and computing Λ:
 
-- Λ(balanced) > Λ(concentrated) — by the proved Schur-concavity
+- Λ(balanced) > Λ(concentrated) — by the proved two-axis Schur-concavity
+  kernel composed through the (axiom-tagged, unformalized) n-axis extension;
+  this prediction involves three axes (A, B, C), so it rests on the n-axis
+  conjecture, not on the proved two-axis kernel alone
 
 **The prediction:** the balanced system should exhibit MORE STABLE NS
 regularization than the concentrated system, because:
@@ -118,7 +149,8 @@ stable when the generating stress is balanced.
 
 | Claim | Status |
 |---|---|
-| Schur-concavity of Λ (Robin Hood lemma) | **PROVED** in Lean, 0 sorry |
+| Schur-concavity of Λ, two-axis kernel (Robin Hood lemma) | **PROVED** in Lean, 0 sorry |
+| Schur-concavity of Λ, n-axis | **CONJECTURE** (axiom-tagged in-source; as-encoded predicate degenerate — vacuous as stated; ~80h path + re-encoding pending) |
 | The prediction: balanced → more stable | **HYPOTHESIS** derived from the proved property |
 | Acoustic OAM generation (Liu et al.) | **PEER-REVIEWED** (experimentally verified) |
 | Aero-FF NS regularization | **HYPOTHESIS_UNVERIFIED** (Barnard's claim) |
@@ -146,14 +178,16 @@ prediction about fluid dynamics. This is, to our knowledge, the first case of
 a formally verified AI governance formula producing a testable physics
 prediction. If the prediction holds, it establishes that the estate's
 governance math has physical predictive power beyond computational admission
-control. If it fails, the Schur-concavity remains a proved property of the
-aggregator — the physics application was wrong, not the math.
+control. If it fails, the two-axis Schur-concavity kernel remains a proved property of
+the aggregator (and the n-axis question stays open) — the physics application
+was wrong, not the math.
 
 Either way, the prediction is honest, testable, and derived from a proof.
 
 ## References
 
-1. Lutar, S.P. Jr. Lutar/Lambda/SchurConcave.lean. szl-holdings/lutar-lean (PROVED, 0 sorry).
+1. Lutar, S.P. Jr. Lutar/Lambda/SchurConcave.lean. szl-holdings/lutar-lean (two-axis
+   kernel PROVED, 0 sorry; n-axis theorem axiom-tagged conjecture).
 2. Barnard, C. Aero-FF Technology: Helicoidal Waveform Distributor. Molecular Audio Canada (2026).
 3. Liu, S., Ge, H., et al. Generation of spatiotemporal acoustic vortices with
    arbitrarily oriented orbital angular momentum. Nature Communications 16:2823 (2025).
@@ -162,7 +196,8 @@ Either way, the prediction is honest, testable, and derived from a proof.
 
 ---
 
-*Honesty note: the Schur-concavity is PROVED in Lean with 0 sorry. The physics
+*Honesty note: the two-axis Schur-concavity kernel is PROVED in Lean with 0 sorry;
+the n-axis extension is an axiom-tagged CONJECTURE in-source. The physics
 prediction is HYPOTHESIS_FROM_PROVED_PROPERTY. The NS regularization is
 HYPOTHESIS_UNVERIFIED. The millennium prize claim is NOT_ESTABLISHED. The
 peer-reviewed OAM generation (Liu et al. 2025) is the verified foundation.
