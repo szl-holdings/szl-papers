@@ -40,6 +40,6 @@ The checklist is retained for context; consult the actual archived file inventor
 ## Honesty gates (for any future submission or new version)
 
 - [ ] PDF compiles clean; page count recorded in the receipt.
-- [ ] All numbers in the manuscript match the published receipts exactly (spot-check Table 2 against `r19b_gates.json` and Table 3 against `posthoc3_gates.json`).
+- [ ] Check the r19b evaluation in Table 2 against `receipts_r19b_gates.json`, the posthoc3 gates in Table 3 against `receipts_posthoc3_gates.json` and the training details in Appendix B against `receipts_r19b_train_receipt.json`. Identify the r15, r16 and r18 figures as campaign summaries.
 - [ ] The r19b rank/alpha discrepancy stays disclosed in §5.4.
 - [ ] No arXiv identifier is implied anywhere until arXiv submission actually happens.

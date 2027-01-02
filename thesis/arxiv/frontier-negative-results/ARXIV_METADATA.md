@@ -6,12 +6,12 @@
 
 - **Title:** Four Losses and a Null: A Receipt-Native, Pre-Registered Audit of Small-Model SFT and Post-Hoc Selective Answering
 - **Author:** Stephen P. Lutar Jr. (SZL Holdings; stephen@szlholdings.com; ORCID 0009-0001-0110-4173)
-- **Abstract:** see `main.tex` (self-contained; no claims beyond published receipts).
+- **Abstract:** see `main.tex` for the self-contained abstract and the scope of the public receipts.
 - **Primary category:** cs.LG
 - **Cross-lists:** cs.CL · cs.AI · cs.CY
 - **ACM class:** I.2.7; I.2.6; K.4.1
 - **License:** CC-BY-4.0 (deposited paper)
-- **Comments:** [insert verified page, table and appendix counts from the exact arXiv candidate PDF]; three JSON receipts in [Zenodo record 24841935](https://zenodo.org/records/24841935); preprint, not peer reviewed; all quantitative claims anchored to the published receipts enumerated in Appendix D.
+- **Comments:** [insert verified page, table and appendix counts from the exact arXiv candidate PDF]. This preprint has not been peer reviewed. Appendix C lists the three JSON receipts for r19b and posthoc3 in [Zenodo record 24841935](https://zenodo.org/records/24841935). The paper summarizes r15, r16 and r18.
 
 The archived Zenodo version 1.0.0 was a 15-page build. Do not copy the historical planning estimate of 25 pages into arXiv Comments or assume the future candidate has the same count.
 
