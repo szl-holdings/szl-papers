@@ -11,7 +11,9 @@
 - **Cross-lists:** cs.CL · cs.AI · cs.CY
 - **ACM class:** I.2.7; I.2.6; K.4.1
 - **License:** CC-BY-4.0 (repository default for text; companion dataset is MIT)
-- **Comments:** 25 pages, 3 tables, 4 appendices; companion dataset `SZLHOLDINGS/frontier-negative-results-2026-12`; preprint, not peer reviewed; all quantitative claims anchored to the published receipts enumerated in Appendix D.
+- **Comments:** [insert verified page, table and appendix counts from the exact arXiv candidate PDF]; companion dataset `SZLHOLDINGS/frontier-negative-results-2026-12`; preprint, not peer reviewed; all quantitative claims anchored to the published receipts enumerated in Appendix D.
+
+The archived Zenodo version 1.0.0 was a 15-page build. Do not copy the historical planning estimate of 25 pages into arXiv Comments or assume the future candidate has the same count.
 
 ## Honesty contract compliance
 
@@ -23,5 +25,5 @@
 
 ## Deposit status
 
-- **arXiv:** NOT POSTED. An agent cannot submit to arXiv; a logged-in human submitter is required (see repo `ARXIV_SUBMISSION_GUIDE.md`).
-- **Zenodo:** NOT DEPOSITED. Deposit executes only with the owner-held Zenodo credential, per the July 2026 preprint pattern (frozen manuscript + source + reproducibility archive; version DOI under a concept DOI; cross-reference the umbrella concept DOI 10.5281/zenodo.19944926). See `ZENODO_DEPOSIT.md`.
+- **arXiv:** the repository publication record lists `arxiv_posted: false`; no arXiv identifier is verified here. Recheck before submission (see repo `ARXIV_SUBMISSION_GUIDE.md`).
+- **Zenodo:** PUBLISHED PREPRINT (2026-12-04, version 1.0.0, not peer reviewed), [version DOI 10.5281/zenodo.24841935](https://doi.org/10.5281/zenodo.24841935), [concept DOI 10.5281/zenodo.24841934](https://doi.org/10.5281/zenodo.24841934). This is the existing archived version, not an arXiv ID. See `ZENODO_DEPOSIT.md` and the repository publication record. Do not mint a duplicate DOI.
