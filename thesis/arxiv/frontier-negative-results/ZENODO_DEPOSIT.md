@@ -8,10 +8,10 @@ The checklist is retained for context; consult the actual archived file inventor
 
 1. Compiled PDF of `main.tex` (compile with `tectonic main.tex` or pdflatex×2).
 2. `main.tex` source.
-3. The three public headline receipts from the companion dataset:
-   - `receipts/r19b_gates.json`
-   - `receipts/r19b_train_receipt.json`
-   - `receipts/posthoc3_gates.json`
+3. The [three public JSON receipts](https://zenodo.org/records/24841935) use these deposited filenames.
+   - `receipts_r19b_gates.json`
+   - `receipts_r19b_train_receipt.json`
+   - `receipts_posthoc3_gates.json`
 4. `sha256sums.txt` covering every deposited file.
 5. `ARXIV_METADATA.md` (citation metadata).
 6. A release manifest (this file, dated).
@@ -24,7 +24,7 @@ The checklist is retained for context; consult the actual archived file inventor
 - **License:** CC-BY-4.0
 - **Keywords:** negative results; selective prediction; abstention; LoRA; SFT; pre-registered gates; receipts; model governance
 - **Related identifiers:**
-  - Companion dataset: `SZLHOLDINGS/frontier-negative-results-2026-12` (Hugging Face, MIT)
+  - [Deposited receipt files](https://zenodo.org/records/24841935)
   - Program umbrella concept DOI: 10.5281/zenodo.19944926
   - Confabulation-floor receipts: 10.5281/zenodo.24043620, 10.5281/zenodo.24043622
   - Evidence-typed governance preprint: 10.5281/zenodo.21332317 (concept 10.5281/zenodo.21332316)

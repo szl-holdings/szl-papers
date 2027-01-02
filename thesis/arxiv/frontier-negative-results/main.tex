@@ -317,7 +317,7 @@ The economic point deserves emphasis: the entire five-run campaign cost on the o
 
 \section{Reproducibility}\label{sec:repro}
 
-\paragraph{Published artifacts.} The companion dataset repository (\texttt{SZLHOLDINGS/frontier-negative-results-2026-12} on the Hugging Face Hub) publishes the three headline receipts backing this paper: \texttt{r19b\_gates.json} (the full within-receipt base-vs-adapter evaluation, all slices), \texttt{r19b\_train\_receipt.json} (hyperparameters, loss curve, throughput, data provenance including the leak filter, environment), and \texttt{posthoc3\_gates.json} (all four confidence-variant calibration records, gate adjudication, summary). Appendix~\ref{app:manifest} enumerates them with content hashes.
+\paragraph{Published artifacts.} The public \href{https://zenodo.org/records/24841935}{Zenodo deposit} contains the three headline receipts. They record the within-receipt comparison on all slices, the training run including leak filtering, and calibration of all four confidence variants. Appendix~\ref{app:manifest} lists the deposited filenames. The file \texttt{sha256sums.txt} provides checksums.
 
 \paragraph{Deliberately not published.} Raw probe texts and raw model generations are withheld from the public set (probes contain adversarial text; the full chain is private). Readers can therefore verify our arithmetic and adjudication against the receipts, but cannot rerun generation from the public set alone; we accept this cost to avoid publishing adversarial content, and we invite independent reruns under the estate's published gate definitions.
 
@@ -362,7 +362,7 @@ We invite the evaluation community to rerun the bundle, the abstention community
 
 \bibitem{szlconfab} SZL Holdings. \emph{Confabulation-floor measurement battery} (receipts P8 and P9). Zenodo 10.5281/zenodo.24043620 and 10.5281/zenodo.24043622, 2026.
 
-\bibitem{szlneg} SZL Holdings. \emph{Frontier negative results, December 2026} (companion dataset with headline receipts). Hugging Face dataset \texttt{SZLHOLDINGS/frontier-negative-results-2026-12}, 2026. \url{https://huggingface.co/datasets/SZLHOLDINGS/frontier-negative-results-2026-12}.
+\bibitem{szlneg} SZL Holdings. \emph{Four Losses and a Null}. Preprint and three machine-readable receipts. Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.24841935}.
 
 \bibitem{szlevidence} S.\,P.\ Lutar Jr. \emph{From build success to admissible proof: evidence-typed governance for a mixed Lean and executable formula corpus}. Zenodo 10.5281/zenodo.21332317 (concept 10.5281/zenodo.21332316), 2026.
 
@@ -387,17 +387,17 @@ From \texttt{r19b\_train\_receipt.json}: LoRA targets \texttt{q\_proj, k\_proj, 
 Artifact & Role \\
 \midrule
 \endhead
-\texttt{receipts/r19b\_gates.json} & Full within-receipt base-vs-adapter evaluation: suite slices, rubric receipt (\texttt{szl.absteval.receipt/v1}), file hashes for generations/probes/scoring scripts. \\
-\texttt{receipts/r19b\_train\_receipt.json} & Training hyperparameters, loss curve, throughput, data provenance with leak-filter accounting, environment. \\
-\texttt{receipts/posthoc3\_gates.json} & All four confidence-variant calibration records (thresholds, utilities, abstention counts), gate adjudication, summary. \\
+\texttt{receipts\_r19b\_gates.json} & Base and adapter evaluations, rubric and hashes. \\
+\texttt{receipts\_r19b\_train\_\allowbreak receipt.json} & Training configuration, loss, throughput, provenance and environment. \\
+\texttt{receipts\_posthoc3\_gates.json} & Four confidence variants, thresholds, utilities and gate results. \\
 \texttt{SZLHOLDINGS/salad-chaski-frontier-9b-op1-r19b} & The evaluated adapter (sha256 \texttt{6f75c320a5a9321bd5642e4637aacaffdc750c3806a5fb596e2d35f740f0078c}). \\
 Private wave-logs chain & Raw generations, probe texts, per-container boot/environment receipts, full campaign ledger. Deliberately not public. \\
 \bottomrule
-\caption{Public headline artifacts backing this paper (companion dataset \texttt{SZLHOLDINGS/frontier-negative-results-2026-12}).}
+\caption{Receipt files from Zenodo record 24841935 and the scope of related artifacts.}
 \end{longtable}
 
 \section{Zenodo deposit manifest}\label{app:zenodo}
 
-The intended Zenodo deposit for this manuscript packages: this \texttt{main.tex} source; the compiled PDF; the three headline receipts of Appendix~\ref{app:manifest}; checksums for all deposited files; citation metadata (CC-BY-4.0, author ORCID 0009-0001-0110-4173); and a release manifest, following the estate's July 2026 preprint pattern (frozen manuscript + source and reproducibility archive, version DOI under a concept DOI, cross-referenced with the program umbrella 10.5281/zenodo.19944926). The deposit is executed only with the owner-held Zenodo credential; an agent does not deposit and does not represent the manuscript as posted until the DOI exists.
+The December 2026 deposit is preserved under version DOI \url{https://doi.org/10.5281/zenodo.24841935}. It includes the original source and PDF, three JSON receipts, checksums, metadata and a release manifest. The present repository revision updates the access instructions. It does not replace the archived files.
 
 \end{document}
