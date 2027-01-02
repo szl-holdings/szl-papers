@@ -19,6 +19,16 @@
 [Product](https://a-11-oy.com) · [Proof](https://a11oy.net) · [GitHub organization](https://github.com/szl-holdings)
 <!-- /szl:header -->
 
+[![Claim review checks](https://github.com/szl-holdings/szl-papers/actions/workflows/claim-registry.yml/badge.svg)](https://github.com/szl-holdings/szl-papers/actions/workflows/claim-registry.yml)
+
+**Review the eight formulas.** The registry workflow builds a `claim-review`
+artifact from the [review ledger](reviews/v26-locked-eight-claim-ledger.md)
+and pinned Lean evidence. Open `index.html` offline to inspect each claim and
+its axiom list. Run `python3 scripts/build_claim_review.py build/claim-review`
+to reproduce the page, JSON, and proposed v26 wording. The original v26
+source stays pinned for independent review. Applying the patch requires
+owner review and a separate update of its source pins and anchors.
+
 **The published research behind SZL's governance math** — preprints, thesis lineage, open bounty problems, and prior-art disclosures.
 
 [![Doctrine v11 LOCKED](https://img.shields.io/badge/Doctrine-v11_LOCKED-d4a444.svg)](https://github.com/szl-holdings/lutar-lean)
