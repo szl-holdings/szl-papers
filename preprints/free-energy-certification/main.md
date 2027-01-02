@@ -26,8 +26,9 @@ Conjecture 1 machine-checked false as stated), where a single failed measured
 check vetoes admission regardless of the bound. We connect this to the deep
 mathematical lineage of the estate: Liu Hui's polygon method (the first certified
 computation with an error bound), Madhava's series (convergence with explicit
-remainder), and the Schur-concavity of the Λ aggregator (proved in Lean as the
-Robin Hood lemma). The result is a certification product that is simultaneously
+remainder), and the two-axis equalizing-transfer theorem for Λ (the Robin Hood
+lemma, presented as proved in Lean). General n-axis Schur-concavity remains an
+axiomatized statement whose former predicate and inequality were defective. The result is a certification product that is simultaneously
 statistical (PAC-Bayes), formal (Lean), governed (Λ-spine), and provenance-backed
 (Khipu receipts) — a combination we believe to be novel.
 
@@ -73,11 +74,13 @@ The estate's Lean surface (lutar-lean, pinned at commit `04f904ec`) contains:
   as a conditional theorem, with two sorries discharged (BoundedIntegrability via
   Mathlib's `Integrable.mono'`, ChernoffOptimisation via explicit algebra).
   Status: **Theorem (conditional on Mathlib MomentSubGaussian)**.
-- **Schur-concavity of Λ** (Lutar/Lambda/SchurConcave.lean): the Robin Hood
-  lemma — equalizing transfers weakly increase Λ — **PROVED, 0 sorry**.
-  This means the aggregator *prefers* balanced evidence over concentrated
-  evidence, which is the resource-allocation principle the free-energy
-  bound formalizes.
+- **Two-axis Schur-concavity of Λ** (Lutar/Lambda/SchurConcave.lean): the Robin
+  Hood lemma — a two-axis equalizing transfer weakly increases Λ — **PROVED,
+  0 sorry** in the source, subject to cloud re-verification. The general n-axis
+  statement is **AXIOMATIZED, NOT PROVED**. Its former subset-based predicate
+  forced coordinatewise equality at equal totals and its inequality was reversed;
+  `fix/schur-axiom-20270102` corrects both defects but does not supply a general
+  proof. No general preference for balanced evidence is claimed as proved here.
 - **A2 (positive homogeneity) and A4 (boundedness) of Λ**: **PROVEN** in Lean.
 - The full doctrine count: **749 declarations, 14 axioms, 163 sorries** —
   the honest inventory, carried verbatim.
@@ -117,12 +120,10 @@ The free-energy certification is the modern form of an ancient practice:
   with explicit remainder terms — convergence with certified truncation error.
   Again: a result with its own accuracy guarantee. The estate carries Madhava's
   series.
-- **The Schur-concavity of Λ** (proved in Lean as the Robin Hood lemma):
-  spreading evidence more equally across axes weakly increases the aggregate.
-  This is the resource-allocation principle that the free-energy bound
-  formalizes: a model that is accurate on everything but expert at nothing
-  has higher Λ (more balanced) than one that is perfect on one axis and
-  fails another.
+- **The two-axis Robin Hood lemma for Λ** (presented as proved in Lean): an
+  equalizing transfer between two axes weakly increases the aggregate. The
+  general n-axis statement is axiomatized, not proved; it must not be used to
+  claim a proved general preference for balanced evidence.
 
 The free-energy certificate continues this lineage: a computational result
 with its own error bound, its own proof status, and its own receipt.
@@ -163,8 +164,9 @@ the honesty contract. The Λ gate is implemented in `second_brain/hirag.py`
 
 The McAllester PAC-Bayes bound and Friston's Free Energy Principle are the
 same formula. The estate's Lean surface already carries the bound as a
-conditional theorem; the Schur-concavity of the aggregator is proved; the
-certification infrastructure exists. The free-energy certificate combines
+conditional theorem; the two-axis transfer theorem is presented as proved while
+general n-axis Schur-concavity is axiomatized, not proved; the certification
+infrastructure exists. The free-energy certificate combines
 statistical learning theory, formal verification, governed admission, and
 cryptographic provenance into one product. Liu Hui would recognize it.
 
@@ -190,7 +192,8 @@ cryptographic provenance into one product. Liu Hui would recognize it.
 
 ---
 
-*Honesty note: the PAC-Bayes Lean obligation is SORRY (conditional); the Schur-concavity
-is PROVED; Λ is advisory; Conjecture 1 is machine-checked false as stated. The
+*Honesty note: the PAC-Bayes Lean obligation is SORRY (conditional); the two-axis
+transfer theorem is presented as PROVED; general n-axis Schur-concavity is
+AXIOMATIZED, NOT PROVED; Λ is advisory; Conjecture 1 is machine-checked false as stated. The
 free-energy identity is an observation about formula structure, not a claim about
 brains. No capability claim is made without a receipt.*
