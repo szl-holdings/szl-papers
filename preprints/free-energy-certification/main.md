@@ -3,8 +3,11 @@
 **Stephen P. Lutar Jr.**
 SZL Holdings, North Salem, NY · ORCID 0009-0001-0110-4173 · stephen@szlholdings.com
 
-*Preprint. Not peer reviewed. Version 1.0.0. All Lean declarations cited at pinned
-commits; all model measurements cite published receipts.*
+*Preprint. Not peer reviewed. Version 1.0.1 (erratum of 1.0.0, 2027-01-02): the
+Schur proof-status claim is narrowed to the proved two-axis kernel, the PAC-Bayes
+conditional is attributed to the declared project axiom (not Mathlib), and the
+abstract's compound claim now carries each leg's exact status. All Lean
+declarations cited at pinned commits; all model measurements cite published receipts.*
 
 **DOI:** [10.5281/zenodo.24025918](https://doi.org/10.5281/zenodo.24025918) — published on Zenodo, 2026-11-06.
 
@@ -26,10 +29,14 @@ Conjecture 1 machine-checked false as stated), where a single failed measured
 check vetoes admission regardless of the bound. We connect this to the deep
 mathematical lineage of the estate: Liu Hui's polygon method (the first certified
 computation with an error bound), Madhava's series (convergence with explicit
-remainder), and the Schur-concavity of the Λ aggregator (proved in Lean as the
-Robin Hood lemma). The result is a certification product that is simultaneously
-statistical (PAC-Bayes), formal (Lean), governed (Λ-spine), and provenance-backed
-(Khipu receipts) — a combination we believe to be novel.
+remainder), and the Schur-concavity of the Λ aggregator (its two-axis Robin Hood
+kernel proved in Lean; the n-axis extension an open, axiom-tagged conjecture).
+The result is a certification product whose legs each carry an exact status:
+statistical (PAC-Bayes — a conditional theorem, on a declared project axiom, not
+a Mathlib fact), formal (Lean — the two-axis Schur kernel proved; the n-axis
+conjecture open; the PAC-Bayes theorem conditional), governed (Λ-spine —
+advisory), and provenance-backed (Khipu receipts — the only unconditional leg).
+A combination we believe to be novel; none of its legs is overstated.
 
 **Keywords:** PAC-Bayes; free energy principle; model certification; Lean;
 governed AI; statistical learning theory
@@ -72,15 +79,23 @@ The estate's Lean surface (lutar-lean, pinned at commit `04f904ec`) contains:
 - **TH13: PAC-Bayes bound for the Λ-gate governance head** — the McAllester bound
   as a conditional theorem, with two sorries discharged (BoundedIntegrability via
   Mathlib's `Integrable.mono'`, ChernoffOptimisation via explicit algebra).
-  Status: **Theorem (conditional on Mathlib MomentSubGaussian)**.
-- **Schur-concavity of Λ** (Lutar/Lambda/SchurConcave.lean): the Robin Hood
-  lemma — equalizing transfers weakly increase Λ — **PROVED, 0 sorry**.
-  This means the aggregator *prefers* balanced evidence over concentrated
-  evidence, which is the resource-allocation principle the free-energy
-  bound formalizes.
+  Status: **Theorem (conditional on the declared project axiom `MomentSubGaussian`)**
+  — an in-source axiom (Lutar/PACBayes/PACBayes.lean), NOT a Mathlib fact; its named
+  discharge route (Hoeffding + iIndepFun.mgf_sum) is not yet discharged.
+- **Schur-concavity of Λ — two-axis kernel only** (Lutar/Lambda/SchurConcave.lean):
+  the Robin Hood kernel — equalizing transfers weakly increase the equal-weight
+  two-axis aggregate — **PROVED, 0 sorry** (`lambda_two_axis_schur_concave`).
+  The n-axis theorem is an **axiom-tagged conjecture** in-source (and, as encoded,
+  vacuous: the `Majorises` predicate collapses to coordinatewise equality — see
+  the lutar-lean disclosure of 2027-01-02). Note also the scope gap: the Lean lemma
+  is equal-weight, while the v1/v3 Λ is a weighted geometric mean. The kernel
+  supports the balanced-evidence preference heuristically, not the full
+  resource-allocation principle the free-energy bound formalizes.
 - **A2 (positive homogeneity) and A4 (boundedness) of Λ**: **PROVEN** in Lean.
-- The full doctrine count: **749 declarations, 14 axioms, 163 sorries** —
-  the honest inventory, carried verbatim.
+- The doctrine inventory: 749 declarations / 14 axioms at the v18.0.0-era
+  baseline pin; the outstanding-sorry count is **421 canonical** (word-boundary
+  `sorry` over `Lutar/*.lean`) @ HEAD `0629e96e` (MEASURED 2027-01-02; the same
+  method reproduces the v18.0.0 baseline figure of 163 exactly at `c7c0ba17`).
 
 The free-energy certification uses exactly these ingredients. No new
 mathematics is claimed.
@@ -117,8 +132,9 @@ The free-energy certification is the modern form of an ancient practice:
   with explicit remainder terms — convergence with certified truncation error.
   Again: a result with its own accuracy guarantee. The estate carries Madhava's
   series.
-- **The Schur-concavity of Λ** (proved in Lean as the Robin Hood lemma):
-  spreading evidence more equally across axes weakly increases the aggregate.
+- **The Schur-concavity of Λ** (its two-axis Robin Hood kernel proved in
+  Lean; n-axis conjecture open): spreading evidence more equally across two
+  axes weakly increases the equal-weight aggregate.
   This is the resource-allocation principle that the free-energy bound
   formalizes: a model that is accurate on everything but expert at nothing
   has higher Λ (more balanced) than one that is perfect on one axis and
@@ -163,7 +179,8 @@ the honesty contract. The Λ gate is implemented in `second_brain/hirag.py`
 
 The McAllester PAC-Bayes bound and Friston's Free Energy Principle are the
 same formula. The estate's Lean surface already carries the bound as a
-conditional theorem; the Schur-concavity of the aggregator is proved; the
+conditional theorem (on the declared project axiom); the two-axis
+Schur-concavity kernel of the aggregator is proved (n-axis open); the
 certification infrastructure exists. The free-energy certificate combines
 statistical learning theory, formal verification, governed admission, and
 cryptographic provenance into one product. Liu Hui would recognize it.
@@ -185,12 +202,14 @@ cryptographic provenance into one product. Liu Hui would recognize it.
 3. Catoni, O. (2007). PAC-Bayesian supervised classification. IMS Lecture Notes 56.
 4. Friston, K. (2010). The free-energy principle: a unified brain theory? Nat Rev Neurosci.
 5. Maurer, A. (2004). A note on the PAC-Bayesian theorem. arXiv:cs/0411099.
-6. Lutar, S.P. Jr. Ouroboros thesis line; Doctrine v11 (749/14/163). Zenodo concept DOI 10.5281/zenodo.19944926.
+6. Lutar, S.P. Jr. Ouroboros thesis line; Doctrine v11 (pinned declaration/axiom/sorry inventory at its baseline commit). Zenodo concept DOI 10.5281/zenodo.19944926.
 7. Lutar, S.P. Jr. TH13: PAC-Bayes bound for the Λ-gate. lutar-lean, pinned commit.
 
 ---
 
-*Honesty note: the PAC-Bayes Lean obligation is SORRY (conditional); the Schur-concavity
-is PROVED; Λ is advisory; Conjecture 1 is machine-checked false as stated. The
-free-energy identity is an observation about formula structure, not a claim about
-brains. No capability claim is made without a receipt.*
+*Honesty note: the PAC-Bayes Lean theorem is CONDITIONAL (on the declared project
+axiom MomentSubGaussian — not a Mathlib fact); the two-axis Schur-concavity kernel
+is PROVED (n-axis conjecture open; as-encoded n-axis predicate degenerate); Λ is
+advisory; Conjecture 1 is machine-checked false as stated. The free-energy identity
+is an observation about formula structure, not a claim about brains. No capability
+claim is made without a receipt.*
