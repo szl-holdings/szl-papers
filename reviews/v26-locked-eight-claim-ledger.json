@@ -863,13 +863,13 @@
         {
           "repo": "szl-holdings/szl-papers",
           "sha": "5f2f75f109bfdadfc167c00bab5808a7a76ac3e2",
-          "ref": "PAPERS_INDEX.md:81",
+          "ref": "PAPERS_INDEX.md:79-81",
           "quote": "at proof snapshot `5cfaf9a3b55fd75e8a2a1197502a93dd8ca68be3`"
         },
         {
           "repo": "szl-holdings/szl-papers",
           "sha": "5f2f75f109bfdadfc167c00bab5808a7a76ac3e2",
-          "ref": "PAPERS_INDEX.md:81",
+          "ref": "PAPERS_INDEX.md:79-81",
           "quote": "the distinct frozen Doctrine-v11 canonical-count baseline is `c7c0ba17` (749/14/163)"
         }
       ],
@@ -1089,7 +1089,7 @@
         {
           "repo": "szl-holdings/szl-papers",
           "sha": "5f2f75f109bfdadfc167c00bab5808a7a76ac3e2",
-          "ref": "PAPERS_INDEX.md:81",
+          "ref": "PAPERS_INDEX.md:79-81",
           "quote": "Λ **Conjecture 1 is disproved as stated**; conditional **Theorem U** is axiom-free, and only the weaker-condition question remains open."
         },
         {
@@ -1301,13 +1301,13 @@
         {
           "repo": "szl-holdings/szl-papers",
           "sha": "5f2f75f109bfdadfc167c00bab5808a7a76ac3e2",
-          "ref": "PAPERS_INDEX.md:81",
+          "ref": "PAPERS_INDEX.md:79-81",
           "quote": "certified by `locked_count_eight` (by `decide`)"
         },
         {
           "repo": "szl-holdings/szl-papers",
           "sha": "5f2f75f109bfdadfc167c00bab5808a7a76ac3e2",
-          "ref": "PAPERS_INDEX.md:81",
+          "ref": "PAPERS_INDEX.md:79-81",
           "quote": "F4/F7 were previously vacuous and were replaced by genuine statements."
         },
         {
@@ -1355,19 +1355,19 @@
         {
           "repo": "szl-holdings/szl-papers",
           "sha": "5f2f75f109bfdadfc167c00bab5808a7a76ac3e2",
-          "ref": "huggingface/datasets/ouroboros-arxiv-preprint/README.md:115",
+          "ref": "huggingface/datasets/ouroboros-arxiv-preprint/README.md:115-118",
           "quote": "(machine-checked FALSE as stated)"
         },
         {
           "repo": "szl-holdings/szl-papers",
           "sha": "5f2f75f109bfdadfc167c00bab5808a7a76ac3e2",
-          "ref": "huggingface/datasets/thesis-corpus-v18/README.md:89",
+          "ref": "huggingface/datasets/thesis-corpus-v18/README.md:82-89",
           "quote": "(machine-checked FALSE as stated)"
         },
         {
           "repo": "szl-holdings/szl-papers",
           "sha": "5f2f75f109bfdadfc167c00bab5808a7a76ac3e2",
-          "ref": "huggingface/datasets/thesis-v18-formal-verification/README.md:116",
+          "ref": "huggingface/datasets/thesis-v18-formal-verification/README.md:116-119",
           "quote": "(machine-checked FALSE as stated)"
         },
         {
