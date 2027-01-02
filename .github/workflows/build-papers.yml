@@ -79,7 +79,7 @@ jobs:
               diag=""
               if [ -f "$dir/main.log" ]; then
                 diag="$diag""--- page-shipout font lines:"$'\n'
-                diag="$diag$(grep -E '^\[[0-9]+[{(]' "$dir/main.log" | tail -n 6)"$'\n'
+                diag="$diag$(grep -E '^\[[0-9]+[{(]' "$dir/main.log" | tail -n 6)"$'\n' || true
                 diag="$diag""--- bitmap-font generation lines:"$'\n'
                 diag="$diag$(grep -E 'mktexpk|mktextfm|gsftopk|[.]pk |[.]pk>|[.]vf|[.]mf ' "$dir/main.log" | tail -n 10)"$'\n'
                 diag="$diag""--- first error with context:"$'\n'
